@@ -619,7 +619,7 @@ footer.foot{border-top:1px solid var(--ink);background:var(--surface);padding-bl
 @media (max-width:360px){.callbar .btn-primary{font-size:15.5px;padding:0 8px}.callbar .btn-talk{padding:0 10px;font-size:15px}}
 
 
-/* 처음 화면 가격 상자 (2026-11-08 사용자 결정 안 A: 상품 금액 + 들어 있는 것 · 2026-11-23부터 입관지도사 20만 원 → 145 · 205만 원) */
+/* 처음 화면 가격 상자 (2026-11-08 사용자 결정 안 A: 상품 금액 + 들어 있는 것 · 2026-11-23부터 입관지도사 20만 원 → 145 · 205만 원 · 2026-12-02부터 139 · 199만 원) */
 .hero-price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);border-radius:4px;background:var(--surface)}
 .hero-price>a{display:flex;flex-direction:column;gap:2px;padding:12px 16px 14px;color:var(--ink);text-decoration:none;min-height:44px}
 .hero-price>a+a{border-left:1px solid var(--line)}
@@ -1085,6 +1085,11 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .pl-row.pl-on{background:var(--pine-soft);margin:0 -12px;padding-left:12px;padding-right:12px;border-bottom-color:transparent;border-radius:4px}
 .pl-row.pl-on+.pl-row.pl-on{margin-top:4px}
 .pl>.pl-gh:first-child{padding-top:10px}
+.pl-amt .pl-req{display:inline-block;padding:2px 9px;border:1px solid var(--ink);border-radius:3px;font-family:var(--sans);font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4}
+.bill-l li.bill-gh{display:block;padding:14px 0 4px;border-bottom:0;font-size:13px;font-weight:700;color:var(--muted)}
+.bill-l li.bill-gh:first-child{padding-top:2px}
+.bill-l li.bill-gh small{font-weight:500;margin-left:6px}
+.bill-l b.req{font-family:var(--sans);font-size:13px;font-weight:700;padding:1px 8px;border:1px solid var(--ink);border-radius:3px;line-height:1.5}
 .pl-fix{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:3px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1.3}
 .pl-row.add .pl-t{color:var(--ink2)}
 .pl-amt .zero{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--muted)}
@@ -1255,12 +1260,12 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
       <div class="hm-prod">
         <article class="hm-pc"><div class="hm-pc-h"><h3>무빈소장</h3><span class="hm-tag">화장 기준</span></div>
           <p class="hm-pc-d">빈소 없이 가족끼리 조용히 모십니다. 전국 어디서나 진행합니다.</p>
-          <p class="hm-pc-p"><b>145</b><span>만 원</span></p>
+          <p class="hm-pc-p"><b>139</b><span>만 원</span></p>
           <p class="hm-pc-i"><em>기본 구성</em>장례지도사 · 입관지도사 2명 · 입관용품 · 관 · 수의 · 입관 꽃장식 · 리무진</p>
           <a class="hm-pc-a" href="#nobinso">무빈소장 자세히 보기 <span aria-hidden="true">→</span></a></article>
         <article class="hm-pc"><div class="hm-pc-h"><h3>가족장 <small>3일장</small></h3><span class="hm-tag">화장 기준</span></div>
           <p class="hm-pc-d">빈소를 차리고 가까운 분들의 조문을 받습니다.</p>
-          <p class="hm-pc-p"><b>205</b><span>만 원</span></p>
+          <p class="hm-pc-p"><b>199</b><span>만 원</span></p>
           <p class="hm-pc-i"><em>기본 구성</em>무빈소장 기본 구성 + 빈소 헌화 · 접객 도우미 · 상복</p>
           <a class="hm-pc-a" href="#gajokjang">가족장 자세히 보기 <span aria-hidden="true">→</span></a></article>
       </div>
@@ -1277,7 +1282,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
       <ul class="hm-pr">
         <li><span class="hm-pr-k">직영</span><h3>직영 장례지도사가 끝까지 맡습니다</h3><p>저희가 직접 교육한 장례지도사가 상담부터 장지까지 함께합니다. 다른 업체에 장례를 넘기지 않습니다.</p></li>
         <li><span class="hm-pr-k">후불</span><h3>장례를 마친 뒤에 정산합니다</h3><p>계약할 때 미리 내실 돈이 없습니다. 매달 내는 회비도 없습니다.</p></li>
-        <li><span class="hm-pr-k">공제</span><h3>쓰지 않는 항목은 100% 공제합니다</h3><p>포함된 항목과 금액을 모두 알려 드리고, 쓰지 않으실 꽃장식 · 헌화 · 차량 · 도우미 · 상복은 금액 그대로 빼 드립니다.</p></li>
+        <li><span class="hm-pr-k">공제</span><h3>쓰지 않는 항목은 100% 공제합니다</h3><p>포함된 항목을 모두 알려 드리고, 쓰지 않으실 꽃장식 · 헌화 · 차량 · 도우미 · 상복은 금액 그대로 빼 드립니다.</p></li>
       </ul>
       <p class="hm-pledge"><b><span class="ln">첫 견적이 끝 견적 ·</span> <span class="p2">부당한 추가 요금은 200% 돌려 드립니다</span></b><span>「부당한 추가 요금」은 견적에 없던 금액을 미리 알려 드리지 않고 받은 경우를 말합니다.</span></p>
     </div>
@@ -1387,7 +1392,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
       <figure class="ph"><img src="/assets/img/candle-900.webp" srcset="/assets/img/candle-480.webp 480w, /assets/img/candle-900.webp 900w" sizes="(max-width: 900px) 100vw, 440px" width="900" height="600" alt="켜 놓은 초와 흰 국화" fetchpriority="high" decoding="async"></figure>
     </div>
     <div class="grid3">
-      <div class="card pad"><span class="price-from">145<small>만 원 · 무빈소장 상품</small></span><p class="muted" style="margin-top:8px">장례지도사 1명 · 입관지도사 2명 · 입관용품 50여 가지에 관, 수의, 입관 꽃장식, 리무진까지 들어 있어요(화장 기준). 쓰지 않으시는 항목은 100% 공제해 드리고, 수의를 미리 준비해 두셨다면 수의 금액도 공제해 드립니다.</p></div>
+      <div class="card pad"><span class="price-from">139<small>만 원 · 무빈소장 상품</small></span><p class="muted" style="margin-top:8px">필수 항목(장례지도사 1명 · 입관지도사 2명 · 관 · 입관용품 50여 가지)에 수의, 입관 꽃장식, 리무진까지 들어 있습니다(화장 기준). 쓰지 않으시는 항목은 100% 공제해 드리고, 수의를 미리 준비해 두셨다면 수의 금액도 공제해 드립니다.</p></div>
       <div class="card pad"><b style="font-size:18px">이럴 때 많이 하시는 장례입니다</b><ul class="list" style="margin-top:8px"><li>가족이 적거나 조문객이 많지 않을 때</li><li>고인이 조용한 장례를 원하셨을 때</li><li>장례 비용을 줄이고 싶으실 때</li></ul></div>
       <div class="card pad"><b style="font-size:18px">가족장과 똑같은 것</b><ul class="list" style="margin-top:8px"><li>전담 장례지도사가 처음부터 끝까지</li><li>고인을 씻겨 드리는 염습과 입관</li><li>발인부터 장지까지 함께</li></ul></div>
     </div>
@@ -1407,13 +1412,13 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
         <tr><td><b>조문</b></td><td data-l="무빈소 장례">받지 않고, 모바일 부고로 소식을 전합니다</td><td data-l="가족장">빈소에서 받습니다</td></tr>
         <tr><td><b>기간</b></td><td data-l="무빈소 장례">2일장도 할 수 있습니다</td><td data-l="가족장">보통 3일장입니다</td></tr>
         <tr><td><b>들지 않는 비용</b></td><td data-l="무빈소 장례">빈소 사용료 · 접객 음식 · 도우미</td><td data-l="가족장">쓰신 만큼 냅니다</td></tr>
-        <tr><td><b>상품 금액</b></td><td data-l="무빈소 장례">145만 원 (화장 기준)</td><td data-l="가족장">205만 원 (화장 기준)</td></tr>
+        <tr><td><b>상품 금액</b></td><td data-l="무빈소 장례">139만 원 (화장 기준)</td><td data-l="가족장">199만 원 (화장 기준)</td></tr>
       </tbody></table></div>
       <p class="note">염습과 입관, 발인, 장지까지 함께 가는 것은 두 장례 모두 똑같습니다. <a href="#gajokjang">가족장 안내 보기</a></p>
     </div>
     <div class="sec">
       <h2>무빈소 장례 비용은 이렇게</h2>
-      <div class="bill-pair"><article class="bill" data-bill="nob" aria-label="무빈소장 상품에 들어 있는 것"><header class="bill-h"><h3>무빈소장</h3><span>화장 기준</span></header><ul class="bill-l"><li><span class="bk">장례지도사</span><i aria-hidden="true"></i><b>15<small>만 원</small></b><span class="bv">1명 · 처음 상담부터 화장 · 장지까지 장례를 맡습니다</span></li><li><span class="bk">입관지도사</span><i aria-hidden="true"></i><b>20<small>만 원</small></b><span class="bv">2명 · 염습과 입관을 정성껏 진행합니다</span></li><li><span class="bk">입관용품</span><i aria-hidden="true"></i><b>15<small>만 원</small></b><span class="bv">50여 가지 · 수시포 · 칠성판 · 염포 · 습신 · 관보 · 명정 · 위패 …</span></li><li><span class="bk">관</span><i aria-hidden="true"></i><b>20<small>만 원</small></b><span class="bv">화장용 오동나무관</span></li><li><span class="bk">수의</span><i aria-hidden="true"></i><b>15<small>만 원</small></b><span class="bv">면수의</span></li><li><span class="bk">입관 꽃장식</span><i aria-hidden="true"></i><b>20<small>만 원</small></b><span class="bv">생화</span></li><li><span class="bk">장의 차량</span><i aria-hidden="true"></i><b>40<small>만 원</small></b><span class="bv">리무진 (편도)</span></li></ul><p class="bill-t"><span>합계</span><b>145<small>만 원</small></b></p><a class="btn btn-line" href="#price" data-goto-type="nob">이 상품으로 비용 보기</a></article><div class="card pad"><b style="font-size:18px">무료로 해 드리는 것</b><ul class="list" style="margin-top:8px"><li>고인 이송 차량, 모바일 부고, 장지 안내, 화장 예약</li></ul><b style="font-size:18px;display:block;margin-top:18px">별도 비용 (쓰신 만큼)</b><ul class="list" style="margin-top:8px"><li>장례식장 안치실 · 입관실 사용료</li><li>화장장 사용료</li><li>봉안당 · 자연장지 같은 장지 비용</li><li>유골함 (별도 · 카탈로그를 보고 상담)</li></ul><b style="font-size:18px;display:block;margin-top:18px">받으실 수 있는 할인</b><ul class="list" style="margin-top:8px"><li>수급자 · 국가유공자 가족이시면 20만 원을 할인해 드립니다. <a href="#support">안내 보기</a></li><li>견적을 받으시고 카카오톡 채널 @나만의장례를 추가하시면 10만 원 사전 상담 감사 할인권을 드립니다. 기한이 없고, 수급자 할인과 함께 쓰셔도 됩니다.</li></ul><p class="note" style="margin-top:12px">쓰지 않으시는 꽃장식 · 장의 차량은 100% 공제해 드리고, 수의와 관은 원하시면 <a href="#price" data-goto="upgrade">더 좋은 것으로 바꾸실</a> 수 있습니다. 장의 차량은 200km까지가 기본이고, 넘으면 1km당 1,800원이 더해집니다.</p></div></div>
+      <div class="bill-pair"><article class="bill" data-bill="nob" aria-label="무빈소장 상품에 들어 있는 것"><header class="bill-h"><h3>무빈소장</h3><span>화장 기준</span></header><ul class="bill-l"><li class="bill-gh">필수 항목<small>상품 금액에 들어 있습니다</small></li><li><span class="bk">장례지도사</span><i aria-hidden="true"></i><b class="req">필수</b><span class="bv">1명 · 처음 상담부터 화장 · 장지까지 장례를 맡습니다</span></li><li><span class="bk">입관지도사</span><i aria-hidden="true"></i><b class="req">필수</b><span class="bv">2명 · 염습과 입관을 정성껏 진행합니다</span></li><li><span class="bk">관</span><i aria-hidden="true"></i><b class="req">필수</b><span class="bv">화장용 오동나무관</span></li><li><span class="bk">입관용품</span><i aria-hidden="true"></i><b class="req">필수</b><span class="bv">50여 가지 · 수시포 · 칠성판 · 염포 · 습신 · 관보 · 명정 · 위패 …</span></li><li class="bill-gh">고르시는 항목<small>쓰지 않으시면 100% 공제</small></li><li><span class="bk">수의</span><i aria-hidden="true"></i><b>15<small>만 원</small></b><span class="bv">면수의 · 저마 · 대마로 바꾸시거나 자가수의로</span></li><li><span class="bk">입관 꽃장식</span><i aria-hidden="true"></i><b>20<small>만 원</small></b><span class="bv">생화</span></li><li><span class="bk">장의 차량</span><i aria-hidden="true"></i><b>40<small>만 원</small></b><span class="bv">리무진 (편도)</span></li></ul><p class="bill-t"><span>합계</span><b>139<small>만 원</small></b></p><a class="btn btn-line" href="#price" data-goto-type="nob">이 상품으로 비용 보기</a></article><div class="card pad"><b style="font-size:18px">무료로 해 드리는 것</b><ul class="list" style="margin-top:8px"><li>고인 이송 차량, 모바일 부고, 장지 안내, 화장 예약</li></ul><b style="font-size:18px;display:block;margin-top:18px">별도 비용 (쓰신 만큼)</b><ul class="list" style="margin-top:8px"><li>장례식장 안치실 · 입관실 사용료</li><li>화장장 사용료</li><li>봉안당 · 자연장지 같은 장지 비용</li><li>유골함 (별도 · 카탈로그를 보고 상담)</li></ul><b style="font-size:18px;display:block;margin-top:18px">받으실 수 있는 할인</b><ul class="list" style="margin-top:8px"><li>수급자 · 국가유공자 가족이시면 20만 원을 할인해 드립니다. <a href="#support">안내 보기</a></li><li>견적을 받으시고 카카오톡 채널 @나만의장례를 추가하시면 10만 원 사전 상담 감사 할인권을 드립니다. 기한이 없고, 수급자 할인과 함께 쓰셔도 됩니다.</li></ul><p class="note" style="margin-top:12px">쓰지 않으시는 꽃장식 · 장의 차량은 100% 공제해 드리고, 수의와 관은 원하시면 <a href="#price" data-goto="upgrade">더 좋은 것으로 바꾸실</a> 수 있습니다. 장의 차량은 200km까지가 기본이고, 넘으면 1km당 1,800원이 더해집니다.</p></div></div>
     </div>
     <div class="sec">
       <h2>조문을 받지 않을 때 부고 쓰는 법</h2>
@@ -1441,15 +1446,15 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
     <div id="dx-pick-view">
       <div class="dx-head">
         <h1 id="h-price">상품을 고르시면,<br>비용을 바로 보여 드리겠습니다</h1>
-        <p><b>무엇이 얼마인지 다 보여 드립니다.</b> 쓰지 않으실 것은 빼시면 100% 공제되고, 더 필요하신 것은 더하시면 됩니다. 미리 내는 돈 없이 장례를 마친 뒤 정산합니다.</p>
+        <p><b>필수 항목은 상품에 들어 있고, 고르시는 항목은 금액을 다 보여 드립니다.</b> 쓰지 않으실 것은 빼시면 100% 공제되고, 더 필요하신 것은 더하시면 됩니다. 미리 내는 돈 없이 장례를 마친 뒤 정산합니다.</p>
       </div>
       <div class="dx-layout">
         <div>
           <section class="dx-sec" aria-labelledby="h-s1">
             <h2 class="dx-h" id="h-s1"><span class="dx-n">1</span>상품을 골라 주십시오</h2>
             <div class="dx-types" role="radiogroup" aria-labelledby="h-s1">
-              <button type="button" class="dx-type" role="radio" aria-checked="false" data-type="nob"><span class="hd"><span class="t">무빈소장</span><span class="ck" aria-hidden="true"></span></span><span class="g">빈소 없이 가족끼리 조용히</span><span class="p" data-tp="nob">145<small>만 원</small></span><span class="inc">장례지도사&nbsp;1명&nbsp;· 입관지도사&nbsp;2명&nbsp;· 입관용품&nbsp;50여&nbsp;가지&nbsp;· 관&nbsp;· 면수의&nbsp;· 입관&nbsp;꽃장식&nbsp;· 리무진</span><span class="dx-go"><span class="off">이 상품으로 계산하기</span><span class="on">고른 상품</span></span></button>
-              <button type="button" class="dx-type" role="radio" aria-checked="false" data-type="fam"><span class="hd"><span class="t">가족장 <small>3일장</small></span><span class="ck" aria-hidden="true"></span></span><span class="g">가족 · 가까운 친지와 함께</span><span class="p" data-tp="fam">205<small>만 원</small></span><span class="inc">장례지도사(3일)&nbsp;· 입관지도사&nbsp;2명&nbsp;· 입관용품&nbsp;50여&nbsp;가지&nbsp;· 관&nbsp;· 면수의&nbsp;· 입관&nbsp;꽃장식&nbsp;· 리무진&nbsp;· 빈소&nbsp;헌화&nbsp;· 접객&nbsp;도우미&nbsp;· 상복</span><span class="dx-go"><span class="off">이 상품으로 계산하기</span><span class="on">고른 상품</span></span></button>
+              <button type="button" class="dx-type" role="radio" aria-checked="false" data-type="nob"><span class="hd"><span class="t">무빈소장</span><span class="ck" aria-hidden="true"></span></span><span class="g">빈소 없이 가족끼리 조용히</span><span class="p" data-tp="nob">139<small>만 원</small></span><span class="inc">장례지도사&nbsp;1명&nbsp;· 입관지도사&nbsp;2명&nbsp;· 입관용품&nbsp;50여&nbsp;가지&nbsp;· 관&nbsp;· 면수의&nbsp;· 입관&nbsp;꽃장식&nbsp;· 리무진</span><span class="dx-go"><span class="off">이 상품으로 계산하기</span><span class="on">고른 상품</span></span></button>
+              <button type="button" class="dx-type" role="radio" aria-checked="false" data-type="fam"><span class="hd"><span class="t">가족장 <small>3일장</small></span><span class="ck" aria-hidden="true"></span></span><span class="g">가족 · 가까운 친지와 함께</span><span class="p" data-tp="fam">199<small>만 원</small></span><span class="inc">장례지도사(3일)&nbsp;· 입관지도사&nbsp;2명&nbsp;· 입관용품&nbsp;50여&nbsp;가지&nbsp;· 관&nbsp;· 면수의&nbsp;· 입관&nbsp;꽃장식&nbsp;· 리무진&nbsp;· 빈소&nbsp;헌화&nbsp;· 접객&nbsp;도우미&nbsp;· 상복</span><span class="dx-go"><span class="off">이 상품으로 계산하기</span><span class="on">고른 상품</span></span></button>
             </div>
             <p class="dx-tnote">조문객이 많으시면 가족장을 고르신 뒤, 접객 도우미 · 빈소 헌화 · 장의버스를 더하시면 됩니다.</p>
             <div class="dx-burial">
@@ -1485,7 +1490,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
       <h2>수의와 관은 바꾸실 수도 있습니다</h2>
       <p class="sec-lead">수의와 접객 도우미 · 상복 · 빈소 헌화 · 장의버스 · 궁중대렴은 위 상품 구성에서 바로 고르시거나 더하실 수 있습니다. 관은 실물을 보시고 정하시는 게 좋아서, 더 좋은 것으로 바꾸고 싶으시면 상담 때 말씀해 주십시오. 기본 구성과의 <b>차액만</b> 더해 견적에 그대로 적어 드립니다.</p>
       <div class="tblwrap"><table class="wordtbl cmp up"><thead><tr><th>항목</th><th>기본 구성</th><th>원하시면 <span class="muted">(괄호는 차액)</span></th></tr></thead><tbody>
-        <tr><td><b>수의</b></td><td data-l="기본 구성">기본 · 면수의 15만 원</td><td data-l="원하시면"><div class="up-o"><span>중급 · 저마수의 20만 원 <small>(+5만 원)</small></span><span>고급 · 대마수의 60만 원 <small>(+45만 원)</small></span><span>자가수의를 쓰시면 공제 <small>(−15만 원)</small></span></div></td></tr><tr><td><b>관 · 화장</b></td><td data-l="기본 구성">화장용 오동나무관 20만 원</td><td data-l="원하시면"><div class="up-o"><span>특수관 30만 원 <small>(+10만 원)</small></span></div></td></tr><tr><td><b>관 · 매장</b></td><td data-l="기본 구성">매장용 오동나무관 30만 원</td><td data-l="원하시면"><div class="up-o"><span>솔송관 80만 원 <small>(+50만 원)</small></span><span>향나무관 160만 원 <small>(+130만 원)</small></span></div></td></tr>
+        <tr><td><b>수의</b></td><td data-l="기본 구성">기본 · 면수의 15만 원</td><td data-l="원하시면"><div class="up-o"><span>중급 · 저마수의 20만 원 <small>(+5만 원)</small></span><span>고급 · 대마수의 60만 원 <small>(+45만 원)</small></span><span>자가수의를 쓰시면 공제 <small>(−15만 원)</small></span></div></td></tr><tr><td><b>관 · 화장</b></td><td data-l="기본 구성">화장용 오동나무관 (필수 · 상품에 포함)</td><td data-l="원하시면"><div class="up-o"><span>특수관 <small>(+10만 원)</small></span></div></td></tr><tr><td><b>관 · 매장</b></td><td data-l="기본 구성">매장용 오동나무관 (필수 · 상품에 포함)</td><td data-l="원하시면"><div class="up-o"><span>솔송관 <small>(+50만 원)</small></span><span>향나무관 <small>(+130만 원)</small></span></div></td></tr>
       </tbody></table></div>
       <details class="faq"><summary>수의 옷감은 이렇게 다릅니다</summary><div class="faq-a"><dl class="up-dl"><div><dt>기본 · 면수의</dt><dd>무명(면)으로 지은 수의입니다. 부드럽고 부담이 가장 적어 기본 수의로 많이 씁니다.</dd></div><div><dt>중급 · 저마수의</dt><dd>저마는 모시풀에서 얻는 모시입니다. 예부터 여름 옷감으로 쓰였고, 가볍고 시원한 결이 특징입니다. 예전에는 귀한 옷감이었습니다.</dd></div><div><dt>고급 · 대마수의</dt><dd>대마(삼)에서 얻은 삼베로 지은 수의입니다. 바람이 잘 통하고 흙에서 자연으로 돌아가는 소재라, 오늘날 수의를 대표하는 옷감입니다.</dd></div></dl><p class="note" style="margin-top:10px">지역에 따라 들어오는 수의가 조금 다를 수 있어서, 상담 때 실물을 보여 드리고 정합니다.</p></div></details>
       <p class="note">금액은 나만의장례 가격표 그대로입니다. 장의 차량은 200km까지가 기본이고, 넘으면 1km당 1,800원이 더해집니다. 유골함은 실제 카탈로그를 보시고 상담하며, 모실 곳과 형편에 맞게 합리적으로 정하실 수 있습니다.</p>
@@ -2123,13 +2128,13 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
   <div class="wrap">
     <div class="page-head">
       <h1 id="h-gaj">가족장,<br>가까운 분들과 차분하게 모십니다</h1>
-      <p>가족장은 빈소는 차리되, 가족과 가까운 친지 위주로 조문을 받는 3일장입니다. 저희 가족장 상품은 <b>205만 원</b>(화장 기준)입니다. 무엇이 얼마인지 다 보여 드리고, 쓰지 않으시는 항목은 100% 공제, 필요하신 것은 더하실 수 있습니다. 수의를 미리 준비해 두셨다면 수의 금액도 공제해 드립니다. 장례를 모두 마친 뒤에 정산합니다.</p>
+      <p>가족장은 빈소는 차리되, 가족과 가까운 친지 위주로 조문을 받는 3일장입니다. 저희 가족장 상품은 <b>199만 원</b>(화장 기준)입니다. 필수 항목 말고는 무엇이 얼마인지 다 보여 드리고, 쓰지 않으시는 항목은 100% 공제, 필요하신 것은 더하실 수 있습니다. 수의를 미리 준비해 두셨다면 수의 금액도 공제해 드립니다. 장례를 모두 마친 뒤에 정산합니다.</p>
       <div class="actions"><a class="btn btn-primary" href="#price" data-goto-type="fam">가족장 비용 보기</a><a class="btn btn-line" href="tel:16614214">1661-4214 전화</a></div>
     </div>
 
     <div class="sec">
-      <h2>가족장 상품 205만 원에 들어 있는 것</h2>
-      <div class="bill-pair"><article class="bill" data-bill="fam" aria-label="가족장 (3일장) 상품에 들어 있는 것"><header class="bill-h"><h3>가족장 (3일장)</h3><span>화장 기준</span></header><ul class="bill-l"><li><span class="bk">장례지도사</span><i aria-hidden="true"></i><b>30<small>만 원</small></b><span class="bv">1명 · 3일 동안 곁에서 처음부터 끝까지 장례를 맡습니다</span></li><li><span class="bk">입관지도사</span><i aria-hidden="true"></i><b>20<small>만 원</small></b><span class="bv">2명 · 염습과 입관을 정성껏 진행합니다</span></li><li><span class="bk">입관용품</span><i aria-hidden="true"></i><b>15<small>만 원</small></b><span class="bv">50여 가지 · 수시포 · 칠성판 · 염포 · 습신 · 관보 · 명정 · 위패 …</span></li><li><span class="bk">관</span><i aria-hidden="true"></i><b>20<small>만 원</small></b><span class="bv">화장용 오동나무관</span></li><li><span class="bk">수의</span><i aria-hidden="true"></i><b>15<small>만 원</small></b><span class="bv">면수의</span></li><li><span class="bk">입관 꽃장식</span><i aria-hidden="true"></i><b>20<small>만 원</small></b><span class="bv">생화</span></li><li><span class="bk">빈소 헌화</span><i aria-hidden="true"></i><b>5<small>만 원</small></b><span class="bv">30송이</span></li><li><span class="bk">장의 차량</span><i aria-hidden="true"></i><b>40<small>만 원</small></b><span class="bv">리무진 (편도)</span></li><li><span class="bk">접객 도우미</span><i aria-hidden="true"></i><b>24<small>만 원</small></b><span class="bv">하루 1명씩 이틀</span></li><li><span class="bk">상복</span><i aria-hidden="true"></i><b>16<small>만 원</small></b><span class="bv">남 2벌 · 여 2벌</span></li></ul><p class="bill-t"><span>합계</span><b>205<small>만 원</small></b></p></article><div class="card pad"><ul class="list"><li>고인 이송 차량, 모바일 부고, 장지 안내, 화장 예약은 무료입니다.</li><li>쓰지 않으시는 꽃장식 · 헌화 · 장의 차량 · 도우미 · 상복은 100% 공제해 드립니다.</li><li>조문객이 많으시면 도우미 · 헌화 · 장의버스를 필요한 만큼 더하시면 됩니다. 수의와 관은 상담 때 더 좋은 것으로 바꾸실 수 있습니다. <a href="#price" data-goto="upgrade">바꾸실 수 있는 수의 · 관</a></li><li>매장으로 모시면 관이 매장용 오동나무관으로 바뀌고 궁중대렴이 더해져 225만 원입니다.</li></ul><b style="font-size:18px;display:block;margin-top:18px">별도 비용</b><p class="muted" style="margin-top:8px">장례식장 시설 사용료와 음식, 화장장 사용료, 장지 비용은 쓰신 만큼 별도로 내시면 됩니다. 유골함은 상품 금액 외 별도 항목이고, 실제 카탈로그를 보시고 상담으로 정하시면 됩니다. 장의 차량은 200km까지가 기본이고, 넘으면 1km당 1,800원이 더해집니다.</p></div></div>
+      <h2>가족장 상품 199만 원에 들어 있는 것</h2>
+      <div class="bill-pair"><article class="bill" data-bill="fam" aria-label="가족장 (3일장) 상품에 들어 있는 것"><header class="bill-h"><h3>가족장 (3일장)</h3><span>화장 기준</span></header><ul class="bill-l"><li class="bill-gh">필수 항목<small>상품 금액에 들어 있습니다</small></li><li><span class="bk">장례지도사</span><i aria-hidden="true"></i><b class="req">필수</b><span class="bv">1명 · 3일 동안 곁에서 처음부터 끝까지 장례를 맡습니다</span></li><li><span class="bk">입관지도사</span><i aria-hidden="true"></i><b class="req">필수</b><span class="bv">2명 · 염습과 입관을 정성껏 진행합니다</span></li><li><span class="bk">관</span><i aria-hidden="true"></i><b class="req">필수</b><span class="bv">화장용 오동나무관</span></li><li><span class="bk">입관용품</span><i aria-hidden="true"></i><b class="req">필수</b><span class="bv">50여 가지 · 수시포 · 칠성판 · 염포 · 습신 · 관보 · 명정 · 위패 …</span></li><li class="bill-gh">고르시는 항목<small>쓰지 않으시면 100% 공제</small></li><li><span class="bk">수의</span><i aria-hidden="true"></i><b>15<small>만 원</small></b><span class="bv">면수의 · 저마 · 대마로 바꾸시거나 자가수의로</span></li><li><span class="bk">입관 꽃장식</span><i aria-hidden="true"></i><b>20<small>만 원</small></b><span class="bv">생화</span></li><li><span class="bk">빈소 헌화</span><i aria-hidden="true"></i><b>5<small>만 원</small></b><span class="bv">30송이</span></li><li><span class="bk">장의 차량</span><i aria-hidden="true"></i><b>40<small>만 원</small></b><span class="bv">리무진 (편도)</span></li><li><span class="bk">접객 도우미</span><i aria-hidden="true"></i><b>24<small>만 원</small></b><span class="bv">하루 1명씩 이틀</span></li><li><span class="bk">상복</span><i aria-hidden="true"></i><b>16<small>만 원</small></b><span class="bv">남 2벌 · 여 2벌</span></li></ul><p class="bill-t"><span>합계</span><b>199<small>만 원</small></b></p></article><div class="card pad"><ul class="list"><li>고인 이송 차량, 모바일 부고, 장지 안내, 화장 예약은 무료입니다.</li><li>쓰지 않으시는 꽃장식 · 헌화 · 장의 차량 · 도우미 · 상복은 100% 공제해 드립니다.</li><li>조문객이 많으시면 도우미 · 헌화 · 장의버스를 필요한 만큼 더하시면 됩니다. 수의와 관은 상담 때 더 좋은 것으로 바꾸실 수 있습니다. <a href="#price" data-goto="upgrade">바꾸실 수 있는 수의 · 관</a></li><li>매장으로 모시면 관이 매장용 오동나무관으로 바뀌고 궁중대렴이 더해져 219만 원입니다.</li></ul><b style="font-size:18px;display:block;margin-top:18px">별도 비용</b><p class="muted" style="margin-top:8px">장례식장 시설 사용료와 음식, 화장장 사용료, 장지 비용은 쓰신 만큼 별도로 내시면 됩니다. 유골함은 상품 금액 외 별도 항목이고, 실제 카탈로그를 보시고 상담으로 정하시면 됩니다. 장의 차량은 200km까지가 기본이고, 넘으면 1km당 1,800원이 더해집니다.</p></div></div>
     </div>
 
     <div class="sec">
@@ -2147,7 +2152,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
         <tr><td><b>빈소</b></td><td data-l="무빈소장">차리지 않습니다</td><td data-l="가족장">차립니다</td></tr>
         <tr><td><b>조문</b></td><td data-l="무빈소장">받지 않습니다</td><td data-l="가족장">받습니다 · 많으셔도 됩니다</td></tr>
         <tr><td><b>기간</b></td><td data-l="무빈소장">2일장도 됩니다</td><td data-l="가족장">보통 3일장</td></tr>
-        <tr><td><b>상품 금액</b></td><td data-l="무빈소장">145만 원</td><td data-l="가족장">205만 원</td></tr>
+        <tr><td><b>상품 금액</b></td><td data-l="무빈소장">139만 원</td><td data-l="가족장">199만 원</td></tr>
         <tr><td><b>접객 도우미</b></td><td data-l="무빈소장">없습니다</td><td data-l="가족장">하루 1명씩</td></tr>
         <tr><td><b>장의 차량</b></td><td data-l="무빈소장">리무진</td><td data-l="가족장">리무진</td></tr>
       </tbody></table></div>
@@ -3315,7 +3320,9 @@ function renderClanPage(){
 }
 
 /* ── 비용 계산 : 상품 두 가지 + 줄마다 − · + (2026-11-23 사용자 지시 : 「상품만 · 지도사 · 입관지도사 · 입관용품을 금액별로 따로 · 무빈소 139 · 가족장 199 · +,- 로 더 넣고 빼기」) ──
-   금액 단위는 원. 상품 구성(DX_L · dxBaseQ · DX_STAFF · DX_GOODS_AMT)은 이 한 곳에서 나온다.
+   2026-12-02 사용자 지시 : 「지도사 · 입관지도사 · 관 · 입관용품은 금액 기재 안 하고 필수 항목으로만 · 나머지만 금액 기재 · 199」 → 무빈소장 139 · 가족장 199 (매장 159 · 219).
+   필수 네 가지는 금액을 보이지 않고 「필수」로만 (화면 · 견적 · 이미지 · 글). 네 가지 묶음 금액은 DX_CORE 한 곳 (무빈소장 64 · 가족장 79만 원, 매장이면 관 +10).
+   금액 단위는 원. 상품 구성(DX_L · dxBaseQ · DX_STAFF · DX_CORE)은 이 한 곳에서 나온다.
    입관용품은 품목별 금액 없이 「50여 가지」 한 줄 금액으로 (2026-11-23 사용자 지시 : 「입관용품은 토탈로 금액잡아줘」) · 빼거나 더하지 않음.
    처음 · 무빈소 · 가족장 화면의 상품 명세(HTML)와 build.py META 검색 설명, 사이트 밖 정산서 · 영수증 파일도 같은 금액 → 바꾸면 같이 고친다 (작업 스크립트 pdata.py). */
 const DX_TYPES={
@@ -3323,9 +3330,9 @@ const DX_TYPES={
   fam:{name:'가족장',tag:'가족 · 가까운 친지와 함께',desc:'가족과 가까운 친지분들이 모여, 사흘 동안 고인 곁에서 함께 배웅하는 장례입니다.'}
 };
 /* 입관용품 : [묶음 이름, 작은 이름, [[키, 이름, 설명, 금액, 꼭 쓰는 것, 늘릴 수 있는 수]…]] — 상품마다 같고, 모두 1개씩 들어 있습니다 */
-const DX_GOODS_AMT=150000;   /* 입관용품 50여 가지 · 두 상품 같음 */
-const DX_STAFF={"nob":{"dir":["장례지도사 1명","처음 상담부터 화장 · 장지까지 장례를 맡습니다",150000],"ipg":["입관지도사 2명","고인을 씻겨 드리고 수의를 입혀 정성껏 입관합니다 · 1명 10만 원",200000]},"fam":{"dir":["장례지도사 1명","3일 동안 곁에서 처음부터 끝까지 장례를 맡습니다",300000],"ipg":["입관지도사 2명","고인을 씻겨 드리고 수의를 입혀 정성껏 입관합니다 · 1명 10만 원",200000]}};
-const DX_COFFIN={cre:['화장용 오동나무관',200000],bur:['매장용 오동나무관',300000]};
+const DX_CORE={nob:640000,fam:790000}, DX_CORE_BUR=100000;   /* 필수 항목(장례지도사 · 입관지도사 · 관 · 입관용품) 묶음 · 화면에는 금액을 보이지 않음 · 매장이면 관이 매장용으로 +10만 원 */
+const DX_STAFF={"nob":{"dir":["장례지도사 1명","처음 상담부터 화장 · 장지까지 장례를 맡습니다",0],"ipg":["입관지도사 2명","고인을 씻겨 드리고 수의를 입혀 정성껏 입관합니다",0]},"fam":{"dir":["장례지도사 1명","3일 동안 곁에서 처음부터 끝까지 장례를 맡습니다",0],"ipg":["입관지도사 2명","고인을 씻겨 드리고 수의를 입혀 정성껏 입관합니다",0]}};
+const DX_COFFIN={cre:['화장용 오동나무관',0],bur:['매장용 오동나무관',0]};
 /* 줄 : g 구분(견적) · n 이름 · s 작은 글 · p 한 개 금액 · lock 꼭 있어야 함(− · + 없음) · max 늘릴 수 있는 수 · u 단위
    rows : 인원 · 벌 수를 날짜 · 성별로 나눠 셈 · steps : 정해진 단계(헌화 30 · 50송이) */
 const DX_L={
@@ -3347,8 +3354,8 @@ const DX_L={
 };
 /* 상품마다 줄 순서 · 묶음 제목 */
 const DX_SECS={
-  nob:[['장례를 맡는 사람',['dir','ipg']],['입관용품',['goods']],['관 · 수의 · 입관',['coffin','shroud','flower','daer']],['장의 차량',['limo','van','bus']],['필요하시면 더하실 수 있습니다',['mourn']]],
-  fam:[['장례를 맡는 사람',['dir','ipg']],['입관용품',['goods']],['관 · 수의 · 입관',['coffin','shroud','flower','daer']],['빈소',['hh','staff','mourn']],['장의 차량',['limo','bus']]]
+  nob:[['필수 항목',['dir','ipg','coffin','goods']],['수의 · 입관',['shroud','flower','daer']],['장의 차량',['limo','van','bus']],['필요하시면 더하실 수 있습니다',['mourn']]],
+  fam:[['필수 항목',['dir','ipg','coffin','goods']],['수의 · 입관',['shroud','flower','daer']],['빈소',['hh','staff','mourn']],['장의 차량',['limo','bus']]]
 };
 const dxKeys=t=>[].concat(...DX_SECS[t||DX.type].map(s=>s[1]));
 /* 상품에 들어 있는 수 */
@@ -3357,9 +3364,8 @@ function dxBaseQ(k,t,bur){ t=t||DX.type; bur=bur||DX.burial;
   if(k==='hh') return 1; if(k==='daer') return bur==='bur'?1:0; if(k==='van'||k==='bus') return 0; return 1; }
 /* 지금 금액 (원) */
 function dxAmt(k,q,t,bur){ t=t||DX.type; bur=bur||DX.burial; const L=DX_L[k];
-  if(k==='dir'||k==='ipg') return DX_STAFF[t][k][2];
-  if(k==='coffin') return DX_COFFIN[bur][1];
-  if(k==='goods') return DX_GOODS_AMT;
+  if(k==='dir') return DX_CORE[t]+(bur==='bur'?DX_CORE_BUR:0);   /* 필수 묶음 금액은 이 줄에만 (화면에는 「필수」) */
+  if(k==='ipg'||k==='coffin'||k==='goods') return 0;
   if(k==='daer') return q?(DX.q&&DX.q.flower===0?200000:100000):0;   /* 가격표 : 꽃장식과 함께면 10만 원(둘 다 30) · 궁중대렴만 20만 원 */
   if(L.rows) return q.reduce((a,n,i)=>a+n*L.rows[i][1],0);
   if(L.steps) return L.steps[q][1];
@@ -3388,7 +3394,7 @@ function dxName(k){ const L=DX_L[k];
   return L.n; }
 function dxSubText(k){ const L=DX_L[k];
   if(k==='dir'||k==='ipg') return DX_STAFF[DX.type][k][1];
-  if(k==='coffin') return '꼭 있어야 해서 빼지 않습니다';
+  if(k==='coffin') return '더 좋은 관은 상담 때 바꾸실 수 있습니다';
   if(k==='goods') return '수시포 · 칠성판 · 염포 · 습신 · 관보 · 명정 · 위패처럼 염습과 입관에 쓰는 것 모두';
   if(k==='shroud'){ const q=DX.q.shroud===undefined?1:DX.q.shroud; return L.sd[q]; }
   if(k==='daer') return DX.q.flower===0?(DX.q.daer?'꽃장식 없이 궁중대렴만 하시면 20만 원입니다':'수의를 입혀 드린 고인을 베로 감싸 정성껏 묶어 드립니다 · 꽃장식 없이 하시면 20만 원'):L.s;
@@ -3438,7 +3444,7 @@ function dxOptHTML(k){
 function dxRowHTML(k){
   const L=DX_L[k], lock=dxIsLock(k);
   let act='';
-  if(lock) act='<span class="pl-fix">꼭 필요합니다</span>';
+  if(lock) act='';
   else if(L.pick) act='<button type="button" class="pl-pick" data-pick="'+k+'" aria-pressed="false" aria-label="'+dEsc(L.n)+' 고르기"><span class="ck" aria-hidden="true"></span><span class="lb">선택</span></button>';
   else if(!L.rows&&!L.opts) act=dxStep(k,L.n);
   return '<li class="pl-row'+(L.rows?' has-cnt':'')+(L.opts?' has-opt':'')+'" id="pl-'+k+'">'+
@@ -3456,10 +3462,10 @@ function dxBuild(){
     '<div class="dx-prod-hd"><h3 class="dx-prod-name" id="dx-prod-name">'+t.name+'</h3><p class="dx-prod-price"><b>'+dxTotal().toLocaleString('ko-KR')+'</b>원</p></div>'+
     '<p class="dx-prod-desc">'+dEsc(t.desc)+'</p></div>'+
     '<div class="pl-h"><b>상품 구성</b><small>고르신 것만 금액에 들어갑니다 · 빼시면 100% 공제</small></div>'+
-    '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='장의 차량'?'<li class="pl-ghn">'+(DX.type==='nob'?'리무진과 스타리아&nbsp;· 카니발 중 하나, 장의버스는 함께 고르실 수 있습니다. 차가 필요 없으시면 모두 빼셔도 됩니다.':'리무진과 장의버스 중 하나만, 또는 둘 다 고르실 수 있습니다.')+'</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
+    '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+(s[0]==='장의 차량'?'<li class="pl-ghn">'+(DX.type==='nob'?'리무진과 스타리아&nbsp;· 카니발 중 하나, 장의버스는 함께 고르실 수 있습니다. 차가 필요 없으시면 모두 빼셔도 됩니다.':'리무진과 장의버스 중 하나만, 또는 둘 다 고르실 수 있습니다.')+'</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
       '<li class="pl-gh" aria-hidden="true">무료</li><li class="pl-row free"><span class="pl-t"><span class="pl-tt">무료로 해 드리는 것</span></span><small class="pl-s">고인 이송 차량&nbsp;· 모바일 부고&nbsp;· 장지 안내&nbsp;· 화장 예약</small><span class="pl-amt free">무료</span><span class="pl-act"></span></li>'+
     '</ul>'+
-    '<p class="pl-note">장례지도사 · 입관지도사 · 입관용품과 관은 꼭 있어야 해서 빼지 않습니다. 쓰지 않으실 것은 선택을 끄시거나 −&nbsp;를 누르시면 금액 그대로 100% 공제되고, 더 필요하신 것은 고르시거나 +&nbsp;로 더하시면 됩니다. 수의는 면 · 저마 · 대마 중에 골라 주시고, 미리 준비해 두셨다면 「자가수의」를 골라 주십시오. 관을 더 좋은 것으로 바꾸고 싶으시면 <a href="#upgrade" data-a="up">바꾸실 수 있는 수의 · 관</a>을 봐 주십시오.</p>';
+    '<p class="pl-note">장례지도사 · 입관지도사 · 관 · 입관용품은 필수 항목이라 빼지 않고, 상품 금액에 들어 있습니다. 쓰지 않으실 것은 선택을 끄시거나 −&nbsp;를 누르시면 금액 그대로 100% 공제되고, 더 필요하신 것은 고르시거나 +&nbsp;로 더하시면 됩니다. 수의는 면 · 저마 · 대마 중에 골라 주시고, 미리 준비해 두셨다면 「자가수의」를 골라 주십시오. 관을 더 좋은 것으로 바꾸고 싶으시면 <a href="#upgrade" data-a="up">바꾸실 수 있는 수의 · 관</a>을 봐 주십시오.</p>';
   dxKeys().forEach(k=>dxUpdRow(k,true));
   const up=$('[data-a="up"]',$('#dx-prod')); if(up) up.addEventListener('click',dxGoUp);
 }
@@ -3469,7 +3475,7 @@ function dxSetStep(id,q,min,max){ const o=$('#o-'+id.replace(/:/g,'-')); if(!o) 
 function dxUpdRow(k,init){
   const r=$('#pl-'+k); if(!r) return;
   const L=DX_L[k], a=$('.pl-amt',r), prev=a.innerHTML;
-  if(dxIsLock(k)){ a.innerHTML=dWon(dxBaseAmt(k)); $('.pl-tt',r).textContent=dxName(k); return; }
+  if(dxIsLock(k)){ a.innerHTML='<span class="pl-req">필수</span>'; $('.pl-tt',r).textContent=dxName(k); const s0=$('.pl-s',r); if(s0) s0.innerHTML=dNb(dxSubText(k)); return; }
   const b=dxBaseAmt(k), n=dxNowAmt(k), q=DX.q[k], cut=b>0&&n===0, off=cut&&!L.opts;   /* 자가수의는 고른 것이라 줄을 긋지 않습니다 */
   r.classList.toggle('off',off); r.classList.toggle('add',b===0&&n===0);
   a.innerHTML=cut?'<span class="minus">공제 '+dMan(-b)+'</span>':b===0&&n===0?'<span class="zero">0원</span>':dWon(n);
@@ -3541,11 +3547,11 @@ function dxSetBurial(b){
   if(!DX.type) return;
   DX.q.daer=dxBaseQ('daer');
   dxBuild(); dxUpdSum();
-  toast(b==='bur'?'매장용 오동나무관(30만 원)과 궁중대렴이 들어갑니다':'화장용 오동나무관(20만 원)으로 들어갑니다');
+  toast(b==='bur'?'매장용 오동나무관과 궁중대렴이 들어갑니다 (상품 +20만 원)':'화장용 오동나무관으로 들어갑니다');
 }
 function dxUpdUrn(){
   $('#dx-urn').hidden=DX.burial==='bur';
-  $('#dx-bur-n').textContent=DX.burial==='bur'?'매장하시면 관이 매장용 오동나무관(30만 원)으로 바뀌고, 궁중대렴을 기본으로 넣어 드립니다. 유골함은 필요 없습니다. 묘지 비용은 별도입니다.':'두 상품 모두 화장 기준입니다. 아직 정하지 못하셨으면 화장으로 두셔도 됩니다.';
+  $('#dx-bur-n').textContent=DX.burial==='bur'?'매장하시면 관이 매장용 오동나무관으로 바뀌고 궁중대렴을 기본으로 넣어 드려, 상품 금액이 20만 원 늘어납니다. 유골함은 필요 없습니다. 묘지 비용은 별도입니다.':'두 상품 모두 화장 기준입니다. 아직 정하지 못하셨으면 화장으로 두셔도 됩니다.';
 }
 function dxSetOpt(k,i){ const L=DX_L[k]; if(!L||!L.opts||DX.q[k]===i) return; DX.q[k]=i;
   if(k==='shroud'&&i===0) toast('자가수의로 모시고, 면수의 금액을 공제했습니다');
@@ -3566,7 +3572,7 @@ function dxStepQ(id,d){
 function estLines(){
   const L=[];
   dxKeys().forEach(k=>{ const D=DX_L[k];
-    if(dxIsLock(k)){ L.push([D.g,dxBaseAmt(k),'',null,k==='dir'?'1명':k==='ipg'?'2명':k==='goods'?'50여 가지':dxName(k),k==='coffin'?null:k==='goods'?'수시 · 염습 · 입관 · 발인에 쓰는 용품':dxSubText(k).replace(/ · 1명 10만 원$/,'')]); return; }
+    if(dxIsLock(k)){ L.push([D.g,0,'','필수',k==='dir'?'1명':k==='ipg'?'2명':k==='goods'?'50여 가지':dxName(k),k==='coffin'?null:k==='goods'?'수시 · 염습 · 입관 · 발인에 쓰는 용품':dxSubText(k).replace(/ · 1명 10만 원$/,'')]); return; }
     const n=dxNowAmt(k), b=dxBaseAmt(k); if(!n) return;
     if(D.rows){ L.push([D.g,n,'',null,dxCntText(k),(k==='staff'?'1인 12만 원':'남성용 5만 원 · 여성용 3만 원')+(n!==b?(b?' · 상품 구성보다 '+dSMan(n-b):' · 더하신 것'):'')]); return; }
     const nm=D.steps?dxQText(k):k==='daer'&&DX.q.flower===0?'궁중대렴 (꽃장식 없이)':(D.en||D.n);
@@ -3671,7 +3677,7 @@ function saveEstImg(){
     if(XC.length){ y+=48; x.textAlign='left'; x.font=fnt(700,24,SANS); x.fillStyle='#6b706c'; x.fillText('공제 항목 · 합계에 들어가지 않음',CX,y); y+=4;
       XC.forEach(r=>{ const base=y+40; x.textAlign='left'; x.font=fnt(500,26,SANS); x.fillStyle='#8a8f8b'; x.fillText(r[0],CX,base); x.fillText(r[1],IX,base); x.fillRect(IX,base-9,Math.min(x.measureText(r[1]).width,VX-IX-190),2); x.textAlign='right'; const vt=won(-r[2]); x.fillText(vt,VX,base); x.fillRect(VX-x.measureText(vt).width,base-9,x.measureText(vt).width,2); y+=54; }); y+=6; }
     y+=40; x.fillStyle='#1a1e1b'; x.fillRect(72,y,W-144,3);
-    x.textAlign='left'; x.font=fnt(700,32,SANS); x.fillText('합계',80,y+70); x.textAlign='right'; x.font=fnt(900,52); x.fillText(won(L.reduce((a,l)=>a+l[1],0)),W-80,y+76);
+    x.textAlign='left'; x.font=fnt(700,32,SANS); x.fillText('합계',80,y+70); x.textAlign='right'; x.font=fnt(900,52); x.fillText(won(estTotal()),W-80,y+76);   /* 필수 항목은 금액 대신 「필수」라 줄 금액을 더하지 않고 합계를 씀 */
     if(urnSep()){ x.textAlign='left'; x.font=fnt(700,26,SANS); x.fillStyle='#1a1e1b'; x.fillText('※ '+URN_NOTE,80,y+130); y+=62; }
     x.textAlign='left'; x.fillStyle='#f1f1ee'; x.fillRect(72,y+112,W-144,64); x.fillStyle='#1a1e1b'; x.font=fnt(700,28,SANS); x.fillText('현장에서 이 견적을 보여 주시면 그대로 진행해 드립니다',96,y+154);
     x.font=fnt(500,24,SANS); x.fillStyle='#59615b'; x.fillText('미리 내는 돈 없이 장례를 마친 뒤 정산 · 장례식장 · 화장장 · 장지 비용은 별도',72,y+222); x.fillStyle='#1a1e1b'; x.font=fnt(700,30,SANS); x.fillText('24시간 상담 1661-4214',72,y+268);
