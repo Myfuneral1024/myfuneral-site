@@ -1004,7 +1004,7 @@ const SD=(()=>{
   function base(M){ const R=M.base; let rows='';
     const c=r=>r?'<th>'+esc(r.g)+'</th><td>'+nb(r.t)+'</td><td class="amt'+(r.req?' rq':'')+'">'+(r.req?'필수':won(r.v))+'</td>':'<th class="em"></th><td></td><td></td>';   /* 필수 항목(장례지도사 · 입관지도사 · 관 · 입관용품)은 금액 없이 (2026-12-02) */
     for(let i=0;i<R.length;i+=2) rows+='<tr>'+c(R[i])+c(R[i+1])+'</tr>';
-    return sec('02','기본 상품 내역','<b>'+esc(M.prod)+'</b> 상품에 들어 있는 것')+
+    return sec('02','기본 상품 내역','<b>'+esc(M.prodBase||M.prod)+'</b> 상품에 들어 있는 것')+
       '<table class="est base"><colgroup><col style="width:21mm"><col style="width:45mm"><col style="width:25mm"><col style="width:21mm"><col style="width:45mm"><col style="width:25mm"></colgroup>'+
       '<thead><tr><th>항목</th><th>내용</th><th>금액</th><th>항목</th><th>내용</th><th>금액</th></tr></thead><tbody>'+rows+'</tbody>'+
       '<tfoot><tr class="sum"><th colspan="4">기본 상품 금액 (필수 항목 포함)</th><td colspan="2" class="amt">'+won(M.B)+'</td></tr></tfoot></table>'; }
@@ -1016,8 +1016,8 @@ const SD=(()=>{
       '<thead><tr><th>항목</th><th>내용</th><th>구분</th><th>금액</th></tr></thead><tbody>'+body+'</tbody>'+
       (R.length?'<tfoot><tr class="sum"><th colspan="3">추가 · 변경 합계</th><td class="amt">'+sw(M.C)+'</td></tr></tfoot>':'')+'</table>'; }
   function total(M){
-    const r='<tr><th>기본 상품</th><td>'+nb(M.prod)+'</td><td class="amt">'+won(M.B)+'</td></tr>'+
-      '<tr><th>추가 · 변경</th><td>'+(M.chg.length?M.chg.length+'건 (위 03)':'없음')+'</td><td class="amt">'+(M.C?sw(M.C):'0원')+'</td></tr>'+
+    const r='<tr><th>기본 상품</th><td>'+nb(M.prodBase||M.prod)+'</td><td class="amt">'+won(M.B)+'</td></tr>'+
+      '<tr><th>추가 · 변경</th><td>'+(M.chg.length?nb([...new Set(M.chg.map(r=>r.g))].join(' · '))+' (위 03)':'없음')+'</td><td class="amt">'+(M.C?sw(M.C):'0원')+'</td></tr>'+
       (M.disc.length?M.disc.map(d=>'<tr><th>할인</th><td>'+nb(d.t)+(d.s?'<small>'+nb(d.s)+'</small>':'')+'</td><td class="amt">'+won(-d.v)+'</td></tr>').join(''):'<tr><th>할인</th><td>없음</td><td class="amt">0원</td></tr>');
     return sec('04','정산 금액')+'<table class="est tot"><colgroup><col style="width:30mm"><col style="width:102mm"><col style="width:50mm"></colgroup><tbody>'+r+'</tbody>'+
       '<tfoot><tr><th>정산 금액</th><td>기본 상품'+(M.C?(M.C>0?' + ':' − ')+'추가 · 변경':'')+(M.D?' − 할인':'')+'</td><td class="amt total">'+won(M.T)+'</td></tr></tfoot></table>'+
@@ -1056,7 +1056,7 @@ const SD=(()=>{
   /* 글로 보내기 */
   function text(M){ const L=['[나만의장례] 장례 정산서','정산일 '+(M.date||'')+' · No. '+M.no];
     M.info.forEach(([k,v])=>{ if(v) L.push('· '+k+': '+v); });
-    L.push('','■ 기본 상품 · '+M.prod+' — '+won(M.B)); M.base.forEach(r=>L.push('  - '+r.g+' '+r.t+' '+(r.req?'(필수)':won(r.v))));
+    L.push('','■ 기본 상품 · '+(M.prodBase||M.prod)+' — '+won(M.B)); M.base.forEach(r=>L.push('  - '+r.g+' '+r.t+' '+(r.req?'(필수)':won(r.v))));
     L.push('','■ 추가 · 변경'+(M.chg.length?' — '+sw(M.C):' — 없음')); M.chg.forEach(r=>L.push('  - ['+r.tag+'] '+r.g+' '+r.t+' '+sw(r.v)));
     if(M.disc.length){ L.push('','■ 할인 — '+won(-M.D)); M.disc.forEach(d=>L.push('  - '+d.t+(d.s?' ('+d.s+')':'')+' '+won(-d.v))); }
     L.push('','▶ 정산 금액: '+won(M.T));
@@ -1099,15 +1099,16 @@ function pageCanvas(page,outW){
   return cv; }
 
 /* ══ 고객 정산서 (장례 기록 → 정산서) ══ */
-function settleModel(f){ const d=f.data||{}, t=d.type, fam=t==='fam', C=d.cost||{}, b=BASE(t,d.bur);
+function settleModel(f){ const d=f.data||{}, t=d.type, fam=t==='fam', C=d.cost||{}, b=BASE(t,d.bur), bc=BASE(t,'cre');   /* 기본 상품은 늘 화장 기준 (bc), 매장이면 03 맨 앞에 「매장 +20만 원」 (2026-12-02 저녁) */
   const LB={coffin:'관',shroud:'수의',ipgwan:'입관',binso:'빈소 헌화',car:'장의 차량'};
   const o={base:[],chg:[],disc:[]};
-  [['장례지도사',fam?'1명 · 3일 동안':'1명'],['입관지도사','2명 · 염습 · 입관'],['관',opt('coffin',b.coffin)[1]],['입관용품','50여 가지']].forEach(r=>o.base.push({g:r[0],t:r[1],v:0,req:1}));   /* 필수 항목 · 금액 없이 */
-  ['shroud','ipgwan','binso','car'].forEach(k=>{ const id=b[k]; if(!id||id==='none') return; const ob=opt(k,id); o.base.push({g:LB[k],t:k==='binso'?ob[1].replace('헌화 ',''):ob[1],v:ob[2]*10000}); });
+  [['장례지도사',fam?'1명 · 3일 동안':'1명'],['입관지도사','2명 · 염습 · 입관'],['관',opt('coffin',bc.coffin)[1]],['입관용품','50여 가지']].forEach(r=>o.base.push({g:r[0],t:r[1],v:0,req:1}));   /* 필수 항목 · 금액 없이 */
+  ['shroud','ipgwan','binso','car'].forEach(k=>{ const id=bc[k]; if(!id||id==='none') return; const ob=opt(k,id); o.base.push({g:LB[k],t:k==='binso'?ob[1].replace('헌화 ',''):ob[1],v:ob[2]*10000}); });
   const SMR=[['staff','접객 도우미',['첫째 날','둘째 날'],'명',[STAFF_WON,STAFF_WON]],['mourn','상복',['남성용','여성용'],'벌',MOURN]];
   const smT=(rw,c,u)=>rw.map((r,i)=>c[i]?r+' '+c[i]+u:'').filter(Boolean).join(' · ');
   SMR.forEach(([k,g,rw,u,pr])=>{ const c=b[k], v=c[0]*pr[0]+c[1]*pr[1]; if(v) o.base.push({g,t:smT(rw,c,u),v}); });
-  o.B=(CORE[t]+(d.bur==='bur'?CORE_BUR:0))*10000+o.base.reduce((s,r)=>s+r.v,0);   /* 기본 상품 금액 = 필수 묶음 + 기본 구성 */
+  o.B=CORE[t]*10000+o.base.reduce((s,r)=>s+r.v,0);   /* 기본 상품 금액(화장 기준) = 필수 묶음 + 기본 구성 */
+  if(d.bur==='bur') o.chg.push({g:'매장',t:'화장 → 매장으로 모심',s:'매장용 오동나무관 +10만 원 · 궁중대렴 +10만 원',tag:'변경',v:200000});
   const short=x=>x.replace(' (편도)','').replace(' (왕복)',''), val=(k,id)=>{ const x=opt(k,id); return x?x[2]*10000:0; };
   ['coffin','shroud','ipgwan','binso','car'].forEach(k=>{ if(k==='binso'&&!fam) return; const bid=b[k]||'none', cid=C[k]||'none'; if(bid===cid) return;
     const ob=opt(k,bid), oc=opt(k,cid), bv=val(k,bid), cv=val(k,cid);
@@ -1125,7 +1126,7 @@ function settleModel(f){ const d=f.data||{}, t=d.type, fam=t==='fam', C=d.cost||
   o.D=o.disc.reduce((s,r)=>s+r.v,0); o.T=o.B+o.C-o.D;
   const prod=PROD[t].n+' · '+(d.bur==='bur'?'매장':'화장'), ba=(d.sched||{}).ba||{};
   const per=[fmtDot(f.start_on),ba.d&&ba.d!==f.start_on?fmtDot(ba.d):''].filter(Boolean).join(' ~ ');
-  return Object.assign(o,{no:f.case_no||'',date:fmtDot(d.paid&&d.payd?d.payd:today()),prod,
+  return Object.assign(o,{no:f.case_no||'',date:fmtDot(d.paid&&d.payd?d.payd:today()),prod,prodBase:d.bur==='bur'?PROD[t].n+' · 화장 기준':prod,
     info:[['고인 성함',f.deceased_name?'故 '+f.deceased_name:''],['장례 형태',prod],['유가족 대표',f.chief_name||''],['고인과 관계',d.chief_rel||''],['대표 연락처',f.chief_phone?telFmt(f.chief_phone):''],['장례 기간',per],['장례식장',[d.hall,d.room].filter(Boolean).join(' ')],['화장장 · 장지',[d.bur==='bur'?'':d.crem,d.grave].filter(Boolean).join(' · ')]],
     pay:{m:d.pay?[d.pay]:[],acct:SETTINGS.bank||'',paid:!!d.paid,payd:d.paid?fmtDot(d.payd||''):''},msg:'',dir:f.owner_name||'',dirT:f.owner_phone?telFmt(f.owner_phone):'',rep:f.chief_name||'',rel:d.chief_rel||''}); }
 on(/^\/f\/(\d+)\/s$/,async m=>{
