@@ -682,6 +682,7 @@ footer.foot{border-top:1px solid var(--ink);background:var(--surface);padding-bl
 @media (max-width:700px){.guides{grid-template-columns:minmax(0,1fr)}}
 .foot-guides{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .foot-guides a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-underline-offset:3px}
+.foot-guides .ft-admin{margin-left:auto;color:var(--muted);font-size:13px}   /* 관리자 메뉴 (2026-12-06 · 비밀번호로 잠김) */
 
 /* 안내 화면 */
 .sec>h2 .sec-n{margin-right:.45em;font-weight:900;color:var(--pine)}
