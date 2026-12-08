@@ -961,22 +961,27 @@ const DX_L={
   flower:{g:'입관',n:'입관 생화 꽃장식',en:'생화 꽃장식',s:'관 안을 생화로 곱게 채워, 고인을 꽃자리에 편안히 모셔 드립니다',p:200000,max:1,u:'',pick:1},
   daer:{g:'입관',n:'궁중대렴',s:'수의를 입혀 드린 고인을 베로 감싸 정성껏 묶어 드립니다 · 꽃장식과 함께면 10만 원',max:1,u:'',pick:1},
   hh:{g:'빈소 헌화',n:'빈소 헌화',s:'조문객이 영정 앞에 올리는 국화',steps:[['없음',0],['30송이',50000],['50송이',70000]],opts:[1,2,0],ol:['헌화 안 함'],z0:'분향만 하셔도 됩니다'},
-  limo:{g:'장의 차량',n:'리무진 (편도)',s:'1차 장지 또는 화장장까지 고인을 모십니다 · 40만 원',p:400000,max:1,u:'대',alt:'van',pick:1},
-  van:{g:'장의 차량',n:'스타리아 · 카니발',s:'리무진 대신 고인을 모시는 차입니다 · 30만 원',p:300000,max:1,u:'대',alt:'limo',pick:1},
-  bus:{g:'장의 차량',n:'장의버스 (왕복)',s:'가족과 조문객이 함께 타고 다녀옵니다 · 40만 원',p:400000,max:1,u:'대',pick:1},
-  staff:{g:'접객 도우미',n:'접객 도우미',s:'1인 12만 원 · 4일장 이상은 현장에서 상담해 드립니다',rows:[['첫째 날',120000],['둘째 날',120000]],u:'명',max:6},
+  bus:{g:'장의 차량',n:'장의버스 (왕복)',sn:'장의버스',s:'고인을 모시고 가족이 함께 타고 다녀옵니다 · 40만 원',p:400000,max:1,u:'대',pick:1},
+  limo:{g:'장의 차량',n:'리무진 (편도)',sn:'리무진',s:'1차 장지 또는 화장장까지 고인을 모십니다 · 장의버스 대신 고르셔도 금액이 같습니다',p:400000,max:1,u:'대',alt:'van',pick:1},
+  van:{g:'장의 차량',n:'스타리아 · 카니발',sn:'스타리아 · 카니발',s:'장의버스 대신 고인을 모시는 차입니다 · 30만 원',p:300000,max:1,u:'대',alt:'limo',pick:1},
+  staff:{g:'접객 도우미',n:'접객 도우미',s:'빈소에서 조문객 맞이와 접객을 돕습니다',rows:[['장례 기간 동안',120000]],u:'명',hr:10,ut:'1명 10시간 · 12만 원',max:10},
   mourn:{g:'상복',n:'상복',s:'남성용에는 셔츠 · 타이가 함께 있습니다 · 갖고 계신 분은 빼고 세어 주십시오',rows:[['남성용',50000],['여성용',30000]],u:'벌',max:10}
 };
 /* 상품마다 줄 순서 · 묶음 제목 */
 const DX_SECS={
-  nob:[['필수 항목',['dir','ipg','coffin','goods']],['수의 · 입관',['shroud','flower','daer']],['장의 차량',['limo','van','bus']],['필요하시면 더하실 수 있습니다',['mourn']]],
-  fam:[['필수 항목',['dir','ipg','coffin','goods']],['수의 · 입관',['shroud','flower','daer']],['빈소',['hh','staff','mourn']],['장의 차량',['limo','bus']]]
+  nob:[['필수 항목',['dir','ipg','coffin','goods']],['수의 · 입관',['shroud','flower','daer']],['장의 차량',['bus','limo','van']],['필요하시면 더하실 수 있습니다',['mourn']]],
+  fam:[['필수 항목',['dir','ipg','coffin','goods']],['수의 · 입관',['shroud','flower','daer']],['빈소',['hh','staff','mourn']],['장의 차량',['bus','limo']]]
 };
 const dxKeys=t=>[].concat(...DX_SECS[t||DX.type].map(s=>s[1]));
 /* 상품에 들어 있는 수 */
 function dxBaseQ(k,t,bur){ t=t||DX.type; bur=bur||DX.burial;
-  if(k==='staff') return [1,1]; if(k==='mourn') return t==='fam'?[2,2]:[0,0];
-  if(k==='hh') return 1; if(k==='daer') return bur==='bur'?1:0; if(k==='van'||k==='bus') return 0; return 1; }
+  if(k==='staff') return [2]; if(k==='mourn') return t==='fam'?[2,2]:[0,0];   /* 도우미 : 장례 기간 동안 2명 (1명 10시간 · 2026-12-08 사용자 지시) */
+  if(k==='hh') return 1; if(k==='daer') return bur==='bur'?1:0; if(k==='van'||k==='limo') return 0; return 1; }   /* 장의 차량은 장의버스가 기본 (2026-12-08) */
+/* 장의버스 대신 리무진 · 스타리아로 바꾸신 것 : {from:'bus', to:키} 또는 null — 견적 · 금액 정리에 「장의버스 → 리무진」 한 줄로 */
+const DX_CAR=['bus','limo','van'];
+function dxCarSwap(){ const ks=dxKeys().filter(k=>DX_CAR.includes(k)); const base=ks.filter(k=>dxBaseQ(k)>0);
+  if(base.length!==1) return null; const from=base[0]; if(DX.q[from]) return null;
+  const to=ks.find(k=>k!==from&&DX.q[k]); return to?{from,to}:null; }
 /* 지금 금액 (원) */
 function dxAmt(k,q,t,bur){ t=t||DX.type; bur=bur||DX.burial; const L=DX_L[k];
   if(k==='dir') return DX_CORE[t]+(bur==='bur'?DX_CORE_BUR:0);   /* 필수 묶음 금액은 이 줄에만 (화면에는 「필수」) */
@@ -1015,14 +1020,18 @@ function dxSubText(k){ const L=DX_L[k];
   if(k==='daer') return DX.q.flower===0?(DX.q.daer?'꽃장식 없이 궁중대렴만 하시면 20만 원입니다':'수의를 입혀 드린 고인을 베로 감싸 정성껏 묶어 드립니다 · 꽃장식 없이 하시면 20만 원'):L.s;
   return L.s; }
 function dxCntText(k,v){ const L=DX_L[k]; v=v||DX.q[k];
-  return L.rows.map((r,i)=>v[i]?r[0]+' '+v[i]+L.u:'').filter(Boolean).join(' · ')||'없음'; }
+  return L.rows.map((r,i)=>v[i]?r[0]+' '+v[i]+L.u+(L.hr?' ('+v[i]*L.hr+'시간)':''):'').filter(Boolean).join(' · ')||'없음'; }
+const dxHrText=(k,n)=>n+DX_L[k].u+(DX_L[k].hr?' ('+n*DX_L[k].hr+'시간)':'');
 function dxQText(k,q){ const L=DX_L[k]; if(q===undefined) q=DX.q[k];
   if(L.steps) return L.steps[q][0]; return q+(L.u||''); }
 /* 상품 구성과 달라진 것 : {add:[[글, 원]], cut:[[글, 원(음수)]]} — 인원 · 벌 수는 날짜 · 성별마다 한 줄 (금액 정리에 쓴다) */
 const dxStepNm=t=>String(t).replace(/^(기본|중급|고급) · /,'');
 function dxDiffs(){ const add=[], cut=[], put=(t,d)=>{ if(d) (d>0?add:cut).push([t,d]); };
+  const sw=dxCarSwap();
   dxKeys().forEach(k=>{ if(dxIsLock(k)) return; const D=DX_L[k], b=dxBaseQ(k), q=DX.q[k];
-    if(D.rows){ D.rows.forEach((r,i)=>{ const n=((q||[])[i]||0)-(b[i]||0); put(D.g+' '+r[0]+' '+(n>0?'+':'−')+Math.abs(n)+D.u,n*r[1]); }); return; }
+    if(sw&&k===sw.from) return;
+    if(sw&&k===sw.to){ put(D.g+' '+DX_L[sw.from].sn+' → '+D.sn,dxNowAmt(k)-dxBaseAmt(sw.from)); return; }
+    if(D.rows){ D.rows.forEach((r,i)=>{ const n=((q||[])[i]||0)-(b[i]||0); put(D.g+' '+(D.rows.length>1?r[0]+' ':'')+(n>0?'+':'−')+dxHrText(k,Math.abs(n)),n*r[1]); }); return; }
     const d=dxNowAmt(k)-dxBaseAmt(k); if(!d) return;
     if(D.steps) put((dxStepNm(dxQText(k,b)).includes(D.g)?'':D.g+' ')+dxStepNm(dxQText(k,b))+' → '+(k==='hh'&&q===0?'안 함':dxStepNm(dxQText(k,q))),d);
     else put(k==='daer'&&DX.q.flower===0&&q?'궁중대렴 (꽃장식 없이)':(D.en||D.n),d); });
@@ -1054,7 +1063,7 @@ const DX_HONEST={
   staff:'조문객이 많지 않으면 가족분들이 직접 맞으셔도 괜찮습니다.',
   shroud:'미리 준비해 두신 수의(자가수의)로 정성껏 입혀 드립니다. 상품의 면수의 금액은 공제해 드리고, 염습과 입관은 <b>똑같이</b> 해 드립니다.',
   mourn:'갖고 계신 검은 옷으로 대신하셔도 괜찮습니다.',
-  limo:'화장장 안에 있는 장례식장을 쓰시면 장의 차량 없이도 모실 수 있습니다.',
+  bus:'화장장 안에 있는 장례식장을 쓰시면 장의 차량 없이도 모실 수 있습니다.',
   daer:'궁중대렴을 하지 않으셔도 염습과 입관은 <b>똑같이</b> 정성껏 해 드립니다.'
 };
 
@@ -1063,7 +1072,7 @@ const dxStep=(id,lbl,cls)=>'<span class="dx-step'+(cls?' '+cls:'')+'"><button ty
 function dxCntHTML(k){
   const L=DX_L[k];
   return '<div class="pl-cnt" role="group" aria-label="'+(k==='staff'?'접객 도우미 인원':'상복 벌 수')+'">'+
-    L.rows.map((r,i)=>'<div class="pl-st"><span class="l">'+r[0]+'<small>1'+L.u+' '+dMan(r[1])+'</small></span>'+dxStep(k+':'+i,r[0])+'</div>').join('')+
+    L.rows.map((r,i)=>'<div class="pl-st"><span class="l">'+r[0]+'<small>'+(L.ut||'1'+L.u+' '+dMan(r[1]))+'</small></span>'+dxStep(k+':'+i,(L.rows.length>1?r[0]:L.n))+'</div>').join('')+
     '<p class="pl-diff" id="d-'+k+'"></p></div>';
 }
 /* 고르는 줄 (수의) : 하나만 고릅니다 · 수량이 아니라 선택 (2026-11-26 사용자 지시) */
@@ -1094,7 +1103,7 @@ function dxBuild(){
     '<div class="dx-prod-hd"><h3 class="dx-prod-name" id="dx-prod-name">'+t.name+'</h3><p class="dx-prod-price"><b>'+dxTotal().toLocaleString('ko-KR')+'</b>원</p></div>'+
     '<p class="dx-prod-desc">'+dEsc(t.desc)+'</p></div>'+
     '<div class="pl-h"><b>상품 구성</b><small>고르신 것만 금액에 들어갑니다 · 빼시면 100% 공제</small></div>'+
-    '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+(s[0]==='장의 차량'?'<li class="pl-ghn">'+(DX.type==='nob'?'리무진과 스타리아&nbsp;· 카니발 중 하나, 장의버스는 함께 고르실 수 있습니다. 차가 필요 없으시면 모두 빼셔도 됩니다.':'리무진과 장의버스 중 하나만, 또는 둘 다 고르실 수 있습니다.')+'</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
+    '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+(s[0]==='장의 차량'?'<li class="pl-ghn">'+(DX.type==='nob'?'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 스타리아&nbsp;· 카니발로 바꾸시면 10만&nbsp;원 덜 듭니다.':'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 둘 다 쓰시면 40만&nbsp;원이 더해집니다.')+'</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
       '<li class="pl-gh" aria-hidden="true">무료</li><li class="pl-row free"><span class="pl-t"><span class="pl-tt">무료로 해 드리는 것</span></span><small class="pl-s">고인 이송 차량&nbsp;· 모바일 부고&nbsp;· 장지 안내&nbsp;· 화장 예약</small><span class="pl-amt free">무료</span><span class="pl-act"></span></li>'+
     '</ul>'+
     '<p class="pl-note">장례지도사 · 입관지도사 · 관 · 입관용품은 필수 항목이라 빼지 않고, 상품 금액에 들어 있습니다. 쓰지 않으실 것은 선택을 끄시거나 −&nbsp;를 누르시면 금액 그대로 100% 공제되고, 더 필요하신 것은 고르시거나 +&nbsp;로 더하시면 됩니다. 수의는 면 · 저마 · 대마 중에 골라 주시고, 미리 준비해 두셨다면 「자가수의」를 골라 주십시오. 관을 더 좋은 것으로 바꾸고 싶으시면 <a href="#upgrade" data-a="up">바꾸실 수 있는 수의 · 관</a>을 봐 주십시오.</p>';
@@ -1108,19 +1117,20 @@ function dxUpdRow(k,init){
   const r=$('#pl-'+k); if(!r) return;
   const L=DX_L[k], a=$('.pl-amt',r), prev=a.innerHTML;
   if(dxIsLock(k)){ a.innerHTML='<span class="pl-req">필수</span>'; $('.pl-tt',r).textContent=dxName(k); const s0=$('.pl-s',r); if(s0) s0.innerHTML=dNb(dxSubText(k)); return; }
-  const b=dxBaseAmt(k), n=dxNowAmt(k), q=DX.q[k], cut=b>0&&n===0, off=cut&&!L.opts;   /* 자가수의는 고른 것이라 줄을 긋지 않습니다 */
-  r.classList.toggle('off',off); r.classList.toggle('add',b===0&&n===0);
-  a.innerHTML=cut?'<span class="minus">공제 '+dMan(-b)+'</span>':b===0&&n===0?'<span class="zero">0원</span>':dWon(n);
+  const sw=dxCarSwap(), swf=!!(sw&&sw.from===k);   /* 다른 차로 바꾼 장의버스는 공제가 아니라 바꾼 것 */
+  const b=dxBaseAmt(k), n=dxNowAmt(k), q=DX.q[k], cut=b>0&&n===0&&!swf, off=cut&&!L.opts;   /* 자가수의는 고른 것이라 줄을 긋지 않습니다 */
+  r.classList.toggle('off',off); r.classList.toggle('add',(b===0||swf)&&n===0);
+  a.innerHTML=cut?'<span class="minus">공제 '+dMan(-b)+'</span>':n===0?'<span class="zero">0원</span>':dWon(n);
   if(prev!==a.innerHTML) dxAnim(a,init);
   if(k==='daer'||k==='shroud'){ const s=$('.pl-s',r); if(s) s.innerHTML=dNb(dxSubText(k)); }
   if(L.rows){ q.forEach((n,i)=>dxSetStep(k+':'+i,n+L.u,n<=0,n>=L.max));
-    const d=n-b, bt=dxCntText(k,dxBaseQ(k)), same=String(q)===String(dxBaseQ(k));
-    $('#d-'+k).innerHTML=same?(b?'상품 구성 그대로입니다':'필요하시면 + 로 더해 주십시오'):d?(b?'상품 구성('+dNb(bt)+')보다 ':'')+'<b>'+dSMan(d)+'</b>':'상품 구성('+dNb(bt)+')과 금액이 같습니다'; }
+    const d=n-b, bt=L.rows.length>1?dxCntText(k,dxBaseQ(k)):dxBaseQ(k)[0]+L.u, same=String(q)===String(dxBaseQ(k)), now=L.hr?'지금 '+dxHrText(k,q[0])+' · ':'';
+    $('#d-'+k).innerHTML=same?(b?'상품 구성 그대로입니다'+(L.hr?' · '+dxHrText(k,q[0]):''):'필요하시면 + 로 더해 주십시오'):d?now+(b?(L.hr?'상품 구성 '+dNb(bt)+'보다 ':'상품 구성('+dNb(bt)+')보다 '):'')+'<b>'+dSMan(d)+'</b>':'상품 구성('+dNb(bt)+')과 금액이 같습니다'; }
   else if(L.opts) $$('[data-opt]',r).forEach(bt=>bt.setAttribute('aria-pressed',String(+bt.dataset.opt.split(':')[1]===q)));
   else if(L.steps) dxSetStep(k,dxQText(k),q<=0,q>=L.steps.length-1);
   else if(L.pick){ const pb=$('[data-pick="'+k+'"]',r); if(pb){ pb.setAttribute('aria-pressed',String(!!q)); $('.lb',pb).textContent=q?'선택함':'선택'; } r.classList.toggle('pl-on',!!q); }
   else dxSetStep(k,dxQText(k),q<=0,q>=L.max);
-  const f=$('.dx-fold',r); if(f) f.classList.toggle('open',cut&&!(k==='limo'&&DX.q.van));
+  const f=$('.dx-fold',r); if(f) f.classList.toggle('open',cut);
 }
 function dxUpdTypePrices(){ Object.keys(DX_TYPES).forEach(t=>{ const el=$('[data-tp="'+t+'"]'); if(el) el.innerHTML=(dxTotal(t)/10000)+'<small>만 원</small>'; }); }
 
@@ -1193,12 +1203,14 @@ function dxStepQ(id,d){
   const p=id.split(':');
   const k=p[0], L=DX_L[k]; if(!L||dxIsLock(k)) return;
   if(L.rows){ const i=+p[1], v=DX.q[k].slice(); v[i]=Math.max(0,Math.min(L.max,v[i]+d)); DX.q[k]=v;
-    if(v[0]+v[1]===0&&dxBaseAmt(k)>0) toast((k==='staff'?'접객 도우미를':'상복을')+' 공제했습니다'); }
+    if(v.reduce((a,x)=>a+x,0)===0&&dxBaseAmt(k)>0) toast((k==='staff'?'접객 도우미를':'상복을')+' 공제했습니다'); }
   else { const max=L.steps?L.steps.length-1:L.max, q=Math.max(0,Math.min(max,DX.q[k]+d)); if(q===DX.q[k]) return; DX.q[k]=q;
     if(d>0&&L.alt&&DX.q[L.alt]){ DX.q[L.alt]=0; dxUpdRow(L.alt); toast(k==='van'?'리무진 대신 스타리아 · 카니발로 모십니다':'스타리아 · 카니발 대신 리무진으로 모십니다'); }
+    else if(d>0&&(k==='limo'||k==='van')&&DX.q.bus&&dxBaseQ('bus')&&!dxKeys().some(x=>(x==='limo'||x==='van')&&x!==k&&DX.q[x])){   /* 장의버스(기본)를 켠 채 리무진 · 스타리아를 고르면 바꾸기로 · 둘 다 쓰시려면 장의버스를 다시 고르시면 됩니다 */
+      DX.q.bus=0; dxUpdRow('bus'); toast(k==='van'?'장의버스 대신 스타리아 · 카니발로 모십니다 (10만 원 덜 듭니다)':'장의버스 대신 리무진으로 모십니다 · 금액은 같습니다. 둘 다 쓰시려면 장의버스도 골라 주십시오'); }
     else if(k==='shroud'&&!q) toast('자가수의로 모시고, 면수의 금액을 공제했습니다');
     if(k==='flower') dxUpdRow('daer'); }
-  dxUpdRow(k); dxUpdSum();
+  if(DX_CAR.includes(k)) DX_CAR.forEach(x=>dxUpdRow(x)); else dxUpdRow(k); dxUpdSum();
 }
 /* ── 견적 이미지 · 글 · 할인권이 쓰는 줄 : [구분, 금액(원), '', 금액 대신 보일 글, 고른 것, 작은 글] ── */
 function estLines(){
@@ -1206,10 +1218,11 @@ function estLines(){
   dxKeys().forEach(k=>{ const D=DX_L[k];
     if(dxIsLock(k)){ L.push([D.g,0,'','필수',k==='dir'?'1명':k==='ipg'?'2명':k==='goods'?'50여 가지':dxName(k),k==='coffin'?null:k==='goods'?'수시 · 염습 · 입관 · 발인에 쓰는 용품':dxSubText(k).replace(/ · 1명 10만 원$/,'')]); return; }
     const n=dxNowAmt(k), b=dxBaseAmt(k); if(!n) return;
-    if(D.rows){ L.push([D.g,n,'',null,dxCntText(k),(k==='staff'?'1인 12만 원':'남성용 5만 원 · 여성용 3만 원')+(n!==b?(b?' · 상품 구성보다 '+dSMan(n-b):' · 더하신 것'):'')]); return; }
+    if(D.rows){ L.push([D.g,n,'',null,dxCntText(k),(k==='staff'?'1명 10시간 · 12만 원':'남성용 5만 원 · 여성용 3만 원')+(n!==b?(b?' · 상품 구성보다 '+dSMan(n-b):' · 더하신 것'):'')]); return; }
+    const sw=dxCarSwap(); if(sw&&k===sw.to){ const dd=n-dxBaseAmt(sw.from); L.push([D.g,n,'',null,D.n,DX_L[sw.from].sn+' 대신'+(dd?' · 상품 구성보다 '+dSMan(dd):' · 금액 같음')]); return; }
     const nm=D.steps?dxQText(k):k==='daer'&&DX.q.flower===0?'궁중대렴 (꽃장식 없이)':(D.en||D.n);
     if(k==='daer'&&DX.burial==='bur'&&n===b){ L.push([D.g,0,'','매장 포함',nm,'매장으로 모심 +20만 원에 들어 있습니다']); return; }   /* 매장 기본 궁중대렴은 「모시는 방식 · 매장 +20만 원」에 (2026-12-02) */
-    L.push([D.g,n,'',null,nm,b?(n!==b?'상품 구성보다 '+dSMan(n-b):(k==='limo'?'1차 장지 또는 화장장까지':null)):'더하신 것']); });
+    L.push([D.g,n,'',null,nm,b?(n!==b?'상품 구성보다 '+dSMan(n-b):null):(k==='limo'?'1차 장지 또는 화장장까지 · 더하신 것':'더하신 것')]); });
   L.push(DX.burial==='cre'?['모시는 방식',0,'','0원','화장','화장장 사용료 별도']:['모시는 방식',dxCalc().M,'',dSWon(dxCalc().M),'매장','매장용 오동나무관 +10만 원 · 궁중대렴 +10만 원 · 묘지 비용 별도']);
   if(urnSep()) L.push(['유골함',0,'','별도','카탈로그를 보시고 상담으로 정합니다','합계에 넣지 않음']);
   if(DX.disc) L.push(['할인',-200000,'',null,'수급자 · 국가유공자']);
@@ -1219,7 +1232,7 @@ function estLines(){
 /* 공제 항목 : [구분, 이름, 금액(원, 음수)] · 합계에는 들어가지 않고 보여 주기만 */
 function estCut(){ const X=[];
   dxKeys().forEach(k=>{ const D=DX_L[k];
-    if(dxIsLock(k)) return; const b=dxBaseAmt(k); if(!b||dxNowAmt(k)) return;
+    if(dxIsLock(k)) return; const b=dxBaseAmt(k); if(!b||dxNowAmt(k)) return; const sw=dxCarSwap(); if(sw&&sw.from===k) return;
     X.push([D.g,k==='shroud'?'면수의 (자가수의 사용)':D.rows?dxCntText(k,dxBaseQ(k)):D.steps?dxQText(k,dxBaseQ(k)):(D.en||D.n),-b]); });
   return X; }
 const estTotal=()=>dxCalc().T;
