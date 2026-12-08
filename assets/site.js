@@ -52,7 +52,7 @@ document.addEventListener('click',e=>{
   const gr=e.target.closest('[data-goto-rel]'); if(gr&&REL[gr.getAttribute('data-goto-rel')]){ PS.rel=gr.getAttribute('data-goto-rel'); PS.tab='jb'; if(!REL[PS.rel].gen) PS.pair=false; }
 });
 
-/* ── 펼침 메뉴 (장례 안내 ▾ · 장례 도구 ▾) ── */
+/* ── 펼침 메뉴 (장례 안내 ▾ · 유골함 ▾ · 장례 도구 ▾) ── */
 (function(){
   const dds=$$('.nav .dd'); if(!dds.length) return;
   const close=except=>dds.forEach(d=>{ if(d!==except){ d.classList.remove('open'); const b=d.querySelector('.nav-b'); if(b) b.setAttribute('aria-expanded','false'); } });

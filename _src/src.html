@@ -93,8 +93,8 @@ button,input,select,textarea{font:inherit;color:inherit}
  .top-in{flex-wrap:wrap;min-height:0;padding-top:8px;gap:8px 12px}
  .nav{order:3;flex:0 0 calc(100% + 2*max(16px,env(safe-area-inset-left,0px)));margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));border-top:1px solid var(--line)}
  .nav ul{position:relative;gap:0}
- .nav li{position:static;flex:1 1 0}
- .nav a,.nav-b{width:100%;min-height:50px;padding:0 4px;border-radius:0;font-size:15px}
+ .nav li{position:static;flex:1 1 auto}   /* 메뉴 5칸 (2026-12-08 유골함 ▾) : 글자 길이만큼 나눠 가짐 */
+ .nav a,.nav-b{width:100%;min-height:50px;padding:0 3px;border-radius:0;font-size:15px}
  .nav a:hover,.nav-b:hover{background:none}
  .nav-b[aria-expanded="true"]{background:var(--sunk)}
  .dd-p{top:100%;left:0;right:0;width:auto;border-radius:0;border-width:1px 0;box-shadow:0 12px 20px rgba(0,0,0,.06);padding:4px max(16px,env(safe-area-inset-left,0px)) 8px}
@@ -106,7 +106,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  .top-cta .lb{display:inline;font-size:15px;font-weight:700;opacity:1}
 }
 @media (max-width:399px){.top-cta{padding:0 12px;gap:6px}.top-cta .lb{font-size:14px}.top-cta .ic{width:18px;height:18px}}
-@media (max-width:359px){.nav a,.nav-b{font-size:14px}}
+@media (max-width:389px){.nav a,.nav-b{font-size:14px;gap:2px;padding:0 2px}.nav-b .chev{width:10px;height:10px}}
 @media (prefers-reduced-motion: reduce){.dd-p,.nav-b .chev{transition:none!important}}
 @media (max-width:760px){.tc-talk{display:none}}
 @media (max-width:560px){.tc-label{display:none}.logo-tag{display:none}.logo-mark{width:30px;height:31px}.logo-word{width:92px;height:18px}.tc-num{font-size:19px}}
@@ -1234,6 +1234,11 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
             <a href="#sangjo"><b>상조에 가입해 두셨다면</b><span>가입 여부 찾기 · 해약할 때</span></a>
           </div></li>
         <li><a href="#price">비용 계산</a></li>
+        <li class="dd"><button class="nav-b" type="button" aria-expanded="false" aria-controls="dd-urn">유골함<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><use href="#ic-chev"/></svg></button>
+          <div class="dd-p" id="dd-urn">
+            <a href="#catalog"><b>유골함 카탈로그</b><span>66가지 · 사진과 금액을 모두 보여 드립니다</span></a>
+            <a href="#urn"><b>유골함 고르는 법</b><span>일반함 · 진공함 차이 · 모실 곳별 안내</span></a>
+          </div></li>
         <li class="dd"><button class="nav-b" type="button" aria-expanded="false" aria-controls="dd-tool">장례 도구<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><use href="#ic-chev"/></svg></button>
           <div class="dd-p" id="dd-tool">
             <a href="#print"><b>출력실</b><span>지방 · 위패 · 축문 · 상중 안내문 · 봉투</span></a>
@@ -2484,7 +2489,7 @@ document.addEventListener('click',e=>{
   const gr=e.target.closest('[data-goto-rel]'); if(gr&&REL[gr.getAttribute('data-goto-rel')]){ PS.rel=gr.getAttribute('data-goto-rel'); PS.tab='jb'; if(!REL[PS.rel].gen) PS.pair=false; }
 });
 
-/* ── 펼침 메뉴 (장례 안내 ▾ · 장례 도구 ▾) ── */
+/* ── 펼침 메뉴 (장례 안내 ▾ · 유골함 ▾ · 장례 도구 ▾) ── */
 (function(){
   const dds=$$('.nav .dd'); if(!dds.length) return;
   const close=except=>dds.forEach(d=>{ if(d!==except){ d.classList.remove('open'); const b=d.querySelector('.nav-b'); if(b) b.setAttribute('aria-expanded','false'); } });

@@ -67,8 +67,8 @@ button,input,select,textarea{font:inherit;color:inherit}
  .top-in{flex-wrap:wrap;min-height:0;padding-top:8px;gap:8px 12px}
  .nav{order:3;flex:0 0 calc(100% + 2*max(16px,env(safe-area-inset-left,0px)));margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));border-top:1px solid var(--line)}
  .nav ul{position:relative;gap:0}
- .nav li{position:static;flex:1 1 0}
- .nav a,.nav-b{width:100%;min-height:50px;padding:0 4px;border-radius:0;font-size:15px}
+ .nav li{position:static;flex:1 1 auto}   /* 메뉴 5칸 (2026-12-08 유골함 ▾) : 글자 길이만큼 나눠 가짐 */
+ .nav a,.nav-b{width:100%;min-height:50px;padding:0 3px;border-radius:0;font-size:15px}
  .nav a:hover,.nav-b:hover{background:none}
  .nav-b[aria-expanded="true"]{background:var(--sunk)}
  .dd-p{top:100%;left:0;right:0;width:auto;border-radius:0;border-width:1px 0;box-shadow:0 12px 20px rgba(0,0,0,.06);padding:4px max(16px,env(safe-area-inset-left,0px)) 8px}
@@ -80,7 +80,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  .top-cta .lb{display:inline;font-size:15px;font-weight:700;opacity:1}
 }
 @media (max-width:399px){.top-cta{padding:0 12px;gap:6px}.top-cta .lb{font-size:14px}.top-cta .ic{width:18px;height:18px}}
-@media (max-width:359px){.nav a,.nav-b{font-size:14px}}
+@media (max-width:389px){.nav a,.nav-b{font-size:14px;gap:2px;padding:0 2px}.nav-b .chev{width:10px;height:10px}}
 @media (prefers-reduced-motion: reduce){.dd-p,.nav-b .chev{transition:none!important}}
 @media (max-width:760px){.tc-talk{display:none}}
 @media (max-width:560px){.tc-label{display:none}.logo-tag{display:none}.logo-mark{width:30px;height:31px}.logo-word{width:92px;height:18px}.tc-num{font-size:19px}}

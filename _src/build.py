@@ -18,7 +18,7 @@ OUT = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else ROOT
 BASE = 'https://www.myfuneral.co.kr'
 VER = datetime.datetime.now().strftime('%Y%m%d%H%M')
 TODAY = datetime.date.today().isoformat()
-ROUTES = ['urgent', 'nobinso', 'price', 'print', 'date', 'clan', 'chon', 'manners', 'urn', 'gajokjang', 'sangjo', 'support', 'jibang', 'catalog']  # urn · 안내 화면 4개는 메뉴에 없음
+ROUTES = ['urgent', 'nobinso', 'price', 'print', 'date', 'clan', 'chon', 'manners', 'urn', 'gajokjang', 'sangjo', 'support', 'jibang', 'catalog']  # 안내 화면 4개 · 지방 쓰는 법은 메뉴에 없음 (urn · catalog 는 2026-12-08부터 「유골함 ▾」 안)
 STATIC = ['CNAME', 'favicon.svg', 'apple-touch-icon.png', 'og.png', 'robots.txt',
           'naverb64ba87306a5179497b82d3c875bb21e.html']
 
