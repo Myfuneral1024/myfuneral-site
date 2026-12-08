@@ -3460,32 +3460,36 @@ function dxQText(k,q){ const L=DX_L[k]; if(q===undefined) q=DX.q[k];
   if(L.steps) return L.steps[q][0]; return q+(L.u||''); }
 /* 상품 구성과 달라진 것 : {add:[[글, 원]], cut:[[글, 원(음수)]]} — 인원 · 벌 수는 날짜 · 성별마다 한 줄 (금액 정리에 쓴다) */
 const dxStepNm=t=>String(t).replace(/^(기본|중급|고급) · /,'');
-function dxDiffs(){ const add=[], cut=[], put=(t,d)=>{ if(d) (d>0?add:cut).push([t,d]); };
+/* 2026-12-08 사용자 지시 : 「바꾸거나 더하신 것 → 추가 항목 · 변경 항목 따로, 빼신 것 → 공제 항목」
+   추가 = 상품에 없던 것을 더하심 · 인원 · 벌 수를 늘리심 / 변경 = 상품에 있던 것을 다른 것으로 (수의 · 헌화 · 장의 차량 · 꽃장식 없이 궁중대렴, 금액이 같아도 적음) / 공제 = 상품에 있던 것을 쓰지 않으심 · 줄이심 · 자가수의 */
+function dxDiffs(){ const add=[], chg=[], cut=[], put=(t,d,c)=>{ if(c){ chg.push([t,d]); return; } if(d) (d>0?add:cut).push([t,d]); };
   const sw=dxCarSwap();
   dxKeys().forEach(k=>{ if(dxIsLock(k)) return; const D=DX_L[k], b=dxBaseQ(k), q=DX.q[k];
     if(sw&&k===sw.from) return;
-    if(sw&&k===sw.to){ put(D.g+' '+DX_L[sw.from].sn+' → '+D.sn,dxNowAmt(k)-dxBaseAmt(sw.from)); return; }
+    if(sw&&k===sw.to){ put(D.g+' '+DX_L[sw.from].sn+' → '+D.sn,dxNowAmt(k)-dxBaseAmt(sw.from),1); return; }
     if(D.rows){ D.rows.forEach((r,i)=>{ const n=((q||[])[i]||0)-(b[i]||0); put(D.g+' '+(D.rows.length>1?r[0]+' ':'')+(n>0?'+':'−')+dxHrText(k,Math.abs(n)),n*r[1]); }); return; }
-    const d=dxNowAmt(k)-dxBaseAmt(k); if(!d) return;
-    if(D.steps) put((dxStepNm(dxQText(k,b)).includes(D.g)?'':D.g+' ')+dxStepNm(dxQText(k,b))+' → '+(k==='hh'&&q===0?'안 함':dxStepNm(dxQText(k,q))),d);
-    else put(k==='daer'&&DX.q.flower===0&&q?'궁중대렴 (꽃장식 없이)':(D.en||D.n),d); });
-  return {add,cut}; }
+    const bn=dxBaseAmt(k), n=dxNowAmt(k), d=n-bn; if(!d) return; const c=bn&&n?1:0;   /* 있던 것이 다른 금액으로 남으면 변경 */
+    if(D.steps) put((dxStepNm(dxQText(k,b)).includes(D.g)?'':D.g+' ')+dxStepNm(dxQText(k,b))+' → '+(k==='hh'&&q===0?'안 함':dxStepNm(dxQText(k,q))),d,c);
+    else put(k==='daer'&&DX.q.flower===0&&q?'궁중대렴 (꽃장식 없이)':(D.en||D.n),d,c); });
+  return {add,chg,cut}; }
 /* B 상품 금액 · Bc 화장 기준 상품 금액 · M 매장으로 늘어난 금액 · R 공제 · A 추가 · D 할인 · T 합계 · min 뺄 수 있는 걸 다 뺐을 때 */
 function dxCalc(){
   const B=dxKeys().reduce((a,k)=>a+dxBaseAmt(k),0), f=dxDiffs();
-  const A=f.add.reduce((a,x)=>a+x[1],0), R=-f.cut.reduce((a,x)=>a+x[1],0);
+  const A=f.add.reduce((a,x)=>a+x[1],0), C=f.chg.reduce((a,x)=>a+x[1],0), R=-f.cut.reduce((a,x)=>a+x[1],0);
   let cut=0; dxKeys().forEach(k=>{ if(!dxIsLock(k)&&k!=='shroud') cut+=dxNowAmt(k); });   /* 자가수의는 빼는 게 아니라 갖고 계신 수의로 바꾸는 것이라 「모두 공제하시면」에 넣지 않습니다 */
   const Bc=DX.burial==='bur'?dxTotal(DX.type,'cre'):B, M=B-Bc;
-  const D=DX.disc?200000:0, T=B-R+A-D; return {B,Bc,M,R,A,D,T,min:T-cut,f};
+  const D=DX.disc?200000:0, T=B-R+A+C-D; return {B,Bc,M,R,A,C,D,T,min:T-cut,f};
 }
-/* 금액 정리 : [이름, 원, 작은 글] — 상품(화장 기준) → 매장으로 모심 → 바꾸거나 더하신 것 → 빼신 것 → 할인 → 합계.
+/* 금액 정리 : [이름, 원, 작은 글] — 상품(화장 기준) → 매장으로 모심 → 추가 항목 → 변경 항목 → 공제 항목 → 할인 → 합계.
    2026-12-02 사용자 지시 : 「기존 내역이 얼마이며 추가된 금액이 이렇고 최종 금액이 이렇게 된다를 쉽게 볼 수 있어야 함 · 경황없는 유가족에게 자세한 설명」.
    화면 합계 상자 · 견적 화면 · 견적 이미지 · 견적 글이 같이 쓴다 */
-const dxPartTxt=a=>a.map(x=>x[0]+' '+dSMan(x[1])).join(' · ');
+const dxPartTxt=a=>a.map(x=>x[0]+' '+(x[1]?dSMan(x[1]):'금액 같음')).join(' · ');
+const dxOp=v=>v<0?'−':v>0?'+':'±';   /* 금액 정리 앞 표시 (변경 항목은 금액이 같으면 ±) */
 const dxCalcParts=(c,name)=>[[name+' 상품 (화장 기준)',c.Bc,'필수 항목과 기본 구성이 들어 있는 금액입니다'],
   c.M?['매장으로 모심',c.M,'매장용 오동나무관 +10만 원 · 궁중대렴 +10만 원']:null,
-  c.A?['바꾸거나 더하신 것',c.A,dxPartTxt(c.f.add)]:null,
-  c.R?['빼신 것 (100% 공제)',-c.R,dxPartTxt(c.f.cut)]:null,
+  c.A?['추가 항목',c.A,dxPartTxt(c.f.add)]:null,
+  c.f.chg.length?['변경 항목',c.C,dxPartTxt(c.f.chg)]:null,
+  c.R?['공제 항목',-c.R,dxPartTxt(c.f.cut)]:null,
   c.D?['수급자 · 국가유공자 할인',-c.D,'대상인지는 상담 때 확인해 드립니다']:null].filter(Boolean);
 /* 상품 금액(화장 기준)보다 얼마나 덜거나 늘었는지 한 줄 */
 const dxNetTxt=(c,nm)=>{ const n=c.Bc-c.T; return n>0?nm+' 상품에서 '+dMan(n)+' 덜었습니다':n<0?nm+' 상품보다 '+dMan(-n)+' 늘었습니다'+(c.M?' (매장 포함)':''):nm+' 상품 그대로입니다'; };
@@ -3578,7 +3582,7 @@ function dxTween(el,to,fmt){
   requestAnimationFrame(step);
 }
 function dxCalcRows(c,name){
-  return dxCalcParts(c,name).map((p,i)=>'<div><dt>'+(i?'<span class="op">'+(p[1]<0?'−':'+')+'</span>':'')+dNb(p[0])+(p[2]?'<small>'+dNb(p[2]).replace(/만 원/g,'만&nbsp;원')+'</small>':'')+'</dt><dd>'+(i&&p[1]>0?dSWon(p[1]):dWon(p[1]))+'</dd></div>').join('');
+  return dxCalcParts(c,name).map((p,i)=>'<div><dt>'+(i?'<span class="op">'+dxOp(p[1])+'</span>':'')+dNb(p[0])+(p[2]?'<small>'+dNb(p[2]).replace(/만 원/g,'만&nbsp;원')+'</small>':'')+'</dt><dd>'+(i&&p[1]>0?dSWon(p[1]):dWon(p[1]))+'</dd></div>').join('');
 }
 function dxUpdSum(){
   if(!DX.type) return;
@@ -3730,7 +3734,7 @@ function estText(){ const L=estLines(), X=estCut(), w=estWho(), c=dxCalc(), T=DX
   return '[나만의장례 '+estKind()+']\n'+(w?w+'\n':'')+'\n'+
     L.map(l=>'['+l[0]+'] '+l[4]+' — '+lineVal(l)+(l[5]?'\n     '+l[5]:'')).join('\n')+
     (X.length?'\n\n[공제 항목 · 합계에 들어가지 않음]\n'+X.map(x=>'· '+x[0]+' '+x[1]+' '+won(-x[2])).join('\n'):'')+
-    '\n\n[금액 정리]\n'+dxCalcParts(c,T.name).map((p,i)=>(i?(p[1]<0?'− ':'+ '):'')+p[0]+' '+(i&&p[1]>0?dSWon(p[1]):dWon(p[1]))+(p[2]?'\n   ('+p[2]+')':'')).join('\n')+
+    '\n\n[금액 정리]\n'+dxCalcParts(c,T.name).map((p,i)=>(i?dxOp(p[1])+' ':'')+p[0]+' '+(i&&p[1]>0?dSWon(p[1]):dWon(p[1]))+(p[2]?'\n   ('+p[2]+')':'')).join('\n')+
     '\n합계: '+won(estTotal())+(urnSep()?'\n(※ '+URN_NOTE+')':'')+(DX.disc?'\n(수급자 · 국가유공자 할인 20만 원 포함 · 대상 확인은 상담 때)':'')+
     (cpOK()?'\n\n[사전 상담 감사 할인권] 100,000원 할인\n번호 '+PR.cp+' · 발급일 '+PR.cpd+'\n· 무빈소장 · 가족장 진행 시 정산 금액에서 할인 · 카카오톡 채널 친구 확인\n· 기한 없음 · 수급자 · 국가유공자 할인과 함께 사용 가능':'')+
     '\n\n※ 미리 내는 돈 없이 장례를 마친 뒤 정산합니다.\n※ 이 견적을 꼭 저장해 두셨다가 현장에서 보여 주시면 그대로 진행해 드립니다.\n\n* 장례식장 시설 사용료 · 음식값, 화장장 사용료, 장지 비용 별도\n* 리무진은 1차 장지 또는 화장장까지 편도, 장의버스는 왕복\n* 장의 차량 기준 거리 200km 초과 시 1km당 1,800원\n상담 1661-4214 (24시간)'; }
@@ -3758,10 +3762,10 @@ function saveEstImg(){
       x.fillStyle='#d3d7cf'; x.fillRect(72,y,W-144,2); });
     if(XC.length){ y+=48; x.textAlign='left'; x.font=fnt(700,24,SANS); x.fillStyle='#6b706c'; x.fillText('공제 항목 · 합계에 들어가지 않음',CX,y); y+=4;
       XC.forEach(r=>{ const base=y+40; x.textAlign='left'; x.font=fnt(500,26,SANS); x.fillStyle='#8a8f8b'; x.fillText(r[0],CX,base); x.fillText(r[1],IX,base); x.fillRect(IX,base-9,Math.min(x.measureText(r[1]).width,VX-IX-190),2); x.textAlign='right'; const vt=won(-r[2]); x.fillText(vt,VX,base); x.fillRect(VX-x.measureText(vt).width,base-9,x.measureText(vt).width,2); y+=54; }); y+=6; }
-    /* 금액 정리 : 상품(화장 기준) → 매장 → 바꾸거나 더하신 것 → 빼신 것 → 할인 (2026-12-02) */
+    /* 금액 정리 : 상품(화장 기준) → 매장 → 추가 항목 → 변경 항목 → 공제 항목 → 할인 (2026-12-02 · 12-08) */
     y+=58; x.textAlign='left'; x.font=fnt(700,27,SANS); x.fillStyle='#1a1e1b'; x.fillText('금액 정리',CX,y); x.font=fnt(500,22,SANS); x.fillStyle='#6b706c'; x.fillText('처음 상품 금액에서 무엇이 더해지고 빠졌는지',CX+132,y); y+=18; x.fillStyle='#1a1e1b'; x.fillRect(72,y,W-144,2);
     PR.forEach(r=>{ const base=y+44, v=r.i&&r.p[1]>0?dSWon(r.p[1]):dWon(r.p[1]), ox=r.i?44:0;
-      x.textAlign='left'; if(r.i){ x.font=fnt(700,28,SANS); x.fillStyle='#1a1e1b'; x.fillText(r.p[1]<0?'−':'+',CX+8,base); }
+      x.textAlign='left'; if(r.i){ x.font=fnt(700,28,SANS); x.fillStyle='#1a1e1b'; x.fillText(dxOp(r.p[1]),CX+8,base); }
       x.font=fnt(700,27,SANS); x.fillStyle='#1a1e1b'; x.fillText(r.p[0],CX+ox,base);
       x.font=fnt(500,22,SANS); x.fillStyle='#6b706c'; r.subs.forEach((t,k)=>x.fillText(t,CX+ox,base+34+k*30));
       x.textAlign='right'; x.font=fnt(700,28,SANS); x.fillStyle='#1a1e1b'; x.fillText(v,VX,base);
@@ -3773,7 +3777,7 @@ function saveEstImg(){
     x.font=fnt(500,24,SANS); x.fillStyle='#59615b'; x.fillText('미리 내는 돈 없이 장례를 마친 뒤 정산 · 장례식장 · 화장장 · 장지 비용은 별도',72,y+222); x.fillStyle='#1a1e1b'; x.font=fnt(700,30,SANS); x.fillText('24시간 상담 1661-4214',72,y+268);
     if(cpOK()){ const cy=y+318; x.strokeStyle='#9b9b97'; x.lineWidth=2; x.setLineDash([12,10]); x.beginPath(); x.moveTo(40,cy); x.lineTo(W-40,cy); x.stroke(); x.setLineDash([]);
       x.font=fnt(500,20,SANS); x.fillStyle='#6b706c'; x.textAlign='right'; x.fillText('할인권 · 잘라서 따로 보관하셔도 됩니다',W-72,cy-10); cpDrawCard(x,72,cy+30,W-144,{h:CPH}); } };
-  Promise.all([ensureFonts(estKind()+'금액정리처음상품에서무엇이더해지고빠졌는지화장기준매장으로모심용오동나무관궁중대렴바꾸거나더하신것빼신공제필수항목과기본구성이들어있는입니다수급자국가유공자할인대상인지는상담때확인해드립니다+−→'+PC.map(p=>p[0]+(p[2]||'')).join('')+'습니다입십시오겠립됩합니까껏미리내는돈없이마친뒤정산나만의장례맞춤견적합계무료소규모가족장무빈소장전문구분고른것금액0123456789,원현장에서이견적을보여주시면그대로진행해드립니다※'+URN_NOTE+L.map(l=>l[0]+(l[4]||'')+(l[5]||'')+lineVal(l)).join('')+XC.map(r=>r[0]+r[1]).join('')+'공제항목−드려요돼요합계에들어가지않음장례식장화장장장지비용은별도'+'고객님'+estWho()+(cpOK()?'사전상담감사할인권100,000원할인번호발급일받으신분할인권잘라서따로보관하셔도됩니다'+PR.cp+PR.cpd+CP_RULES.join(''):'')),logoReady]).then(()=>{ layout(); draw(); c.toBlob(b=>{ if(b) saveFile('나만의장례_'+estKind().replace(/ /g,'')+'.png',b,'견적 이미지를 저장했습니다'); else toast('이미지를 만들지 못했습니다'); },'image/png'); });
+  Promise.all([ensureFonts(estKind()+'금액정리처음상품에서무엇이더해지고빠졌는지화장기준매장으로모심용오동나무관궁중대렴추가변경항목바꾸거나더하신것빼신공제금액같음±필수항목과기본구성이들어있는입니다수급자국가유공자할인대상인지는상담때확인해드립니다+−→'+PC.map(p=>p[0]+(p[2]||'')).join('')+'습니다입십시오겠립됩합니까껏미리내는돈없이마친뒤정산나만의장례맞춤견적합계무료소규모가족장무빈소장전문구분고른것금액0123456789,원현장에서이견적을보여주시면그대로진행해드립니다※'+URN_NOTE+L.map(l=>l[0]+(l[4]||'')+(l[5]||'')+lineVal(l)).join('')+XC.map(r=>r[0]+r[1]).join('')+'공제항목−드려요돼요합계에들어가지않음장례식장화장장장지비용은별도'+'고객님'+estWho()+(cpOK()?'사전상담감사할인권100,000원할인번호발급일받으신분할인권잘라서따로보관하셔도됩니다'+PR.cp+PR.cpd+CP_RULES.join(''):'')),logoReady]).then(()=>{ layout(); draw(); c.toBlob(b=>{ if(b) saveFile('나만의장례_'+estKind().replace(/ /g,'')+'.png',b,'견적 이미지를 저장했습니다'); else toast('이미지를 만들지 못했습니다'); },'image/png'); });
 }
 
 /* ── 견적 화면 ── */
