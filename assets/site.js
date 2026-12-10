@@ -1182,7 +1182,7 @@ function dxUpdSum(){
   $('#dx-calc').innerHTML=dxCalcRows(c,T.name);
   $('#dx-saved').textContent=dxNetTxt(c,T.name);
   $('#dx-min').textContent=c.min<c.T?'뺄 수 있는 것을 모두 빼시면 '+dMan(c.min)+'입니다.':'';
-  $('#dx-sum-note').innerHTML='첫 견적이 끝 견적 · 부당한 추가 요금은 200% 돌려 드립니다.<br>장례식장, 화장장, 장지 비용과 유골함은 별도 비용입니다.';
+  $('#dx-sum-note').innerHTML='부당한 추가 요금은 200% 돌려 드립니다.<br>장례식장, 화장장, 장지 비용과 유골함은 별도 비용입니다.';
   $$('[data-est]').forEach(b=>b.disabled=false);
   $('#dx-bar-s').textContent=T.name+(cut>0?' · '+dMan(cut)+' 덜었습니다':cut<0?' · 상품보다 '+dMan(-cut)+' 늘었습니다':' 상품 그대로');   /* cut 은 화장 기준 상품과의 차이 (매장이면 +20만 원부터) */
   dxTween($('#dx-bar-v'),c.T,v=>v.toLocaleString('ko-KR')+'<small>원</small>');
@@ -1384,7 +1384,7 @@ function dxEstHTML(){
     '<table class="dx-tbl"><thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col" style="text-align:right">금액</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<div class="dx-totbox"><p class="dx-tot-h">금액 정리 <small>처음 상품 금액에서 무엇이 더해지고 빠졌는지</small></p><dl class="dx-calc">'+dxCalcRows(c,T.name)+'</dl><div class="dx-sumrow"><span>합계</span><b>'+dWon(c.T)+'</b></div></div>'+
     '<p class="outs">장례식장 빈소 · 안치실 · 음식, 화장장 사용료, 장지 비용은 쓰신 만큼 별도로 내시면 됩니다.'+(urnSep()?' 유골함은 합계에 들어 있지 않은 별도 항목입니다.':'')+(DX.disc?' 수급자 · 국가유공자 할인 대상인지는 상담 때 확인해 드립니다.':'')+'</p>'+
-    '<div class="keep-box" role="note"><p class="keep-t">이 견적, 꼭 저장해 두십시오</p><p>현장에서 보여 주시면 이 금액 그대로 진행해 드립니다. 첫 견적이 끝 견적이고, 미리 내는 돈 없이 장례를 마친 뒤 정산합니다.</p>'+
+    '<div class="keep-box" role="note"><p class="keep-t">이 견적, 꼭 저장해 두십시오</p><p>현장에서 보여 주시면 이 금액 그대로 진행해 드립니다. 미리 내는 돈 없이 장례를 마친 뒤 정산합니다.</p>'+
       '<div class="est-who"><div class="fld"><label for="est-nm">견적에 넣을 성함 <span>(선택)</span></label><input id="est-nm" class="in" autocomplete="name" enterkeyhint="done"></div><p class="note">넣으시면 견적 이미지와 복사 글 맨 위에 「○○○ 고객님」으로 들어갑니다. 어디에도 저장되지 않습니다.</p></div>'+
       '<button type="button" class="btn btn-primary" data-a="img">견적 이미지 저장</button></div>'+
     '<p class="note wz-link">수의와 관은 위 상품 구성에서 고르실 수 있고, 바꾸시면 기본 구성과의 차액만 더해 견적에 적어 드립니다. <a href="#upgrade" data-a="up">바꾸실 수 있는 수의 · 관</a></p>'+
