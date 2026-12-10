@@ -959,7 +959,7 @@ const DX_CF={
 };
 const DX_CF_LIST={cre:['odong','odong2'],bur:['odong','solsong','hyang','hyangjo']};
 const dxCfDiff=()=>DX_CF[DX.cf][DX.burial]||0;
-const dxCfSub=()=>DX.cf==='odong'?null:(dxCfDiff()?'상품 구성보다 '+dSMan(dxCfDiff()):'상품 구성과 금액 같음');
+const dxCfSub=()=>dxCfDiff()?'상품 구성보다 '+dSMan(dxCfDiff()):null;   /* 2단관처럼 상품에 포함된 관은 덧붙임 없음 */
 function dxCfHTML(){ const b=DX.burial, ks=DX_CF_LIST[b];
   return '<div class="pl-opt pl-cf" role="group" aria-label="관 고르기" style="--n:'+ks.length+'">'+ks.map(k=>{ const c=DX_CF[k], v=c[b], ask=v===null, src='/assets/img/coffin/'+k;
     return '<button type="button" data-cf="'+k+'"'+(ask?' class="ask"':' aria-pressed="false"')+'><img src="'+src+'-600.webp" srcset="'+src+'-600.webp 600w, '+src+'-1000.webp 1000w" sizes="(max-width:700px) 45vw, 260px" width="600" height="300" alt="" loading="lazy" decoding="async">'+
@@ -1035,8 +1035,8 @@ function dxName(k){ const L=DX_L[k];
   return L.n; }
 function dxSubText(k){ const L=DX_L[k];
   if(k==='dir'||k==='ipg') return DX_STAFF[DX.type][k][1];
-  if(k==='coffin') return DX.cf==='odong'?'사진을 보시고 고르실 수 있습니다 · 바꾸시면 차액만 더해집니다':(dxCfDiff()?'오동나무관에서 바꾸심 · 상품보다 '+dSMan(dxCfDiff()):'오동나무관에서 바꾸심 · 금액 같음');
-  if(k==='goods') return '수시포 · 칠성판 · 염포 · 습신 · 관보 · 명정 · 위패처럼 염습과 입관에 쓰는 것 모두';
+  if(k==='coffin') return '사진을 보시고 선택하실 수 있습니다';   /* 어떤 관을 고르셔도 같은 한 줄 (2026-12-10) */
+  if(k==='goods') return '관보, 소창, 칠성판, 염베, 탈지면, 한지, 명정 등 입관 시 고인께 사용되는 품목입니다';
   if(k==='shroud'){ const q=DX.q.shroud===undefined?1:DX.q.shroud; return L.sd[q]; }
   if(k==='daer') return DX.q.flower===0?(DX.q.daer?'꽃장식 없이 궁중대렴만 하시면 20만 원입니다':'수의를 입혀 드린 고인을 베로 감싸 정성껏 묶어 드립니다 · 꽃장식 없이 하시면 20만 원'):L.s;
   return L.s; }
@@ -1243,7 +1243,7 @@ function dxStepQ(id,d){
 function estLines(){
   const L=[];
   dxKeys().forEach(k=>{ const D=DX_L[k];
-    if(dxIsLock(k)){ L.push([D.g,0,'','필수',k==='dir'?'1명':k==='ipg'?'2명':k==='goods'?'50여 가지':dxName(k),k==='coffin'?dxCfSub():k==='goods'?'수시 · 염습 · 입관 · 발인에 쓰는 용품':dxSubText(k).replace(/ · 1명 10만 원$/,'')]); return; }
+    if(dxIsLock(k)){ L.push([D.g,0,'','필수',k==='dir'?'1명':k==='ipg'?'2명':k==='goods'?'50여 가지':dxName(k),k==='coffin'?dxCfSub():k==='goods'?'관보 · 소창 · 칠성판 · 염베 · 탈지면 · 한지 · 명정 등':dxSubText(k).replace(/ · 1명 10만 원$/,'')]); return; }
     const n=dxNowAmt(k), b=dxBaseAmt(k); if(!n) return;
     if(D.rows){ L.push([D.g,n,'',null,dxCntText(k),(k==='staff'?'1명 10시간 · 12만 원':'남성용 5만 원 · 여성용 3만 원')+(n!==b?(b?' · 상품 구성보다 '+dSMan(n-b):' · 더하신 것'):'')]); return; }
     const sw=dxCarSwap(); if(sw&&k===sw.to){ const dd=n-dxBaseAmt(sw.from); L.push([D.g,n,'',null,D.n,DX_L[sw.from].sn+' 대신'+(dd?' · 상품 구성보다 '+dSMan(dd):' · 금액 같음')]); return; }
