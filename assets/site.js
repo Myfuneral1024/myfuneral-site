@@ -31,7 +31,7 @@ function copyText(text, okMsg, el){
   try{ p=navigator.clipboard.writeText(text); }catch(e){ p=Promise.reject(e); }
   p.then(()=>toast(okMsg||'복사했습니다')).catch(()=>{
     if(el){ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); }
-    toast(el?'선택된 글을 길게 눌러 복사해 주십시오':'번호를 길게 눌러 복사해 주십시오: '+text);
+    toast(el?'선택된 글을 길게 눌러 복사해 주세요':'번호를 길게 눌러 복사해 주세요: '+text);
   });
 }
 let dlPromise=null;
@@ -296,7 +296,7 @@ function model(){
   let H=[], HK=[], lunarNote='', ckWarn='', ckL=null;
   const hdr=CK_NOHDR.indexOf(ck)<0;
   if(hdr){ ckL=lunar(PS.ckDate);
-    if(!ckL){ ckWarn='음력 · 간지 자동 계산은 2016년부터 2040년까지 날짜만 됩니다.'; lunarNote='날짜를 다시 골라 주십시오.'; }
+    if(!ckL){ ckWarn='음력 · 간지 자동 계산은 2016년부터 2040년까지 날짜만 됩니다.'; lunarNote='날짜를 다시 골라 주세요.'; }
     else { const L=ckL, yi=((L.y-4)%60+60)%60;
       const mH=(L.leap?'閏':'')+(L.m===1?'正':numH(L.m))+'月', mK=(L.leap?'윤':'')+MK[L.m]+'월';
       H=[['維 歲次 '+gzH(yi)+' '+mH+' '+gzH(L.shuo)+'朔','유 세차 '+gzK(yi)+' '+mK+' '+gzK(L.shuo)+'삭'],[numH(L.d)+'日 '+gzH(L.day),numK(L.d)+'일 '+gzK(L.day)]];
@@ -355,7 +355,7 @@ function model(){
     /* 노제 : 정해진 본문 없음 (한국전례원 · 뉴스타운 틀) — 가운데 글은 직접 지어 넣는다 */
     const nwho=[sH+' 敢昭告于',sK+' 감소고우'];
     B=[nwho,[ref[0]+'之柩',ref[1]+'지구'],['○○○○ ○○○○',''],['尙饗','상향']];
-    K=[sK+josa(sK,'은','는')+' '+refK+' 영구 앞에','삼가 아룁니다','[여기에 고인을 기리는 글을 적어 주십시오]','흠향하소서']; }
+    K=[sK+josa(sK,'은','는')+' '+refK+' 영구 앞에','삼가 아룁니다','[여기에 고인을 기리는 글을 적어 주세요]','흠향하소서']; }
   else if(ck==='donggang'){
     /* 동강선영 고사 (한국전례원 · 뉴스타운 · 은진송씨 · 벌초닷컴 : 今爲 … 營建宅兆 謹以酒果 用伸虔告 謹告) */
     const nmD=or(PS.nameK,'○○');
@@ -403,11 +403,11 @@ function model(){
   const cusR=String(PS.ckTextR||'').split('\n').map(x=>x.trim());
   const ckRows=ckH.map((h,i)=>{ if(!ckCusOn) return {h,r:lines[i]?lines[i][1]:''}; const same=lines.find(l=>l[0]===h); return {h,r:cusR[i]||(same?same[1]:'')}; });
   let ckTip='';
-  if(ck==='gije'&&rel==='sil') ckTip='형수께 올리는 기제축 문구는 근거를 찾지 못해 방계 친척에게 쓰는 「不勝感愴」으로 두었습니다. 집안 양식이 있으면 아래 「축문 직접 고치기」로 고쳐 주십시오.';
-  else if((cG==='je'||cG==='sang')&&!anc&&['sacho','sachohu','seokmul','igaebong'].indexOf(ck)<0) ckTip='남편 · 아내 · 형제 · 자녀께 올리는 축문은 집안마다 쓰는 말이 조금씩 다릅니다. 집안 양식이 있으면 아래 「축문 직접 고치기」로 고쳐 주십시오.';
-  else if(ck==='noje') ckTip='노제는 정해진 본문이 없습니다. 아래 「축문 직접 고치기」를 눌러 가운데 줄에 고인을 기리는 글을 써 넣어 주십시오.';
-  else if(ck==='donggang') ckTip='「○代」는 몇 대 어른 묘인지에 맞게 「축문 직접 고치기」로 고쳐 주십시오. 할머니 묘면 祖考 → 祖妣, 學生府君 → 孺人○○○氏로 바꿉니다.';
-  else if(ck==='seongbok'||ck==='talsang3'||ck==='talsang49'||ck==='talsang100') ckTip='『가례』 · 『사례편람』 같은 예서에는 없는, 요즘 예절 책과 문중 자료에서 쓰는 문구입니다. 집안 양식이 있으면 그것을 따르십시오.';
+  if(ck==='gije'&&rel==='sil') ckTip='형수께 올리는 기제축 문구는 근거를 찾지 못해 방계 친척에게 쓰는 「不勝感愴」으로 두었습니다. 집안 양식이 있으면 아래 「축문 직접 고치기」로 고쳐 주세요.';
+  else if((cG==='je'||cG==='sang')&&!anc&&['sacho','sachohu','seokmul','igaebong'].indexOf(ck)<0) ckTip='남편 · 아내 · 형제 · 자녀께 올리는 축문은 집안마다 쓰는 말이 조금씩 다릅니다. 집안 양식이 있으면 아래 「축문 직접 고치기」로 고쳐 주세요.';
+  else if(ck==='noje') ckTip='노제는 정해진 본문이 없습니다. 아래 「축문 직접 고치기」를 눌러 가운데 줄에 고인을 기리는 글을 써 넣어 주세요.';
+  else if(ck==='donggang') ckTip='「○代」는 몇 대 어른 묘인지에 맞게 「축문 직접 고치기」로 고쳐 주세요. 할머니 묘면 祖考 → 祖妣, 學生府君 → 孺人○○○氏로 바꿉니다.';
+  else if(ck==='seongbok'||ck==='talsang3'||ck==='talsang49'||ck==='talsang100') ckTip='『가례』 · 『사례편람』 같은 예서에는 없는, 요즘 예절 책과 문중 자료에서 쓰는 문구입니다. 집안 양식이 있으면 그것을 따라 주세요.';
   else if(ck==='jolgok') ckTip='요즘은 부제(祔祭)를 지내지 않아, 옛 축문 끝의 「來日隮祔…」(내일 조상 곁에 모신다) 구절은 넣지 않았습니다.';
   const needClan=(R.g==='f'||(CK_SAN.indexOf(ck)>=0&&ck!=='myosan')||ck==='noje')||(pairCk&&R.g==='m');
   const kOnly=ck==='wiryeong';
@@ -662,10 +662,10 @@ function renderPrint(){
   $('#cp-val').textContent=PS.copies;
   $('#ck-lunar').textContent=m.lunarNote; $('#ck-reading').textContent=m.lines.map(l=>l[1]).join('\n');
   let warn='';
-  if(PS.tab==='jb'&&m.isYu&&R.named&&!PS.nameK) warn='아들 지방에는 이름이 들어갑니다. 이름을 적어 주십시오.';
-  else if(PS.tab!=='tx'&&PS.man&&(!PS.mbh||!PS.msh)) warn='본관과 성을 한자로 적어 주십시오.';
-  else if(cond.clanF&&!PS.man&&!m.c1.sk&&tab!=='tx') warn='고인 본관 · 성을 골라 주십시오. 지금은 ○로 비워 둔 자리에 들어갑니다.';
-  else if(cond.p2&&!PS.c2.sk) warn=(WIFE_LABEL[R.gen]||'본관 · 성씨')+'을 골라 주십시오.';
+  if(PS.tab==='jb'&&m.isYu&&R.named&&!PS.nameK) warn='아들 지방에는 이름이 들어갑니다. 이름을 적어 주세요.';
+  else if(PS.tab!=='tx'&&PS.man&&(!PS.mbh||!PS.msh)) warn='본관과 성을 한자로 적어 주세요.';
+  else if(cond.clanF&&!PS.man&&!m.c1.sk&&tab!=='tx') warn='고인 본관 · 성을 골라 주세요. 지금은 ○로 비워 둔 자리에 들어갑니다.';
+  else if(cond.p2&&!PS.c2.sk) warn=(WIFE_LABEL[R.gen]||'본관 · 성씨')+'을 골라 주세요.';
   else if(PS.tab==='ck') warn=m.ckWarn;
   else if(PS.tab==='sj'&&isoOk(PS.sjFrom)&&isoOk(PS.sjTo)&&PS.sjTo<PS.sjFrom) warn='마지막 날이 첫날보다 빠릅니다.';
   const w=$('#pv-warn'); w.hidden=!warn; w.textContent=warn?'주의 · '+warn:'';
@@ -681,7 +681,7 @@ function thanksText(m){ return '故 '+m.fullName+'님의 장례에 함께해 주
 function renderPage(pg,dpi,type,crop){ const k=dpi/25.4; const c=document.createElement('canvas'); c.width=Math.round((crop?crop.w:pg.w)*k); c.height=Math.round((crop?crop.h:pg.h)*k); const x=c.getContext('2d'); x.fillStyle='#ffffff'; x.fillRect(0,0,c.width,c.height); if(crop) x.translate(-crop.x*k,-crop.y*k); pg.draw(x,k); return type==='png'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',0.92); }
 async function savePdf(){
   const btn=$('#pdf-btn'); const m=model();
-  if(!window.jspdf||!window.jspdf.jsPDF){ toast('PDF 도구를 불러오는 중입니다. 잠시 뒤 다시 눌러 주십시오'); return; }
+  if(!window.jspdf||!window.jspdf.jsPDF){ toast('PDF 도구를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요'); return; }
   btn.disabled=true; const old=btn.textContent; btn.textContent='PDF 만드는 중…';
   try{
     await ensureFonts(docText(m));
@@ -689,8 +689,8 @@ async function savePdf(){
     P.pages.forEach((pg,i)=>{ const o=pg.w>pg.h?'l':'p'; if(i===0) doc=new window.jspdf.jsPDF({unit:'mm',format:[pg.w,pg.h],orientation:o,compress:true}); else doc.addPage([pg.w,pg.h],o);
       doc.addImage(renderPage(pg,250,'jpg'),'JPEG',0,0,pg.w,pg.h); });
     const buf=doc.output('arraybuffer');
-    const ok=await saveFile(P.name+'.pdf',buf,'PDF를 저장했습니다. 실제 크기(100%)로 인쇄해 주십시오');
-  }catch(e){ toast('PDF를 만들지 못했습니다. 다시 눌러 주십시오'); }
+    const ok=await saveFile(P.name+'.pdf',buf,'PDF를 저장했습니다. 실제 크기(100%)로 인쇄해 주세요');
+  }catch(e){ toast('PDF를 만들지 못했습니다. 다시 눌러 주세요'); }
   btn.disabled=false; btn.textContent=old;
 }
 const FRAMED=(function(){ try{ return window.self!==window.top; }catch(e){ return true; } })();
@@ -705,7 +705,7 @@ async function directPrint(){
     css.textContent='@page{size:'+P.pages[0].w+'mm '+P.pages[0].h+'mm;margin:'+(crop?'10mm':'0')+'}';
     await Promise.all(P.pages.map(pg=>new Promise(res=>{ const c=pg.crop; const img=new Image(); img.alt=''; img.style.width=(c?c.w:pg.w)+'mm'; img.style.height=(c?c.h:pg.h)+'mm'; if(c) img.className='crop'; img.onload=res; img.onerror=res; root.appendChild(img); img.src=renderPage(pg,300,'png',c); })));
     window.print();
-  }catch(e){ toast('인쇄를 준비하지 못했습니다. PDF로 받아 인쇄해 주십시오'); }
+  }catch(e){ toast('인쇄를 준비하지 못했습니다. PDF로 받아 인쇄해 주세요'); }
   btn.disabled=false; btn.textContent=old;
 }
 window.addEventListener('afterprint',()=>{ const r=document.getElementById('print-root'); if(r) r.innerHTML=''; });
@@ -730,7 +730,7 @@ function bindPrint(){
   $('#ck-auto').addEventListener('click',()=>{ ckFill(); renderPrint(); });
   $('#pdf-btn').addEventListener('click',savePdf);
   $('#print-btn').addEventListener('click',directPrint);
-  if(FRAMED) $('#print-note').innerHTML='지금 보시는 미리보기 화면에서는 인쇄 창이 막혀 있어 <b>바로 인쇄</b>를 누르면 PDF로 저장됩니다. 홈페이지 주소에 올리면 프린터로 바로 나갑니다. 배율은 <b>실제 크기(100%)</b>로 맞춰 주십시오.';
+  if(FRAMED) $('#print-note').innerHTML='지금 보시는 미리보기 화면에서는 인쇄 창이 막혀 있어 <b>바로 인쇄</b>를 누르면 PDF로 저장됩니다. 홈페이지 주소에 올리면 프린터로 바로 나갑니다. 배율은 <b>실제 크기(100%)</b>로 맞춰 주세요.';
   $('#copy-bugo').addEventListener('click',()=>copyText(bugoText(model()),'부고 문자를 복사했습니다',$('#msg-bugo')));
   $('#copy-thanks').addEventListener('click',()=>copyText(thanksText(model()),'감사 문자를 복사했습니다',$('#msg-thanks')));
   let rt; window.addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(!$('[data-page="print"]').hidden&&PS.tab!=='tx') preview(model()); },150); });
@@ -777,7 +777,7 @@ function renderAfter(M){ const ol=$('#dt-after'); if(!ol) return; ol.innerHTML='
     li.children[3].textContent=dd[0]; if(dd[1]) li.children[3].classList.add('soon'); ol.appendChild(li); }); }
 function afterText(){ const M=dtModel(), nm=dtName(); const L=[(nm?'[故 '+nm+'님 ':'[')+'장례 후 서류 · 신고 기한]','돌아가신 날 '+fmtY(M.die)+' 기준',''];
   dtAfter(M.die).forEach(it=>{ L.push('■ '+it.t+'  '+fmtY(it.d)+'까지'); L.push('  '+it.w); L.push('  '+it.s); });
-  L.push('','※ 쉽게 셈한 날짜입니다. 기한이 가까우면 해당 기관에 꼭 확인해 주십시오.','나만의장례 24시간 1661-4214 · www.myfuneral.co.kr'); return L.join('\n'); }
+  L.push('','※ 쉽게 셈한 날짜입니다. 기한이 가까우면 해당 기관에 꼭 확인해 주세요.','나만의장례 24시간 1661-4214 · www.myfuneral.co.kr'); return L.join('\n'); }
 function dDay(iso){ const n=dayDiff(isoDay(0),iso); return n===0?['오늘',true]:n>0?[n+'일 남음',n<=7]:['지났습니다',false]; }
 function dtModel(){
   const die=isoOk(DT.die)?DT.die:isoDay(0);
@@ -889,7 +889,7 @@ function dtDraw(){
   x.fillText('절이나 집안에 따라 날짜를 세는 법이 조금 다를 수 있습니다.',72,y+160);
   return c; }
 function dtFileName(){ const nm=dtName(); return (nm?'故'+nm+'_장례일정':'나만의장례_날짜안내')+'.png'; }
-function dtMakeBlob(){ return Promise.all([ensureFonts('습니다입십시오겠립됩합니까껏故님장례제사일정안내날짜돌아가신날발인삼우제49재100일첫기일두번째음력주기소상대상담당지도사나만의장례24시간0123456789년월일()·월화수목금토일카카오톡절이나집안에따라세는법이조금다를수있습니다기준소규모가족장무빈소장전문'+dtName()+dtDirs().map(d=>d.n+d.t).join('')),logoReady]).then(()=>new Promise(r=>dtDraw().toBlob(b=>{ dtBlob=b; r(b); },'image/png'))); }
+function dtMakeBlob(){ return Promise.all([ensureFonts('습니다입십시오세요겠립됩합니까껏故님장례제사일정안내날짜돌아가신날발인삼우제49재100일첫기일두번째음력주기소상대상담당지도사나만의장례24시간0123456789년월일()·월화수목금토일카카오톡절이나집안에따라세는법이조금다를수있습니다기준소규모가족장무빈소장전문'+dtName()+dtDirs().map(d=>d.n+d.t).join('')),logoReady]).then(()=>new Promise(r=>dtDraw().toBlob(b=>{ dtBlob=b; r(b); },'image/png'))); }
 function dtSaveImg(){ dtMakeBlob().then(b=>{ if(b) saveFile(dtFileName(),b,'날짜 안내 이미지를 저장했습니다'); else toast('이미지를 만들지 못했습니다'); }); }
 function dtShare(){
   const go=b=>{ const f=new File([b],dtFileName(),{type:'image/png'}); navigator.share({files:[f],title:'장례 · 제사 날짜 안내'}).catch(e=>{ if(e&&e.name!=='AbortError') dtSaveImg(); }); };
@@ -921,14 +921,14 @@ function bindDate(){
 
 /* ── 본관 찾기 화면 ── */
 let clanSur='';
-function clanCard(c){ const b=document.createElement('button'); b.type='button'; b.className='clan-card'; b.innerHTML='<b></b><span class="hz"></span>'; b.firstChild.textContent=clanLabel(c); b.lastChild.textContent=c.bh+c.sh; b.setAttribute('aria-label',clanLabel(c)+' '+c.bh+c.sh+', 출력실 고인 본관으로 쓰기');
+function clanCard(c){ const b=document.createElement('button'); b.type='button'; b.className='clan-card'; b.innerHTML='<b></b><span class="hz"></span>'; b.firstChild.textContent=clanLabel(c); b.lastChild.textContent=c.bh+c.sh; b.setAttribute('aria-label',clanLabel(c)+' '+c.bh+c.sh+', 지방·서식 출력의 고인 본관으로 쓰기');
   b.addEventListener('click',()=>{ location.href='/print/?clan='+CLANS.indexOf(c); }); return b; }
 function renderClanPage(){
   const q=$('#clan-q').value.trim(); const list=$('#clan-list'); list.innerHTML='';
   let res; if(q) res=searchClans(q,400); else if(clanSur) res=CLANS.filter(c=>c.sk+':'+c.sh===clanSur); else res=CLANS.slice(0,24);
   res.forEach(c=>list.appendChild(clanCard(c)));
   const sCount=new Set(CLANS.map(c=>c.sk+c.sh)).size;
-  $('#clan-count').textContent=q?(res.length?'‘'+q+'’ 찾은 본관 '+res.length+'곳 · 누르면 출력실에 들어갑니다':'‘'+q+'’에 맞는 본관이 목록에 없습니다. 출력실에서 직접 적으실 수 있습니다.'):(clanSur?clanSur.split(':')[0]+'('+clanSur.split(':')[1]+')씨 본관 '+res.length+'곳':'성씨 '+sCount+'개 · 본관 '+CLANS.length+'곳이 들어 있습니다. 많이 쓰는 본관부터 보여 드립니다.');
+  $('#clan-count').textContent=q?(res.length?'‘'+q+'’ 찾은 본관 '+res.length+'곳 · 누르면 지방·서식 출력에 들어갑니다':'‘'+q+'’에 맞는 본관이 목록에 없습니다. 지방·서식 출력에서 직접 적으실 수 있습니다.'):(clanSur?clanSur.split(':')[0]+'('+clanSur.split(':')[1]+')씨 본관 '+res.length+'곳':'성씨 '+sCount+'개 · 본관 '+CLANS.length+'곳이 들어 있습니다. 많이 쓰는 본관부터 보여 드립니다.');
   const idx=$('#sur-index'); if(!idx.childElementCount){ const seen=[]; CLANS.forEach(c=>{ const k=c.sk+':'+c.sh; if(seen.indexOf(k)<0) seen.push(k); });
     seen.sort((a,b)=>a.localeCompare(b,'ko')).forEach(k=>{ const b=document.createElement('button'); b.type='button'; const p=k.split(':'); b.textContent=p[0]+' '+p[1]; b.setAttribute('data-sur',k); b.addEventListener('click',()=>{ clanSur=clanSur===k?'':k; $('#clan-q').value=''; renderClanPage(); $('#clan-list').scrollIntoView({block:'start'}); }); idx.appendChild(b); }); }
   $$('#sur-index button').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-sur')===clanSur&&!q)));
@@ -986,7 +986,7 @@ const DX_L={
   limo:{g:'장의 차량',n:'리무진 (편도)',sn:'리무진',s:'1차 장지 또는 화장장까지 고인을 모십니다 · 장의버스 대신 고르셔도 금액이 같습니다',p:400000,max:1,u:'대',alt:'van',pick:1},
   van:{g:'장의 차량',n:'스타리아 · 카니발',sn:'스타리아 · 카니발',s:'장의버스 대신 고인을 모시는 차입니다 · 30만 원',p:300000,max:1,u:'대',alt:'limo',pick:1},
   staff:{g:'접객 도우미',n:'접객 도우미',s:'빈소에서 조문객 맞이와 접객을 돕습니다',rows:[['장례 기간 동안',120000]],u:'명',hr:10,ut:'1명 10시간 · 12만 원',max:10},
-  mourn:{g:'상복',n:'상복',s:'남성용에는 셔츠 · 타이가 함께 있습니다 · 갖고 계신 분은 빼고 세어 주십시오',rows:[['남성용',50000],['여성용',30000]],u:'벌',max:10}
+  mourn:{g:'상복',n:'상복',s:'남성용에는 셔츠 · 타이가 함께 있습니다 · 갖고 계신 분은 빼고 세어 주세요',rows:[['남성용',50000],['여성용',30000]],u:'벌',max:10}
 };
 /* 상품마다 줄 순서 · 묶음 제목 */
 const DX_SECS={
@@ -1132,7 +1132,7 @@ function dxBuild(){
     '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+(s[0]==='장의 차량'?'<li class="pl-ghn">'+(DX.type==='nob'?'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 스타리아&nbsp;· 카니발로 바꾸시면 10만&nbsp;원 덜 듭니다.':'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 둘 다 쓰시면 40만&nbsp;원이 더해집니다.')+'</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
       '<li class="pl-gh" aria-hidden="true">무료</li><li class="pl-row free"><span class="pl-t"><span class="pl-tt">무료로 해 드리는 것</span></span><small class="pl-s">고인 이송 차량&nbsp;· 모바일 부고&nbsp;· 장지 안내&nbsp;· 화장 예약</small><span class="pl-amt free">무료</span><span class="pl-act"></span></li>'+
     '</ul>'+
-    '<p class="pl-note">장례지도사 · 입관지도사 · 관 · 입관용품은 필수 항목이라 빼지 않고, 상품 금액에 들어 있습니다. 쓰지 않으실 것은 선택을 끄시거나 −&nbsp;를 누르시면 금액 그대로 100% 공제되고, 더 필요하신 것은 고르시거나 +&nbsp;로 더하시면 됩니다. 수의는 면 · 저마 · 대마 중에 골라 주시고, 미리 준비해 두셨다면 「자가수의」를 골라 주십시오. 관을 더 좋은 것으로 바꾸고 싶으시면 <a href="#upgrade" data-a="up">바꾸실 수 있는 수의 · 관</a>을 봐 주십시오.</p>';
+    '<p class="pl-note">장례지도사 · 입관지도사 · 관 · 입관용품은 필수 항목이라 빼지 않고, 상품 금액에 들어 있습니다. 쓰지 않으실 것은 선택을 끄시거나 −&nbsp;를 누르시면 금액 그대로 100% 공제되고, 더 필요하신 것은 고르시거나 +&nbsp;로 더하시면 됩니다. 수의는 면 · 저마 · 대마 중에 골라 주시고, 미리 준비해 두셨다면 「자가수의」를 골라 주세요. 관을 더 좋은 것으로 바꾸고 싶으시면 <a href="#upgrade" data-a="up">바꾸실 수 있는 수의 · 관</a>을 봐 주세요.</p>';
   dxKeys().forEach(k=>dxUpdRow(k,true));
   const up=$('[data-a="up"]',$('#dx-prod')); if(up) up.addEventListener('click',dxGoUp);
 }
@@ -1152,7 +1152,7 @@ function dxUpdRow(k,init){
   if(k==='daer'||k==='shroud'){ const s=$('.pl-s',r); if(s) s.innerHTML=dNb(dxSubText(k)); }
   if(L.rows){ q.forEach((n,i)=>dxSetStep(k+':'+i,n+L.u,n<=0,n>=L.max));
     const d=n-b, bt=L.rows.length>1?dxCntText(k,dxBaseQ(k)):dxBaseQ(k)[0]+L.u, same=String(q)===String(dxBaseQ(k)), now=L.hr?'지금 '+dxHrText(k,q[0])+' · ':'';
-    $('#d-'+k).innerHTML=same?(b?'상품 구성 그대로입니다'+(L.hr?' · '+dxHrText(k,q[0]):''):'필요하시면 + 로 더해 주십시오'):d?now+(b?(L.hr?'상품 구성 '+dNb(bt)+'보다 ':'상품 구성('+dNb(bt)+')보다 '):'')+'<b>'+dSMan(d)+'</b>':'상품 구성('+dNb(bt)+')과 금액이 같습니다'; }
+    $('#d-'+k).innerHTML=same?(b?'상품 구성 그대로입니다'+(L.hr?' · '+dxHrText(k,q[0]):''):'필요하시면 + 로 더해 주세요'):d?now+(b?(L.hr?'상품 구성 '+dNb(bt)+'보다 ':'상품 구성('+dNb(bt)+')보다 '):'')+'<b>'+dSMan(d)+'</b>':'상품 구성('+dNb(bt)+')과 금액이 같습니다'; }
   else if(L.opts) $$('[data-opt]',r).forEach(bt=>bt.setAttribute('aria-pressed',String(+bt.dataset.opt.split(':')[1]===q)));
   else if(L.steps) dxSetStep(k,dxQText(k),q<=0,q>=L.steps.length-1);
   else if(L.pick){ const pb=$('[data-pick="'+k+'"]',r); if(pb){ pb.setAttribute('aria-pressed',String(!!q)); $('.lb',pb).textContent=q?'선택함':'선택'; } r.classList.toggle('pl-on',!!q); }
@@ -1234,7 +1234,7 @@ function dxStepQ(id,d){
   else { const max=L.steps?L.steps.length-1:L.max, q=Math.max(0,Math.min(max,DX.q[k]+d)); if(q===DX.q[k]) return; DX.q[k]=q;
     if(d>0&&L.alt&&DX.q[L.alt]){ DX.q[L.alt]=0; dxUpdRow(L.alt); toast(k==='van'?'리무진 대신 스타리아 · 카니발로 모십니다':'스타리아 · 카니발 대신 리무진으로 모십니다'); }
     else if(d>0&&(k==='limo'||k==='van')&&DX.q.bus&&dxBaseQ('bus')&&!dxKeys().some(x=>(x==='limo'||x==='van')&&x!==k&&DX.q[x])){   /* 장의버스(기본)를 켠 채 리무진 · 스타리아를 고르면 바꾸기로 · 둘 다 쓰시려면 장의버스를 다시 고르시면 됩니다 */
-      DX.q.bus=0; dxUpdRow('bus'); toast(k==='van'?'장의버스 대신 스타리아 · 카니발로 모십니다 (10만 원 덜 듭니다)':'장의버스 대신 리무진으로 모십니다 · 금액은 같습니다. 둘 다 쓰시려면 장의버스도 골라 주십시오'); }
+      DX.q.bus=0; dxUpdRow('bus'); toast(k==='van'?'장의버스 대신 스타리아 · 카니발로 모십니다 (10만 원 덜 듭니다)':'장의버스 대신 리무진으로 모십니다 · 금액은 같습니다. 둘 다 쓰시려면 장의버스도 골라 주세요'); }
     else if(k==='shroud'&&!q) toast('자가수의로 모시고, 면수의 금액을 공제했습니다');
     if(k==='flower') dxUpdRow('daer'); }
   if(DX_CAR.includes(k)) DX_CAR.forEach(x=>dxUpdRow(x)); else dxUpdRow(k); dxUpdSum();
@@ -1283,10 +1283,10 @@ function renderCp(box){
   if(!PR.ch){
     box.innerHTML='<p class="cp-t">사전 상담 감사 할인권 <b>100,000원</b></p><p>견적을 받아 주셔서 고맙습니다. 카카오톡 채널 <b>@나만의장례</b>를 추가하시면, 나중에 장례 때 쓰실 수 있는 10만 원 할인권을 드립니다.</p><a class="btn btn-primary" data-a="ch" target="_blank" rel="noopener"><svg class="ic-talk" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-talk"/></svg>채널 추가하고 할인권 받기</a><p class="note">이미 채널 친구이시면 눌러도 그대로 받으실 수 있습니다.</p>';
     const a=box.querySelector('[data-a="ch"]'); a.href=CP_CH_URL;
-    a.addEventListener('click',()=>{ PR.ch=true; cpNo(); setTimeout(()=>{ renderCp(box); toast('할인권이 나왔습니다. 견적 이미지를 다시 저장해 주십시오'); },300); });
+    a.addEventListener('click',()=>{ PR.ch=true; cpNo(); setTimeout(()=>{ renderCp(box); toast('할인권이 나왔습니다. 견적 이미지를 다시 저장해 주세요'); },300); });
     return; }
   cpNo();
-  box.innerHTML='<p class="cp-t">사전 상담 감사 할인권</p><div class="cp-card"><p class="cp-amt">100,000원 할인</p><dl class="cp-meta"><div><dt>할인권 번호</dt><dd class="cp-no"></dd></div><div><dt>발급일</dt><dd class="cp-d"></dd></div><div class="cp-who-row"><dt>받으신 분</dt><dd class="cp-who"></dd></div></dl><ul class="cp-rules"></ul></div><p class="cp-after"></p><div class="actions"><button type="button" class="btn btn-primary" data-a="cpimg">할인권 이미지 저장</button></div><p class="note">견적 이미지를 다시 저장하시면 할인권도 함께 들어갑니다. 장례 때 이 할인권을 보여 주시거나 번호를 알려 주십시오.</p>';
+  box.innerHTML='<p class="cp-t">사전 상담 감사 할인권</p><div class="cp-card"><p class="cp-amt">100,000원 할인</p><dl class="cp-meta"><div><dt>할인권 번호</dt><dd class="cp-no"></dd></div><div><dt>발급일</dt><dd class="cp-d"></dd></div><div class="cp-who-row"><dt>받으신 분</dt><dd class="cp-who"></dd></div></dl><ul class="cp-rules"></ul></div><p class="cp-after"></p><div class="actions"><button type="button" class="btn btn-primary" data-a="cpimg">할인권 이미지 저장</button></div><p class="note">견적 이미지를 다시 저장하시면 할인권도 함께 들어갑니다. 장례 때 이 할인권을 보여 주시거나 번호를 알려 주세요.</p>';
   box.querySelector('.cp-no').textContent=PR.cp; box.querySelector('.cp-d').textContent=PR.cpd;
   const w=estWho(); box.querySelector('.cp-who').textContent=w; box.querySelector('.cp-who-row').hidden=!w;
   const ul=box.querySelector('.cp-rules'); CP_RULES.forEach(t=>{ const li=document.createElement('li'); li.textContent=t.replace(/ · /g,'\u00a0· '); ul.appendChild(li); });
@@ -1366,7 +1366,7 @@ function saveEstImg(){
     x.font=fnt(500,24,SANS); x.fillStyle='#59615b'; x.fillText('미리 내는 돈 없이 장례를 마친 뒤 정산 · 장례식장 · 화장장 · 장지 비용은 별도',72,y+222); x.fillStyle='#1a1e1b'; x.font=fnt(700,30,SANS); x.fillText('24시간 상담 1661-4214',72,y+268);
     if(cpOK()){ const cy=y+318; x.strokeStyle='#9b9b97'; x.lineWidth=2; x.setLineDash([12,10]); x.beginPath(); x.moveTo(40,cy); x.lineTo(W-40,cy); x.stroke(); x.setLineDash([]);
       x.font=fnt(500,20,SANS); x.fillStyle='#6b706c'; x.textAlign='right'; x.fillText('할인권 · 잘라서 따로 보관하셔도 됩니다',W-72,cy-10); cpDrawCard(x,72,cy+30,W-144,{h:CPH}); } };
-  Promise.all([ensureFonts(estKind()+'금액정리처음상품에서무엇이더해지고빠졌는지화장기준매장으로모심용오동나무관궁중대렴추가변경항목바꾸거나더하신것빼신공제금액같음±필수항목과기본구성이들어있는입니다수급자국가유공자할인대상인지는상담때확인해드립니다+−→'+PC.map(p=>p[0]+(p[2]||'')).join('')+'습니다입십시오겠립됩합니까껏미리내는돈없이마친뒤정산나만의장례맞춤견적합계무료소규모가족장무빈소장전문구분고른것금액0123456789,원현장에서이견적을보여주시면그대로진행해드립니다※'+URN_NOTE+L.map(l=>l[0]+(l[4]||'')+(l[5]||'')+lineVal(l)).join('')+XC.map(r=>r[0]+r[1]).join('')+'공제항목−드려요돼요합계에들어가지않음장례식장화장장장지비용은별도'+'고객님'+estWho()+(cpOK()?'사전상담감사할인권100,000원할인번호발급일받으신분할인권잘라서따로보관하셔도됩니다'+PR.cp+PR.cpd+CP_RULES.join(''):'')),logoReady]).then(()=>{ layout(); draw(); c.toBlob(b=>{ if(b) saveFile('나만의장례_'+estKind().replace(/ /g,'')+'.png',b,'견적 이미지를 저장했습니다'); else toast('이미지를 만들지 못했습니다'); },'image/png'); });
+  Promise.all([ensureFonts(estKind()+'금액정리처음상품에서무엇이더해지고빠졌는지화장기준매장으로모심용오동나무관궁중대렴추가변경항목바꾸거나더하신것빼신공제금액같음±필수항목과기본구성이들어있는입니다수급자국가유공자할인대상인지는상담때확인해드립니다+−→'+PC.map(p=>p[0]+(p[2]||'')).join('')+'습니다입십시오세요겠립됩합니까껏미리내는돈없이마친뒤정산나만의장례맞춤견적합계무료소규모가족장무빈소장전문구분고른것금액0123456789,원현장에서이견적을보여주시면그대로진행해드립니다※'+URN_NOTE+L.map(l=>l[0]+(l[4]||'')+(l[5]||'')+lineVal(l)).join('')+XC.map(r=>r[0]+r[1]).join('')+'공제항목−드려요돼요합계에들어가지않음장례식장화장장장지비용은별도'+'고객님'+estWho()+(cpOK()?'사전상담감사할인권100,000원할인번호발급일받으신분할인권잘라서따로보관하셔도됩니다'+PR.cp+PR.cpd+CP_RULES.join(''):'')),logoReady]).then(()=>{ layout(); draw(); c.toBlob(b=>{ if(b) saveFile('나만의장례_'+estKind().replace(/ /g,'')+'.png',b,'견적 이미지를 저장했습니다'); else toast('이미지를 만들지 못했습니다'); },'image/png'); });
 }
 
 /* ── 견적 화면 ── */
@@ -1384,7 +1384,7 @@ function dxEstHTML(){
     '<table class="dx-tbl"><thead><tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col" style="text-align:right">금액</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<div class="dx-totbox"><p class="dx-tot-h">금액 정리 <small>처음 상품 금액에서 무엇이 더해지고 빠졌는지</small></p><dl class="dx-calc">'+dxCalcRows(c,T.name)+'</dl><div class="dx-sumrow"><span>합계</span><b>'+dWon(c.T)+'</b></div></div>'+
     '<p class="outs">장례식장 빈소 · 안치실 · 음식, 화장장 사용료, 장지 비용은 쓰신 만큼 별도로 내시면 됩니다.'+(urnSep()?' 유골함은 합계에 들어 있지 않은 별도 항목입니다.':'')+(DX.disc?' 수급자 · 국가유공자 할인 대상인지는 상담 때 확인해 드립니다.':'')+'</p>'+
-    '<div class="keep-box" role="note"><p class="keep-t">이 견적, 꼭 저장해 두십시오</p><p>현장에서 보여 주시면 이 금액 그대로 진행해 드립니다. 미리 내는 돈 없이 장례를 마친 뒤 정산합니다.</p>'+
+    '<div class="keep-box" role="note"><p class="keep-t">이 견적, 꼭 저장해 두세요</p><p>현장에서 보여 주시면 이 금액 그대로 진행해 드립니다. 미리 내는 돈 없이 장례를 마친 뒤 정산합니다.</p>'+
       '<div class="est-who"><div class="fld"><label for="est-nm">견적에 넣을 성함 <span>(선택)</span></label><input id="est-nm" class="in" autocomplete="name" enterkeyhint="done"></div><p class="note">넣으시면 견적 이미지와 복사 글 맨 위에 「○○○ 고객님」으로 들어갑니다. 어디에도 저장되지 않습니다.</p></div>'+
       '<button type="button" class="btn btn-primary" data-a="img">견적 이미지 저장</button></div>'+
     '<p class="note wz-link">수의와 관은 위 상품 구성에서 고르실 수 있고, 바꾸시면 기본 구성과의 차액만 더해 견적에 적어 드립니다. <a href="#upgrade" data-a="up">바꾸실 수 있는 수의 · 관</a></p>'+
@@ -1407,7 +1407,7 @@ function dxShowEst(){
   const tbl=$('.dx-tbl',v);
   $('[data-a="img"]',v).addEventListener('click',saveEstImg);
   $('[data-a="copy"]',v).addEventListener('click',()=>copyText(estText(),'견적 내용을 복사했습니다',tbl));
-  $('[data-a="talk"]',v).addEventListener('click',()=>copyText(estText(),'견적을 복사했습니다. 카카오톡 대화창에 붙여 넣어 보내 주십시오',tbl));
+  $('[data-a="talk"]',v).addEventListener('click',()=>copyText(estText(),'견적을 복사했습니다. 카카오톡 대화창에 붙여 넣어 보내 주세요',tbl));
   $$('[data-a="up"]',v).forEach(a=>a.addEventListener('click',dxGoUp));
   $('[data-a="prepaid"]',v).addEventListener('click',e=>{ const p=$('#prepaid'); if(!p) return; e.preventDefault(); window.scrollTo({top:dxY(p,12),behavior:RM?'auto':'smooth'}); });
   const cpb=$('.cp-box',v); if(cpb) renderCp(cpb);
@@ -1723,7 +1723,7 @@ function renderPair(){
   const N=familyGraph(CS.me);
   [['#pa','a'],['#pb','b']].forEach(([q,k])=>{ const e=$(q); e.innerHTML=''; PAIR_ORDER.forEach(id=>{ const o=document.createElement('option'); o.value=id; o.textContent=N[id].label; e.appendChild(o); }); e.value=PS2[k]; });
   const A=N[PS2.a], B=N[PS2.b], box=$('#pair-ans'); box.innerHTML='';
-  if(A===B){ const p=document.createElement('p'); p.className='muted'; p.textContent='서로 다른 두 사람을 골라 주십시오.'; box.appendChild(p); return; }
+  if(A===B){ const p=document.createElement('p'); p.className='muted'; p.textContent='서로 다른 두 사람을 골라 주세요.'; box.appendChild(p); return; }
   [[A,B],[B,A]].forEach(pr=>{ const x=pr[0], y=pr[1]; const card=document.createElement('div'); card.className='card pad ans-card'; const ys=shortLabel(y.label);
     renderAnswer(card,shortLabel(x.label)+'에게 '+y.label+josa(ys,'은','는'),relate(x,y)); box.appendChild(card); });
 }

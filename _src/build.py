@@ -31,7 +31,7 @@ META = {
                 '빈소 없이 가족끼리 조용히 모시는 무빈소 장례를 전국 어디서나 진행합니다. 무빈소장 상품 139만 원(화장 기준)에 들어 있는 것, 진행 순서, 따로 내는 비용, 자주 묻는 질문을 정리했습니다. 24시간 상담 1661-4214.'),
     'price': ('장례 비용 · 무빈소장 · 가족장 상품 | 나만의장례 후불제 상조',
               '무빈소장 139만 원 · 가족장 199만 원. 장례지도사 · 입관지도사 · 관 · 입관용품은 상품에 들어 있고, 수의 · 꽃장식 · 장의 차량 같은 항목은 금액을 모두 보여 드립니다. 쓰지 않으실 항목은 빼고 필요한 것은 더하면 장례 비용이 바로 나옵니다. 미리 내는 돈 없이 장례를 마친 뒤 정산합니다.'),
-    'print': ('지방 · 위패 · 축문 출력 · 명정 예시 | 나만의장례 출력실',
+    'print': ('지방·서식 출력 · 위패 · 축문 · 명정 예시 | 나만의장례',
               '고인 정보를 한 번 입력하면 지방(위패), 축문, 상중 안내문, 부의 봉투를 실물 크기로 바로 인쇄하거나 PDF로 받습니다. 명정 쓰는 예와 부고 · 감사 문자도 볼 수 있습니다. 회원가입 없이 무료.'),
     'date': ('삼우제 · 49재 · 기일 날짜 계산 · 음력 달력 | 나만의장례',
              '돌아가신 날만 넣으면 발인, 삼우제, 49재, 100일, 첫 기일(음력)을 양력 날짜로 바로 계산합니다. 사망신고 · 상속 포기 · 상속세 같은 장례 후 서류 기한과 음력 달력, 손 없는 날까지 한눈에 봅니다.'),
@@ -48,7 +48,7 @@ META = {
     'support': ('수급자 · 국가유공자 장례, 장제급여 신청 | 나만의장례',
                 '생계 · 의료 · 주거급여 수급자가 돌아가시면 장제급여를 받을 수 있습니다. 신청하는 곳과 서류, 국가유공자 안장 지원, 나만의장례 20만 원 할인을 정리했습니다. 24시간 상담 1661-4214.'),
     'jibang': ('지방 쓰는 법 · 아버지 어머니 지방 예시 · 무료 출력 | 나만의장례',
-               '현고학생부군신위처럼 모시는 분마다 다른 지방 쓰는 법을 표로 정리했습니다. 종이 크기, 두 분을 함께 모실 때, 본관 쓰는 법까지 보고 출력실에서 무료로 바로 인쇄할 수 있습니다.'),
+               '현고학생부군신위처럼 모시는 분마다 다른 지방 쓰는 법을 표로 정리했습니다. 종이 크기, 두 분을 함께 모실 때, 본관 쓰는 법까지 보고 지방·서식 출력에서 무료로 바로 인쇄할 수 있습니다.'),
     'catalog': ('유골함 카탈로그 · 진공함 · 합골함 · 수목함 가격 | 나만의장례',
                 '나만의장례가 준비해 드리는 태림원 유골함 66가지와 금액입니다. 수목함 20만 원부터 진공함 · 별자리 탄생석 진공함 · 명품 자개함 · 합골함까지. 모실 곳과 봉안당 칸 크기에 맞춰 상담으로 골라 드립니다. 24시간 1661-4214.'),
     'manners': ('조문 예절 · 부의 봉투 쓰는 법 | 나만의장례',
@@ -149,7 +149,7 @@ function route(){
   if(p==='date') renderDate();
 }""" + js[end:]
 
-js = one(js, "b.addEventListener('click',()=>{ PS.c1=c; PS.man=false; toast(clanLabel(c)+' '+c.bh+c.sh+' · 출력실 고인 본관에 넣었습니다'); location.hash='print'; }); return b; }",
+js = one(js, "b.addEventListener('click',()=>{ PS.c1=c; PS.man=false; toast(clanLabel(c)+' '+c.bh+c.sh+' · 지방·서식 출력의 고인 본관에 넣었습니다'); location.hash='print'; }); return b; }",
          "b.addEventListener('click',()=>{ location.href='/print/?clan='+CLANS.indexOf(c); }); return b; }", 'clan-card')
 js = one(js, "b.href='#print';", "b.href='/print/?rel='+encodeURIComponent(rel);", 'jibang-link')
 
@@ -179,6 +179,10 @@ assert "'#print'" not in js
 
 
 # ── 4. 페이지 만들기 ──
+SAVE_NOTE = '<span class="ft-save"><br>적으신 내용은 어디에도 저장되지 않습니다.</span>'
+SAVE_PAGES = ('price', 'print', 'date', 'clan', 'chon')
+
+
 def page(p):
     title, desc = META[p]
     url = BASE + ('/' if p == 'home' else f'/{p}/')
@@ -218,7 +222,8 @@ def page(p):
     first_tag = sec.split('\n', 1)[0]
     assert ' hidden' not in first_tag, first_tag
     scripts = (JSPDF + '\n' if p == 'print' else '') + f'<script src="/assets/{JS_FILE}"></script>'
-    return '\n'.join(head) + '\n' + nav_pre + '<main>\n' + sec + '</main>\n' + post_main + scripts + '\n</body>\n</html>\n'
+    pm = post_main if p in SAVE_PAGES else one(post_main, SAVE_NOTE, '', 'ft-save-' + p)  # 「적으신 내용은 …」은 입력하는 화면에만 (2026-12-10)
+    return '\n'.join(head) + '\n' + nav_pre + '<main>\n' + sec + '</main>\n' + pm + scripts + '\n</body>\n</html>\n'
 
 
 # 스크립트 · 스타일은 내용으로 이름을 붙인다 (site.<해시>.js).
