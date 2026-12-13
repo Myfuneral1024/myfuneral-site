@@ -1089,6 +1089,12 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .pl-opt.pl-cf button[aria-pressed="true"] .ck::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid #252525;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 @media (hover:hover){.pl-opt.pl-cf button:not([aria-pressed="true"]):hover{border-color:var(--ink)}}
 @media (max-width:700px){.pl-opt.pl-cf{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-opt.pl-cf .t{padding:7px 8px 9px;column-gap:7px}.pl-opt.pl-cf .t b{font-size:14.5px}}
+/* 수의 고르기 (사진 · 2026-12-13) : 관 사진 카드와 같은 모양, 사진은 펼친 두 벌 5:3 · 「미리 준비한 수의 사용할게요」는 사진 없이 한 줄 */
+.pl-opt.pl-sh button img{aspect-ratio:5/3}
+.pl-opt.pl-cf button.own{grid-column:1 / -1;justify-content:center;min-height:52px}
+.pl-opt.pl-cf button.own .t{padding:10px 12px}
+@media (max-width:700px){.pl-opt.pl-cf button.own .t{padding:9px 8px 10px}}
+@media (max-width:360px){.pl-opt.pl-cf{padding:8px}.pl-opt.pl-cf .t{padding:7px 6px 9px;column-gap:6px}}   /* 320px에서 「15만 원 추가」가 잘리지 않게 */
 .pl-row.has-opt .pl-amt .minus{white-space:nowrap}
 /* 장의 차량 고르기 (수량 대신 선택) */
 .pl-pick{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:104px;padding:0 14px;border:1.5px solid var(--edge);border-radius:4px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
