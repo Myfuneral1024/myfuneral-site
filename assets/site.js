@@ -1139,7 +1139,14 @@ function dxBuild(){
     '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+(s[0]==='장의 차량'?'<li class="pl-ghn">'+(DX.type==='nob'?'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 스타리아&nbsp;· 카니발로 바꾸시면 10만&nbsp;원 덜 듭니다.':'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 둘 다 쓰시면 40만&nbsp;원이 더해집니다.')+'</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
       '<li class="pl-gh" aria-hidden="true">무료</li><li class="pl-row free"><span class="pl-t"><span class="pl-tt">무료로 해 드리는 것</span></span><small class="pl-s">고인 이송 차량&nbsp;· 모바일 부고&nbsp;· 장지 안내&nbsp;· 화장 예약</small><span class="pl-amt free">무료</span><span class="pl-act"></span></li>'+
     '</ul>'+
-    '<p class="pl-note">장례지도사 · 입관지도사 · 관 · 입관용품은 필수 항목이라 빼지 않고, 상품 금액에 들어 있습니다. 쓰지 않으실 것은 선택을 끄시거나 −&nbsp;를 누르시면 금액 그대로 100% 공제되고, 더 필요하신 것은 고르시거나 +&nbsp;로 더하시면 됩니다. 수의는 사진을 보시고 면 · 저마 · 쟈가드 · 대마 중에 골라 주시고, 미리 준비해 두셨다면 「미리 준비한 수의 사용할게요」를 골라 주세요. 관을 더 좋은 것으로 바꾸고 싶으시면 <a href="#upgrade" data-a="up">바꾸실 수 있는 수의 · 관</a>을 봐 주세요.</p>';
+    /* 상품 구성 아래 안내 : 한 문단 → 항목마다 한 줄 (2026-12-13 사용자 지시 「맨 아래 항목 하나씩 분리해서 일목요연하게」) */
+    '<div class="pl-guide"><p class="pl-guide-h">고르시는 방법</p><dl>'+
+      '<div><dt>필수 항목</dt><dd>장례지도사&nbsp;· 입관지도사&nbsp;· 관&nbsp;· 입관용품은 빼지 않고, 상품 금액에 들어 있습니다.</dd></div>'+
+      '<div><dt>빼실 때</dt><dd>쓰지 않으실 것은 선택을 끄시거나 −&nbsp;를 누르시면, 금액 그대로 100% 공제됩니다.</dd></div>'+
+      '<div><dt>더하실 때</dt><dd>더 필요하신 것은 고르시거나 +&nbsp;를 누르시면 됩니다.</dd></div>'+
+      '<div><dt>수의</dt><dd>사진을 보시고 면&nbsp;· 저마&nbsp;· 쟈가드&nbsp;· 대마 중에 골라 주세요. 미리 준비해 두셨다면 「미리 준비한 수의 사용할게요」를 골라 주세요.</dd></div>'+
+      '<div><dt>관 바꾸기</dt><dd>관을 더 좋은 것으로 바꾸고 싶으시면 <a href="#upgrade" data-a="up">바꾸실 수 있는 수의&nbsp;· 관</a>을 봐 주세요.</dd></div>'+
+    '</dl></div>';
   dxKeys().forEach(k=>dxUpdRow(k,true));
   const up=$('[data-a="up"]',$('#dx-prod')); if(up) up.addEventListener('click',dxGoUp);
 }

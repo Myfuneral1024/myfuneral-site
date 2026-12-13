@@ -1124,6 +1124,16 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .pl-honest{margin-top:8px;padding:9px 12px;background:var(--pine-soft);border-left:3px solid var(--pine);border-radius:2px;color:var(--ink2);line-height:1.6;font-size:14.5px}
 .pl-honest b{color:var(--ink)}
 .pl-note{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:1.6}
+/* 상품 구성 아래 「고르시는 방법」 (2026-12-13) : 항목 이름 | 설명, 한 줄씩 */
+.pl-guide{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.pl-guide-h{font-weight:700;color:var(--ink);font-size:15px;margin:0 0 4px}
+.pl-guide dl{margin:0}
+.pl-guide dl>div{display:grid;grid-template-columns:5.6em minmax(0,1fr);column-gap:12px;padding:9px 0;border-top:1px dashed var(--line)}
+.pl-guide dl>div:first-child{border-top:0}
+.pl-guide dt{font-weight:700;color:var(--ink2);font-size:14px;line-height:1.6}
+.pl-guide dd{margin:0;color:var(--muted);font-size:14px;line-height:1.6;word-break:keep-all}
+.pl-guide a{color:var(--ink);font-weight:700;text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+@media (max-width:520px){.pl-guide dl>div{grid-template-columns:minmax(0,1fr);row-gap:1px;padding:8px 0}}   /* 휴대폰 : 항목 이름 위, 설명 아래 */
 
 .dx-urn{padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink2);line-height:1.7}
 .dx-urn b{color:var(--ink)}
