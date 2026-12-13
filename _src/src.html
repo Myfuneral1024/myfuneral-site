@@ -1030,6 +1030,12 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .pl-s{grid-column:1;grid-row:2;align-self:start;margin-top:1px;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .pl-amt{grid-column:2;grid-row:1;justify-self:end;font-family:var(--serif);font-weight:700;font-size:17px;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
 .pl-amt.free{font-family:var(--sans);font-size:15px;color:var(--ink2)}
+/* 무료 제공 항목 (2026-12-13) : 한 줄에 하나 · PC 두 칸 */
+.pl-s.pl-free{margin:5px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:3px 18px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.pl-free li{position:relative;padding-left:13px}
+.pl-free li::before{content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.pl-free small{font-size:13px;color:var(--muted)}
+@media (min-width:700px){.pl-s.pl-free{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pl-act{grid-column:2;grid-row:2;justify-self:end;margin-top:6px}
 .pl-act:empty{display:none}
 @media (max-width:699px){.pl-row:has(.pl-act:empty) .pl-s{grid-column:1 / -1}}
@@ -1575,7 +1581,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
         <li>수의를 미리 준비해 두셨다면 그 수의로 모시고, 상품의 면수의 금액 15만 원을 공제해 드립니다.</li>
         <li>수의 · 관과 도우미 · 상복 · 헌화 · 장의 차량은 위 상품 구성에서 바로 고르시거나 더하시면 됩니다. 수의나 관을 바꾸시면 기본 구성과의 차액만 더해집니다. <a href="#upgrade">바꾸실 수 있는 수의 · 관</a></li>
         <li><b>유골함은 견적 합계에 넣지 않는 별도 항목입니다.</b> 실제 카탈로그를 보시고 상담하며, 모실 곳과 형편에 맞게 합리적으로 정하실 수 있습니다. <a href="#catalog">유골함 카탈로그</a> · <a href="#urn">일반함과 진공함 차이</a></li>
-        <li>고인 이송 차량, 모바일 부고, 장지 안내, 화장 예약은 무료입니다.</li>
+        <li>고인 이송 차량(관내), 모바일 부고장, 장지 안내, 화장 예약 서비스는 무료입니다.</li>
         <li>무빈소장 · 가족장 견적을 받으신 뒤 카카오톡 채널 @나만의장례를 추가하시면 10만 원 사전 상담 감사 할인권을 드립니다. 기한이 없고, 수급자 · 국가유공자 할인과 함께 쓰셔도 됩니다.</li>
         <li>장례식장 시설 사용료와 음식 비용, 화장장 사용료, 장지 비용은 쓰신 만큼 별도로 내시면 됩니다.</li>
         <li>장의 차량은 200km까지가 기본이고, 넘으면 1km당 1,800원이 더해집니다.</li>
@@ -3608,8 +3614,8 @@ function dxBuild(){
     '<div class="dx-prod-hd"><h3 class="dx-prod-name" id="dx-prod-name">'+t.name+'</h3><p class="dx-prod-price"><b>'+dxTotal().toLocaleString('ko-KR')+'</b>원</p></div>'+
     '<p class="dx-prod-desc">'+dEsc(t.desc)+'</p></div>'+
     '<div class="pl-h"><b>상품 구성</b><small>고르신 것만 금액에 들어갑니다 · 빼시면 100% 공제</small></div>'+
-    '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+(s[0]==='장의 차량'?'<li class="pl-ghn">'+(DX.type==='nob'?'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 스타리아&nbsp;· 카니발로 바꾸시면 10만&nbsp;원 덜 듭니다.':'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 둘 다 쓰시면 40만&nbsp;원이 더해집니다.')+'</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
-      '<li class="pl-gh" aria-hidden="true">무료</li><li class="pl-row free"><span class="pl-t"><span class="pl-tt">무료로 해 드리는 것</span></span><small class="pl-s">고인 이송 차량&nbsp;· 모바일 부고&nbsp;· 장지 안내&nbsp;· 화장 예약</small><span class="pl-amt free">무료</span><span class="pl-act"></span></li>'+
+    '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
+      '<li class="pl-gh" aria-hidden="true">무료</li><li class="pl-row free"><span class="pl-t"><span class="pl-tt">무료 제공 항목</span></span><ul class="pl-s pl-free"><li>고인 이송 차량 <small>(관내)</small></li><li>모바일 부고장</li><li>장지 안내 <small>(납골당&nbsp;· 수목장&nbsp;· 해양장 등)</small></li><li>화장 예약 서비스</li></ul><span class="pl-amt free">무료</span><span class="pl-act"></span></li>'+
     '</ul>'+
     /* 상품 구성 아래 안내 : 한 문단 → 항목마다 한 줄 (2026-12-13 사용자 지시 「맨 아래 항목 하나씩 분리해서 일목요연하게」) */
     '<div class="pl-guide"><p class="pl-guide-h">고르시는 방법</p><dl>'+
@@ -3739,7 +3745,7 @@ function estLines(){
   L.push(DX.burial==='cre'?['모시는 방식',0,'','0원','화장','화장장 사용료 별도']:['모시는 방식',dxCalc().M,'',dSWon(dxCalc().M),'매장','매장용 오동나무관 +10만 원 · 궁중대렴 +10만 원 · 묘지 비용 별도']);
   if(urnSep()) L.push(['유골함',0,'','별도','카탈로그를 보시고 상담으로 정합니다','합계에 넣지 않음']);
   if(DX.disc) L.push(['할인',-200000,'',null,'수급자 · 국가유공자']);
-  L.push(['무료 제공',0,'','무료','고인 이송 · 모바일 부고 · 장지 안내 · 화장 예약']);
+  L.push(['무료 제공',0,'','무료','고인 이송 차량(관내) · 모바일 부고장','장지 안내 · 화장 예약 서비스']);
   return L;
 }
 /* 공제 항목 : [구분, 이름, 금액(원, 음수)] · 합계에는 들어가지 않고 보여 주기만 */

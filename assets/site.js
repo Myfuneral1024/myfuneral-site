@@ -1136,8 +1136,8 @@ function dxBuild(){
     '<div class="dx-prod-hd"><h3 class="dx-prod-name" id="dx-prod-name">'+t.name+'</h3><p class="dx-prod-price"><b>'+dxTotal().toLocaleString('ko-KR')+'</b>원</p></div>'+
     '<p class="dx-prod-desc">'+dEsc(t.desc)+'</p></div>'+
     '<div class="pl-h"><b>상품 구성</b><small>고르신 것만 금액에 들어갑니다 · 빼시면 100% 공제</small></div>'+
-    '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+(s[0]==='장의 차량'?'<li class="pl-ghn">'+(DX.type==='nob'?'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 스타리아&nbsp;· 카니발로 바꾸시면 10만&nbsp;원 덜 듭니다.':'장의 차량 1대가 상품에 들어 있습니다. 장의버스가 기본이고, 리무진으로 바꾸셔도 금액은 같습니다. 둘 다 쓰시면 40만&nbsp;원이 더해집니다.')+'</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
-      '<li class="pl-gh" aria-hidden="true">무료</li><li class="pl-row free"><span class="pl-t"><span class="pl-tt">무료로 해 드리는 것</span></span><small class="pl-s">고인 이송 차량&nbsp;· 모바일 부고&nbsp;· 장지 안내&nbsp;· 화장 예약</small><span class="pl-amt free">무료</span><span class="pl-act"></span></li>'+
+    '<ul class="pl">'+DX_SECS[DX.type].map(s=>'<li class="pl-gh" aria-hidden="true">'+s[0]+'</li>'+(s[0]==='필수 항목'?'<li class="pl-ghn">장례를 치르는 데 꼭 필요한 것이라 빼지 않고, 상품 금액에 들어 있습니다.</li>':'')+s[1].map(dxRowHTML).join('')).join('')+
+      '<li class="pl-gh" aria-hidden="true">무료</li><li class="pl-row free"><span class="pl-t"><span class="pl-tt">무료 제공 항목</span></span><ul class="pl-s pl-free"><li>고인 이송 차량 <small>(관내)</small></li><li>모바일 부고장</li><li>장지 안내 <small>(납골당&nbsp;· 수목장&nbsp;· 해양장 등)</small></li><li>화장 예약 서비스</li></ul><span class="pl-amt free">무료</span><span class="pl-act"></span></li>'+
     '</ul>'+
     /* 상품 구성 아래 안내 : 한 문단 → 항목마다 한 줄 (2026-12-13 사용자 지시 「맨 아래 항목 하나씩 분리해서 일목요연하게」) */
     '<div class="pl-guide"><p class="pl-guide-h">고르시는 방법</p><dl>'+
@@ -1267,7 +1267,7 @@ function estLines(){
   L.push(DX.burial==='cre'?['모시는 방식',0,'','0원','화장','화장장 사용료 별도']:['모시는 방식',dxCalc().M,'',dSWon(dxCalc().M),'매장','매장용 오동나무관 +10만 원 · 궁중대렴 +10만 원 · 묘지 비용 별도']);
   if(urnSep()) L.push(['유골함',0,'','별도','카탈로그를 보시고 상담으로 정합니다','합계에 넣지 않음']);
   if(DX.disc) L.push(['할인',-200000,'',null,'수급자 · 국가유공자']);
-  L.push(['무료 제공',0,'','무료','고인 이송 · 모바일 부고 · 장지 안내 · 화장 예약']);
+  L.push(['무료 제공',0,'','무료','고인 이송 차량(관내) · 모바일 부고장','장지 안내 · 화장 예약 서비스']);
   return L;
 }
 /* 공제 항목 : [구분, 이름, 금액(원, 음수)] · 합계에는 들어가지 않고 보여 주기만 */
