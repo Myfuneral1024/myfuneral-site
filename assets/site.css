@@ -1001,6 +1001,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .pl-row:last-child{border-bottom:0}
 .pl-t{grid-column:1;grid-row:1;min-width:0;font-size:16px;font-weight:500;line-height:1.45;color:var(--ink);transition:color .35s}
 .pl-tt{position:relative}
+.pl-tt .nw{display:inline-block;white-space:normal}   /* 괄호 안(「(화장장 또는 1차 장지)」)은 통째로 다음 줄로 · 그래도 넘치면 그 안에서만 줄바꿈 */
 .pl-s{grid-column:1;grid-row:2;align-self:start;margin-top:1px;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .pl-amt{grid-column:2;grid-row:1;justify-self:end;font-family:var(--serif);font-weight:700;font-size:17px;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
 .pl-amt.free{font-family:var(--sans);font-size:15px;color:var(--ink2)}

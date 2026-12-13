@@ -984,8 +984,9 @@ const DX_L={
   flower:{g:'입관',n:'입관 생화 꽃장식',en:'생화 꽃장식',s:'관 안을 생화로 곱게 채워, 고인을 꽃자리에 편안히 모셔 드립니다',p:200000,max:1,u:'',pick:1},
   daer:{g:'입관',n:'궁중대렴',s:'수의를 입혀 드린 고인을 베로 감싸 정성껏 묶어 드립니다 · 꽃장식과 함께면 10만 원',max:1,u:'',pick:1},
   hh:{g:'빈소 헌화',n:'빈소 헌화',s:'조문객이 영정 앞에 올리는 국화',steps:[['없음',0],['30송이',50000],['50송이',70000]],opts:[1,2,0],ol:['헌화 안 함'],z0:'분향만 하셔도 됩니다'},
-  bus:{g:'장의 차량',n:'장의버스 (왕복)',sn:'장의버스',s:'고인을 모시고 가족이 함께 타고 다녀옵니다 · 40만 원',p:400000,max:1,u:'대',pick:1},
-  limo:{g:'장의 차량',n:'리무진 (편도)',sn:'리무진',s:'1차 장지 또는 화장장까지 고인을 모십니다 · 장의버스 대신 고르셔도 금액이 같습니다',p:400000,max:1,u:'대',alt:'van',pick:1},
+  bus:{g:'장의 차량',n:'장의버스 200km (왕복)',sn:'장의버스',s:'',   /* 2026-12-13 사용자 지시 : 이름에 200km · 운행 범위, 부연 설명 없음 */
+       p:400000,max:1,u:'대',pick:1},
+  limo:{g:'장의 차량',n:'리무진 200km (화장장 또는 1차 장지)',sn:'리무진',s:'',p:400000,max:1,u:'대',alt:'van',pick:1},
   van:{g:'장의 차량',n:'스타리아 · 카니발',sn:'스타리아 · 카니발',s:'장의버스 대신 고인을 모시는 차입니다 · 30만 원',p:300000,max:1,u:'대',alt:'limo',pick:1},
   staff:{g:'접객 도우미',n:'접객 도우미',s:'빈소에서 조문객 맞이와 접객을 돕습니다',rows:[['장례 기간 동안',120000]],u:'명',hr:10,ut:'1명 10시간 · 12만 원',max:10},
   mourn:{g:'상복',n:'상복',s:'남성용에는 셔츠 · 타이가 함께 있습니다 · 갖고 계신 분은 빼고 세어 주세요',rows:[['남성용',50000],['여성용',30000]],u:'벌',max:10}
@@ -1122,7 +1123,7 @@ function dxRowHTML(k){
   else if(L.pick) act='<button type="button" class="pl-pick" data-pick="'+k+'" aria-pressed="false" aria-label="'+dEsc(L.n)+' 고르기"><span class="ck" aria-hidden="true"></span><span class="lb">선택</span></button>';
   else if(!L.rows&&!L.opts) act=dxStep(k,L.n);
   return '<li class="pl-row'+(L.rows?' has-cnt':'')+(L.opts||k==='coffin'?' has-opt':'')+'" id="pl-'+k+'">'+
-    '<span class="pl-t"><span class="pl-tt">'+dNb(dxName(k))+'</span></span><small class="pl-s">'+dNb(dxSubText(k))+'</small>'+
+    '<span class="pl-t"><span class="pl-tt">'+dNb(dxName(k)).replace(/\(([^()]*)\)/g,'<span class="nw">($1)</span>')+'</span></span>'+(dxSubText(k)?'<small class="pl-s">'+dNb(dxSubText(k))+'</small>':'')+
     '<span class="pl-amt"></span><span class="pl-act">'+act+'</span>'+
     (L.rows?dxCntHTML(k):'')+(L.opts?dxOptHTML(k):'')+(k==='coffin'?dxCfHTML():'')+
     (DX_HONEST[k]?'<div class="dx-fold"><div><p class="pl-honest">'+DX_HONEST[k]+'</p></div></div>':'')+
