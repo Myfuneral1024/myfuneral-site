@@ -231,6 +231,22 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .urn-fig .drop{fill:var(--ink2)}
 .urn-fig .t{fill:var(--ink);font-size:13px;font-weight:700}
 .urn-fig .s{fill:var(--muted);font-size:11.5px}
+/* 유골함 종류별 금액 표 (2026-12-15 사용자 결정 · 카탈로그 금액 그대로) */
+.urn-pt{margin-top:24px;width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+.urn-pt th{padding:12px 16px;text-align:left;font-size:14px;font-weight:700;color:var(--ink2);border-bottom:2px solid var(--ink);white-space:nowrap}
+.urn-pt td.ph{background:none;width:76px}
+.urn-pt td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:16px}
+.urn-pt tr:last-child td{border-bottom:0}
+.urn-pt img{display:block;width:76px;height:76px;max-width:none;object-fit:cover;border-radius:4px;background:var(--sunk)}
+.urn-pt .nm b{display:block;font-size:18px}.urn-pt .nm small{display:block;margin-top:2px;color:var(--muted);font-size:14px}
+.urn-pt .pr{text-align:right;white-space:nowrap;font-family:var(--serif);font-weight:900;font-size:22px}.urn-pt .pr small{font-size:15px;font-weight:700;margin-left:3px}
+.urn-pt .n{white-space:nowrap;text-align:right}
+.urn-pt .sz{white-space:nowrap}
+@media (max-width:760px){.urn-pt thead{display:none}.urn-pt,.urn-pt tbody{display:block}.urn-pt tr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;padding:16px;border-bottom:1px solid var(--line)}
+ .urn-pt tr:last-child{border-bottom:0}
+ .urn-pt td{display:block;overflow:visible;padding:0;border:0;font-size:14px;color:var(--ink2)}.urn-pt td.ph{grid-column:1;grid-row:1 / span 4;align-self:start;height:72px}.urn-pt td.ph img{width:72px;height:72px;max-width:none;max-height:none}
+ .urn-pt td.nm,.urn-pt td.pr,.urn-pt td.st,.urn-pt td.sz{grid-column:2}.urn-pt td.pr{text-align:left;font-size:22px;margin:2px 0}.urn-pt td.n{display:none}
+ .urn-pt td.sz::before{content:'크기 '}.urn-pt .nm b{font-size:17px}}
 .urn-dl{margin:0;display:flex;flex-direction:column}
 .urn-dl>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .urn-dl dt{font-weight:700;white-space:nowrap}
@@ -2210,6 +2226,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
     <div class="sec">
       <h2>유골함 비용</h2>
       <p class="sec-lead">유골함은 상품 금액에 들어 있지 않은 <b>별도 항목</b>입니다. 비용 계산 견적에서도 합계에 넣지 않고 「별도」로 적어 드립니다. 고르신 함 금액은 다른 비용과 함께 장례를 마친 뒤 정산합니다.</p>
+      <table class="urn-pt"><thead><tr><th><span class="sr-only">사진</span></th><th>종류</th><th>특징</th><th>크기</th><th style="text-align:right">가짓수</th><th style="text-align:right">금액</th></tr></thead><tbody><tr><td class="ph"><img src="/assets/img/urn/dr-02-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></td><td class="nm"><b>일반함</b><small>원통 · 다림</small></td><td class="st">한 겹 밀봉</td><td class="sz">200×205 · 205×210mm</td><td class="n">8가지</td><td class="pr">20 ~ 45<small>만 원</small></td></tr><tr><td class="ph"><img src="/assets/img/urn/ho-01-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></td><td class="nm"><b>황토 · 명품 진공함</b><small>황토 · 도원 · 도화</small></td><td class="st">속함 공기를 빼고 밀봉</td><td class="sz">220×220mm</td><td class="n">15가지</td><td class="pr">50 ~ 62<small>만 원</small></td></tr><tr><td class="ph"><img src="/assets/img/urn/sm-03-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></td><td class="nm"><b>소망 · 이중 진공함</b><small>소망 · 이중 · 이중 밀봉(ABS)</small></td><td class="st">돌려 잠금 · 두 겹</td><td class="sz">190×190 · 210×210mm</td><td class="n">16가지</td><td class="pr">70 ~ 108<small>만 원</small></td></tr><tr><td class="ph"><img src="/assets/img/urn/star-01-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></td><td class="nm"><b>별자리 진공함</b><small>탄생석 밀봉 · 휴안</small></td><td class="st">탄생석 장식 · 돌려 잠금</td><td class="sz">215×215 · 220×225mm</td><td class="n">8가지</td><td class="pr">115 ~ 150<small>만 원</small></td></tr><tr><td class="ph"><img src="/assets/img/urn/jg-01-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></td><td class="nm"><b>명품 자개함</b><small>아름 · 휴안 · 전통</small></td><td class="st">자개 마감 · 잠금형</td><td class="sz">220×220 · 220×225mm</td><td class="n">9가지</td><td class="pr">125 ~ 450<small>만 원</small></td></tr><tr><td class="ph"><img src="/assets/img/urn/hg-01-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></td><td class="nm"><b>합골함</b><small>두 분을 한 함에</small></td><td class="st">두 분을 함께 모심</td><td class="sz">220×220mm</td><td class="n">5가지</td><td class="pr">70 ~ 110<small>만 원</small></td></tr><tr><td class="ph"><img src="/assets/img/urn/small-02-400.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></td><td class="nm"><b>소함 · 수목함</b><small>수목함 · 생분해함 · 소함</small></td><td class="st">수목장용 · 작은 함</td><td class="sz">180×180 · 205×205mm</td><td class="n">5가지</td><td class="pr">20 ~ 60<small>만 원</small></td></tr></tbody></table>
       <div class="grid3">
         <div class="card pad"><b style="font-size:18px">실제 카탈로그를 보며 정합니다</b><p class="muted" style="margin-top:8px">유골함은 종류와 재질에 따라 금액이 다양합니다. 실제 카탈로그를 보여 드리고, 모실 곳과 형편에 맞는 함을 상담하며 합리적으로 골라 드립니다. 비싼 함을 억지로 권하지 않습니다.</p><a class="btn btn-line" href="#catalog" style="margin-top:12px">유골함 카탈로그 보기</a></div>
         <div class="card pad"><b style="font-size:18px">미리 정해 두셔도 됩니다</b><p class="muted" style="margin-top:8px">사전 상담 때 골라 두시면 그날 따로 고민하지 않으셔도 됩니다. 미리 내실 돈은 없습니다.</p></div>

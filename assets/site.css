@@ -205,6 +205,22 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .urn-fig .drop{fill:var(--ink2)}
 .urn-fig .t{fill:var(--ink);font-size:13px;font-weight:700}
 .urn-fig .s{fill:var(--muted);font-size:11.5px}
+/* 유골함 종류별 금액 표 (2026-12-15 사용자 결정 · 카탈로그 금액 그대로) */
+.urn-pt{margin-top:24px;width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+.urn-pt th{padding:12px 16px;text-align:left;font-size:14px;font-weight:700;color:var(--ink2);border-bottom:2px solid var(--ink);white-space:nowrap}
+.urn-pt td.ph{background:none;width:76px}
+.urn-pt td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:16px}
+.urn-pt tr:last-child td{border-bottom:0}
+.urn-pt img{display:block;width:76px;height:76px;max-width:none;object-fit:cover;border-radius:4px;background:var(--sunk)}
+.urn-pt .nm b{display:block;font-size:18px}.urn-pt .nm small{display:block;margin-top:2px;color:var(--muted);font-size:14px}
+.urn-pt .pr{text-align:right;white-space:nowrap;font-family:var(--serif);font-weight:900;font-size:22px}.urn-pt .pr small{font-size:15px;font-weight:700;margin-left:3px}
+.urn-pt .n{white-space:nowrap;text-align:right}
+.urn-pt .sz{white-space:nowrap}
+@media (max-width:760px){.urn-pt thead{display:none}.urn-pt,.urn-pt tbody{display:block}.urn-pt tr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;padding:16px;border-bottom:1px solid var(--line)}
+ .urn-pt tr:last-child{border-bottom:0}
+ .urn-pt td{display:block;overflow:visible;padding:0;border:0;font-size:14px;color:var(--ink2)}.urn-pt td.ph{grid-column:1;grid-row:1 / span 4;align-self:start;height:72px}.urn-pt td.ph img{width:72px;height:72px;max-width:none;max-height:none}
+ .urn-pt td.nm,.urn-pt td.pr,.urn-pt td.st,.urn-pt td.sz{grid-column:2}.urn-pt td.pr{text-align:left;font-size:22px;margin:2px 0}.urn-pt td.n{display:none}
+ .urn-pt td.sz::before{content:'크기 '}.urn-pt .nm b{font-size:17px}}
 .urn-dl{margin:0;display:flex;flex-direction:column}
 .urn-dl>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .urn-dl dt{font-weight:700;white-space:nowrap}
