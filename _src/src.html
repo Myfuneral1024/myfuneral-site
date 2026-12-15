@@ -121,6 +121,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:4px}
 .page{padding-block:44px 96px}
 .page-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:720px}
+.sj-call{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:22px 26px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.page-head .sj-call p{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+@media (max-width:640px){.sj-call{padding:20px}.page-head .sj-call p{font-size:19px}.sj-call .btn{width:100%}}
 .ph{margin:0;border-radius:4px;overflow:hidden;background:var(--sunk);aspect-ratio:3/2}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ph img{filter:brightness(.86)}}
@@ -814,6 +817,9 @@ footer.foot{border-top:1px solid var(--ink);background:var(--surface);padding-bl
 .hm-prod-f .hm-b{min-height:52px;font-size:16px;padding:0 22px}
 .hm-prod-f p{flex:1 1 320px;font-size:15px;color:var(--muted)}
 .hm-prod-f p a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.hm-sj{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:22px 26px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.hm-sj p{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+@media (max-width:640px){.hm-sj{padding:20px}.hm-sj p{font-size:19px}.hm-sj .btn{width:100%}}
 .hm-pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .hm-pr li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,2.6vw,32px)}
 .hm-pr-k{display:inline-block;font-weight:700;font-size:14px;color:var(--pine);border:1px solid var(--edge);border-radius:999px;padding:2px 12px}
@@ -1004,6 +1010,9 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-seg button+button{border-left:1px solid var(--ink)}
 .dx-seg button[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink)}
 .dx-burial small{flex-basis:100%;color:var(--muted);font-size:14px;line-height:1.55}
+.dx-shroud{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
+.dx-shroud b{font-weight:700;white-space:nowrap}
+.dx-sep-m{display:none;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
 
 /* 2. 상품 카드 */
 .dx-prod{background:var(--surface);border:2px solid #252525;border-radius:6px;padding:0 20px 16px;overflow:hidden}
@@ -1196,11 +1205,20 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-sum .btn{width:100%}
 .dx-sum .note{color:var(--muted);font-size:14px;line-height:1.55}
 .dx-sum.idle .dx-calc,.dx-sum.idle .dx-saved,.dx-sum.idle .dx-min{display:none}
+.dx-sum-tp{margin:0;display:flex;flex-direction:column}
+.dx-sum-tp>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dx-sum-tp>div:last-child{border-bottom:0}
+.dx-sum-tp dt{font-weight:700}
+.dx-sum-tp dd{margin:0;font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx-sum-tp dd small{margin-left:4px;font-size:16px;font-weight:700}
+.dx-sum-x{font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
+.dx-sum.idle .dx-sum-v,.dx-sum:not(.idle) .dx-sum-tp{display:none}
 
 /* 휴대폰 : 아래 전화 줄 바로 위에 합계 줄 */
 .dx-bar{display:none}
 @media (max-width:960px){
   .dx-sum{display:none}
+  .dx-sep-m{display:block}
   .dx-bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:var(--cb,75px);z-index:24;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-top:2px solid var(--ink);box-shadow:0 -6px 16px rgba(0,0,0,.06);transform:translate3d(0,0,0);transition:transform .42s cubic-bezier(0.19,1,0.22,1),opacity .3s}
   .dx-bar.hide{transform:translate3d(0,110%,0);opacity:0;pointer-events:none}
   .dx-bar .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
@@ -1348,6 +1366,10 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
       <div class="hm-prod-f">
         <a class="btn hm-b hm-b-p" href="#price">내 비용 직접 계산하기</a>
         <p>장례식장 · 화장장 · 장지 비용과 <a href="#urn">유골함</a>은 상품 금액에 포함되지 않은 별도 비용입니다. 수급자 · 국가유공자 가족은 <a href="#support" class="nw">20만 원을 할인</a>해 드립니다.</p>
+      </div>
+      <div class="hm-sj">
+        <p>가입하신 상조가 있어도 먼저 상담하실 수 있습니다.</p>
+        <a class="btn btn-line" href="#sangjo">상조 가입자 안내 보기</a>
       </div>
     </div>
   </div>
@@ -1537,7 +1559,9 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
               <span id="dx-bur-l">모시는 방식</span>
               <div class="dx-seg" role="group" aria-labelledby="dx-bur-l"><button type="button" data-bur="cre" aria-pressed="true">화장</button><button type="button" data-bur="bur" aria-pressed="false">매장</button></div>
               <small id="dx-bur-n">두 상품 모두 화장 기준입니다. 아직 정하지 못하셨으면 화장으로 두셔도 됩니다.</small>
+              <p class="dx-shroud"><b>미리 준비한 수의</b><b>15만 원 공제</b></p>
             </div>
+            <p class="dx-sep-m">장례식장 · 화장장 · 장지 비용과 유골함은 합계에 들지 않습니다.</p>
           </section>
 
           <section class="dx-sec" id="dx-s2" aria-labelledby="h-s2" hidden>
@@ -1551,11 +1575,13 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
         <aside class="dx-sum idle" id="dx-sum" aria-labelledby="dx-sum-k">
           <p class="dx-sum-k" id="dx-sum-k">예상 합계</p>
           <p class="dx-sum-v"><b id="dx-sum-v">0</b>원</p>
+          <dl class="dx-sum-tp"><div><dt>무빈소장</dt><dd data-tp="nob">139<small>만 원</small></dd></div><div><dt>가족장</dt><dd data-tp="fam">199<small>만 원</small></dd></div></dl>
+          <p class="dx-sum-x">장례식장 · 화장장 · 장지 비용과 유골함은 합계에 들지 않습니다.</p>
           <dl class="dx-calc" id="dx-calc"></dl>
           <p class="dx-saved" id="dx-saved"></p>
           <p class="dx-min" id="dx-min"></p>
           <button type="button" class="btn btn-primary btn-lg" data-est disabled>견적 보기</button>
-          <p class="note" id="dx-sum-note">상품을 고르시면 합계가 나옵니다.<br>부당한 추가 요금은 200% 돌려 드립니다.</p>
+          <p class="note" id="dx-sum-note">부당한 추가 요금은 200% 돌려 드립니다.</p>
         </aside>
       </div>
     </div>
@@ -2262,6 +2288,10 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
     <div class="page-head">
       <h1 id="h-sangjo">상조에 가입해 두셨다면,<br>이것부터 확인해 주세요</h1>
       <p>부모님이 상조에 가입해 두셨는데, 무빈소나 가족장처럼 작게 모시고 싶으실 때가 있습니다. 어느 쪽이 나은지는 집마다 다릅니다. 아래 순서대로 확인하시면 됩니다.</p>
+      <div class="sj-call">
+        <p>계약서를 들고 전화 주시면<br>함께 보고 계산합니다.</p>
+        <a class="btn btn-primary" href="tel:16614214">1661-4214 전화</a>
+      </div>
     </div>
 
     <div class="sec">
@@ -3653,7 +3683,7 @@ function dxUpdRow(k,init){
   else dxSetStep(k,dxQText(k),q<=0,q>=L.max);
   const f=$('.dx-fold',r); if(f) f.classList.toggle('open',cut);
 }
-function dxUpdTypePrices(){ Object.keys(DX_TYPES).forEach(t=>{ const el=$('[data-tp="'+t+'"]'); if(el) el.innerHTML=(dxTotal(t)/10000)+'<small>만 원</small>'; }); }
+function dxUpdTypePrices(){ Object.keys(DX_TYPES).forEach(t=>{ $$('[data-tp="'+t+'"]').forEach(el=>{ el.innerHTML=(dxTotal(t)/10000)+'<small>만 원</small>'; }); }); }
 
 /* ── 합계 : 숫자가 부드럽게 바뀜 ── */
 const DX_TW=new WeakMap();
@@ -3676,7 +3706,7 @@ function dxUpdSum(){
   $('#dx-calc').innerHTML=dxCalcRows(c,T.name);
   $('#dx-saved').textContent=dxNetTxt(c,T.name);
   $('#dx-min').textContent=c.min<c.T?'뺄 수 있는 것을 모두 빼시면 '+dMan(c.min)+'입니다.':'';
-  $('#dx-sum-note').innerHTML='부당한 추가 요금은 200% 돌려 드립니다.<br>장례식장, 화장장, 장지 비용과 유골함은 별도 비용입니다.';
+  $('#dx-sum-note').textContent='부당한 추가 요금은 200% 돌려 드립니다.';
   $$('[data-est]').forEach(b=>b.disabled=false);
   $('#dx-bar-s').textContent=T.name+(cut>0?' · '+dMan(cut)+' 공제':cut<0?' · '+dMan(-cut)+' 추가':' 상품 그대로');   /* cut 은 화장 기준 상품과의 차이 (매장이면 +20만 원부터) */
   dxTween($('#dx-bar-v'),c.T,v=>v.toLocaleString('ko-KR')+'<small>원</small>');
@@ -4261,7 +4291,7 @@ route();
 (function(){
   if(RM||!('IntersectionObserver' in window)||!Element.prototype.animate) return;
   const vh=window.innerHeight||800;
-  const els=$$('.page-head>*,.hero-main>*,.hero-side>*,.promise-wrap>.ph,.sec>h2,.sec>h3,.sec>.sec-lead,.sec>p,.sec>.btn,.sec>.callout,.sec>.card,.sec>.actions,.sec>.tblwrap,.sec>.dowe,.num-step>li,.flow>li,.promise>div,.svc>a,.sec .grid2>*,.sec .grid3>*,.sec .grid4>*,.fit3>li,.sec>.bills,.sec>.bill-f,.sec>.bill-pair>*,.guides>a,.faq,.terms,.hm-sec-h>*,.hm-prod>*,.hm-prod-f,.hm-pr>li,.hm-pledge,.hm-tools>a,.hm-fq').filter(el=>!el.closest('[hidden]')&&el.getBoundingClientRect().top>vh*0.98);
+  const els=$$('.page-head>*,.hero-main>*,.hero-side>*,.promise-wrap>.ph,.sec>h2,.sec>h3,.sec>.sec-lead,.sec>p,.sec>.btn,.sec>.callout,.sec>.card,.sec>.actions,.sec>.tblwrap,.sec>.dowe,.num-step>li,.flow>li,.promise>div,.svc>a,.sec .grid2>*,.sec .grid3>*,.sec .grid4>*,.fit3>li,.sec>.bills,.sec>.bill-f,.sec>.bill-pair>*,.guides>a,.faq,.terms,.hm-sec-h>*,.hm-prod>*,.hm-prod-f,.hm-sj,.hm-pr>li,.hm-pledge,.hm-tools>a,.hm-fq').filter(el=>!el.closest('[hidden]')&&el.getBoundingClientRect().top>vh*0.98);
   if(!els.length) return;
   els.forEach(el=>el.classList.add('rv'));
   let queue=[], timer=0;

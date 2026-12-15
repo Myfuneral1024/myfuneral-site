@@ -95,6 +95,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:4px}
 .page{padding-block:44px 96px}
 .page-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:720px}
+.sj-call{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:22px 26px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.page-head .sj-call p{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+@media (max-width:640px){.sj-call{padding:20px}.page-head .sj-call p{font-size:19px}.sj-call .btn{width:100%}}
 .ph{margin:0;border-radius:4px;overflow:hidden;background:var(--sunk);aspect-ratio:3/2}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ph img{filter:brightness(.86)}}
@@ -788,6 +791,9 @@ footer.foot{border-top:1px solid var(--ink);background:var(--surface);padding-bl
 .hm-prod-f .hm-b{min-height:52px;font-size:16px;padding:0 22px}
 .hm-prod-f p{flex:1 1 320px;font-size:15px;color:var(--muted)}
 .hm-prod-f p a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.hm-sj{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:22px 26px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.hm-sj p{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+@media (max-width:640px){.hm-sj{padding:20px}.hm-sj p{font-size:19px}.hm-sj .btn{width:100%}}
 .hm-pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .hm-pr li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,2.6vw,32px)}
 .hm-pr-k{display:inline-block;font-weight:700;font-size:14px;color:var(--pine);border:1px solid var(--edge);border-radius:999px;padding:2px 12px}
@@ -978,6 +984,9 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-seg button+button{border-left:1px solid var(--ink)}
 .dx-seg button[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink)}
 .dx-burial small{flex-basis:100%;color:var(--muted);font-size:14px;line-height:1.55}
+.dx-shroud{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
+.dx-shroud b{font-weight:700;white-space:nowrap}
+.dx-sep-m{display:none;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
 
 /* 2. 상품 카드 */
 .dx-prod{background:var(--surface);border:2px solid #252525;border-radius:6px;padding:0 20px 16px;overflow:hidden}
@@ -1170,11 +1179,20 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-sum .btn{width:100%}
 .dx-sum .note{color:var(--muted);font-size:14px;line-height:1.55}
 .dx-sum.idle .dx-calc,.dx-sum.idle .dx-saved,.dx-sum.idle .dx-min{display:none}
+.dx-sum-tp{margin:0;display:flex;flex-direction:column}
+.dx-sum-tp>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dx-sum-tp>div:last-child{border-bottom:0}
+.dx-sum-tp dt{font-weight:700}
+.dx-sum-tp dd{margin:0;font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx-sum-tp dd small{margin-left:4px;font-size:16px;font-weight:700}
+.dx-sum-x{font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
+.dx-sum.idle .dx-sum-v,.dx-sum:not(.idle) .dx-sum-tp{display:none}
 
 /* 휴대폰 : 아래 전화 줄 바로 위에 합계 줄 */
 .dx-bar{display:none}
 @media (max-width:960px){
   .dx-sum{display:none}
+  .dx-sep-m{display:block}
   .dx-bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:var(--cb,75px);z-index:24;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-top:2px solid var(--ink);box-shadow:0 -6px 16px rgba(0,0,0,.06);transform:translate3d(0,0,0);transition:transform .42s cubic-bezier(0.19,1,0.22,1),opacity .3s}
   .dx-bar.hide{transform:translate3d(0,110%,0);opacity:0;pointer-events:none}
   .dx-bar .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}

@@ -1174,7 +1174,7 @@ function dxUpdRow(k,init){
   else dxSetStep(k,dxQText(k),q<=0,q>=L.max);
   const f=$('.dx-fold',r); if(f) f.classList.toggle('open',cut);
 }
-function dxUpdTypePrices(){ Object.keys(DX_TYPES).forEach(t=>{ const el=$('[data-tp="'+t+'"]'); if(el) el.innerHTML=(dxTotal(t)/10000)+'<small>만 원</small>'; }); }
+function dxUpdTypePrices(){ Object.keys(DX_TYPES).forEach(t=>{ $$('[data-tp="'+t+'"]').forEach(el=>{ el.innerHTML=(dxTotal(t)/10000)+'<small>만 원</small>'; }); }); }
 
 /* ── 합계 : 숫자가 부드럽게 바뀜 ── */
 const DX_TW=new WeakMap();
@@ -1197,7 +1197,7 @@ function dxUpdSum(){
   $('#dx-calc').innerHTML=dxCalcRows(c,T.name);
   $('#dx-saved').textContent=dxNetTxt(c,T.name);
   $('#dx-min').textContent=c.min<c.T?'뺄 수 있는 것을 모두 빼시면 '+dMan(c.min)+'입니다.':'';
-  $('#dx-sum-note').innerHTML='부당한 추가 요금은 200% 돌려 드립니다.<br>장례식장, 화장장, 장지 비용과 유골함은 별도 비용입니다.';
+  $('#dx-sum-note').textContent='부당한 추가 요금은 200% 돌려 드립니다.';
   $$('[data-est]').forEach(b=>b.disabled=false);
   $('#dx-bar-s').textContent=T.name+(cut>0?' · '+dMan(cut)+' 공제':cut<0?' · '+dMan(-cut)+' 추가':' 상품 그대로');   /* cut 은 화장 기준 상품과의 차이 (매장이면 +20만 원부터) */
   dxTween($('#dx-bar-v'),c.T,v=>v.toLocaleString('ko-KR')+'<small>원</small>');
@@ -1794,7 +1794,7 @@ route();
 (function(){
   if(RM||!('IntersectionObserver' in window)||!Element.prototype.animate) return;
   const vh=window.innerHeight||800;
-  const els=$$('.page-head>*,.hero-main>*,.hero-side>*,.promise-wrap>.ph,.sec>h2,.sec>h3,.sec>.sec-lead,.sec>p,.sec>.btn,.sec>.callout,.sec>.card,.sec>.actions,.sec>.tblwrap,.sec>.dowe,.num-step>li,.flow>li,.promise>div,.svc>a,.sec .grid2>*,.sec .grid3>*,.sec .grid4>*,.fit3>li,.sec>.bills,.sec>.bill-f,.sec>.bill-pair>*,.guides>a,.faq,.terms,.hm-sec-h>*,.hm-prod>*,.hm-prod-f,.hm-pr>li,.hm-pledge,.hm-tools>a,.hm-fq').filter(el=>!el.closest('[hidden]')&&el.getBoundingClientRect().top>vh*0.98);
+  const els=$$('.page-head>*,.hero-main>*,.hero-side>*,.promise-wrap>.ph,.sec>h2,.sec>h3,.sec>.sec-lead,.sec>p,.sec>.btn,.sec>.callout,.sec>.card,.sec>.actions,.sec>.tblwrap,.sec>.dowe,.num-step>li,.flow>li,.promise>div,.svc>a,.sec .grid2>*,.sec .grid3>*,.sec .grid4>*,.fit3>li,.sec>.bills,.sec>.bill-f,.sec>.bill-pair>*,.guides>a,.faq,.terms,.hm-sec-h>*,.hm-prod>*,.hm-prod-f,.hm-sj,.hm-pr>li,.hm-pledge,.hm-tools>a,.hm-fq').filter(el=>!el.closest('[hidden]')&&el.getBoundingClientRect().top>vh*0.98);
   if(!els.length) return;
   els.forEach(el=>el.classList.add('rv'));
   let queue=[], timer=0;
