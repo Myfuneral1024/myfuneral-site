@@ -1003,6 +1003,15 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-shroud{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
 .dx-shroud b{font-weight:700;white-space:nowrap}
 .dx-sep-m{display:none;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
+/* 정산 안내 상자 (2026-12-19 사용자 지시: 12-18 리포트 시안 2 · 「안내 메일처럼」 말투 2번) */
+.dx-pay{margin-top:18px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.dx-pay h3{margin:0;padding:16px 22px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4}
+.dx-pay dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dx-pay dl>div{padding:16px 22px 18px;border-left:1px solid var(--line)}
+.dx-pay dl>div:first-child{border-left:0}
+.dx-pay dt{font-size:15px;font-weight:700;color:var(--muted)}
+.dx-pay dd{margin:6px 0 0;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+@media (max-width:700px){.dx-pay h3{padding:14px 18px;font-size:19px}.dx-pay dl{grid-template-columns:minmax(0,1fr)}.dx-pay dl>div{padding:13px 18px;border-left:0;border-top:1px solid var(--line)}.dx-pay dl>div:first-child{border-top:0}.dx-pay dd{margin-top:4px;font-size:17px}}
 
 /* 2. 상품 카드 */
 .dx-prod{background:var(--surface);border:2px solid #252525;border-radius:6px;padding:0 20px 16px;overflow:hidden}

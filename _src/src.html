@@ -1029,6 +1029,15 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-shroud{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
 .dx-shroud b{font-weight:700;white-space:nowrap}
 .dx-sep-m{display:none;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
+/* 정산 안내 상자 (2026-12-19 사용자 지시: 12-18 리포트 시안 2 · 「안내 메일처럼」 말투 2번) */
+.dx-pay{margin-top:18px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.dx-pay h3{margin:0;padding:16px 22px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4}
+.dx-pay dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dx-pay dl>div{padding:16px 22px 18px;border-left:1px solid var(--line)}
+.dx-pay dl>div:first-child{border-left:0}
+.dx-pay dt{font-size:15px;font-weight:700;color:var(--muted)}
+.dx-pay dd{margin:6px 0 0;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+@media (max-width:700px){.dx-pay h3{padding:14px 18px;font-size:19px}.dx-pay dl{grid-template-columns:minmax(0,1fr)}.dx-pay dl>div{padding:13px 18px;border-left:0;border-top:1px solid var(--line)}.dx-pay dl>div:first-child{border-top:0}.dx-pay dd{margin-top:4px;font-size:17px}}
 
 /* 2. 상품 카드 */
 .dx-prod{background:var(--surface);border:2px solid #252525;border-radius:6px;padding:0 20px 16px;overflow:hidden}
@@ -1578,6 +1587,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
               <p class="dx-shroud"><b>미리 준비한 수의</b><b>15만 원 공제</b></p>
             </div>
             <p class="dx-sep-m">장례식장 · 화장장 · 장지 비용과 유골함은 합계에 들지 않습니다.</p>
+            <div class="dx-pay" aria-labelledby="h-pay"><h3 id="h-pay">정산 안내드립니다</h3><dl><div><dt>정산 시점</dt><dd>장지까지 모신 뒤 일괄 정산합니다</dd></div><div><dt>결제 방법</dt><dd>계좌이체, 현금, 카드 모두 가능합니다</dd></div><div><dt>증빙 서류</dt><dd>항목별 정산서와 영수증을 발행해 드립니다</dd></div></dl></div>
           </section>
 
           <section class="dx-sec" id="dx-s2" aria-labelledby="h-s2" hidden>
