@@ -331,6 +331,17 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .flow em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--ink2);white-space:nowrap;border:1px solid var(--edge);border-radius:999px;padding:1px 10px}
 .flow span{flex-basis:100%;color:var(--ink2);line-height:1.65}
 .flow-call{margin-top:20px;align-self:flex-start}
+/* 장례가 발생하면 · 검은 판 아래 숫자 세 칸 (2026-12-20 시안 2) */
+.urg-st{margin:-4px 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.urg-st>div{padding:18px 24px;border-left:1px solid var(--line)}
+.urg-st>div:first-child{border-left:0}
+.urg-st b{display:block;font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.2;color:var(--ink)}
+.urg-st span{display:block;margin-top:4px;font-size:16px;font-weight:500;color:var(--ink2);word-break:keep-all}
+@media (max-width:700px){.urg-st{grid-template-columns:minmax(0,1fr)}.urg-st>div{display:flex;align-items:baseline;gap:14px;padding:14px 18px;border-left:0;border-top:1px solid var(--line)}.urg-st>div:first-child{border-top:0}.urg-st b{flex:none;min-width:84px;font-size:25px}.urg-st span{margin:0}}
+/* 비용 계산 · 장례식장 비용 네 칸 (2026-12-20 시안 3) */
+.cost-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.cost-g div{padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink)}
+.cost-g small{display:block;margin-top:2px;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink2)}
 #urgent-flow{scroll-margin-top:96px}
 .flow-call .ic-ph{width:22px;height:22px}
 
@@ -1456,9 +1467,10 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
         <div class="urg-t"><h1 class="urg-q" id="h-urgent">지금 장례를 도와드릴 사람이 <span class="ln">필요하십니까?</span></h1>
         <p class="urg-s">먼저 전화 주세요. 무엇부터 할지는 저희가 하나씩 알려 드리겠습니다.</p></div>
         <div class="urg-c"><a class="urg-call" href="tel:16614214"><svg class="ic-ph" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-phone"/></svg><span class="n">1661-4214</span><span class="t">전화 걸기</span></a>
-        <p class="urg-m"><span>365일 24시간</span><span>접수 후 10분 안에 출발</span></p><a class="urg-more" href="https://pf.kakao.com/_BxnMxhX/chat" target="_blank" rel="noopener">전화가 어려우시면 카카오톡으로</a></div>
+        <a class="urg-more" href="https://pf.kakao.com/_BxnMxhX/chat" target="_blank" rel="noopener">전화가 어려우시면 카카오톡으로</a></div>
       </div>
     </div>
+    <div class="urg-st"><div><b>10분</b><span>접수 후 장례지도사 출발</span></div><div><b>무료</b><span>고인 이송 차량 (관내)</span></div><div><b>24시간</b><span>365일 전화 접수</span></div></div>
 
     <div class="sec" id="urgent-flow">
       <h2>전화 주시면 이렇게 진행됩니다</h2>
@@ -1478,8 +1490,8 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
     <div class="sec">
       <h2>임종 장소별로 먼저 할 일</h2>
       <div class="grid2">
-        <div class="card case"><h3>병원에서</h3><ul class="list"><li>담당 의사에게 <b>사망진단서</b>를 부탁해 주세요. 여러 부 받아 두시면 나중에 서류 낼 때 편합니다.</li><li>장례식장은 가족분들이 원하시는 곳으로 정하시면 됩니다. 저희와 <b>협약된 장례식장</b>이면 <b>빈소 할인</b>도 받으실 수 있습니다. 1661-4214로 편하게 전화 주세요.</li></ul></div>
-        <div class="card case"><h3>요양병원 · 요양원에서</h3><ul class="list"><li>시설에 사망 확인과 사망진단서를 부탁해 주세요.</li><li>의사가 없는 시설이면 어떻게 확인받는지 전화로 바로 알려 드립니다.</li></ul></div>
+        <div class="card case"><h3>병원에서</h3><ul class="list"><li>담당 의사에게 <b>사망진단서</b>를 넉넉히 받아 두십시오. 몇 부가 필요한지는 전화로 알려 드립니다.</li><li>장례식장은 가족분들이 원하시는 곳으로 정하시면 됩니다. 저희와 <b>협약된 장례식장</b>이면 <b>빈소 할인</b>도 받으실 수 있습니다. 1661-4214로 편하게 전화 주세요.</li></ul></div>
+        <div class="card case"><h3>요양병원 · 요양원에서</h3><ul class="list"><li>시설에 사망 확인과 사망진단서를 부탁해 주세요.</li><li>의사가 없는 시설이면 어떻게 확인받는지 전화로 바로 알려 드립니다.</li><li><b>원하시는 장례식장</b>으로 모셔 드립니다. 관내 이송 차량은 무료입니다.</li></ul></div>
         <div class="card case"><h3>자택에서 임종하실 경우</h3><ul class="list"><li>고인을 옮기지 마시고 <b>119</b>에 먼저 알려 주세요. 병원에서 사망 확인을 받아야 장례를 치를 수 있습니다.</li><li>지병으로 다니시던 병원이 있으면 그것도 함께 말씀해 주세요.</li><li>119 신고 뒤 바로 1661-4214로 전화 주세요.</li></ul></div>
         <div class="card case"><h3>사고 · 갑작스러운 임종</h3><ul class="list"><li><b>112 · 119</b>에 먼저 신고해 주세요. 경찰 확인이 끝나야 고인을 모실 수 있습니다.</li><li>미리 전화 주시면 확인이 끝나는 대로 바로 모실 수 있게 기다리고 있겠습니다.</li></ul></div>
       </div>
@@ -1488,7 +1500,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
     <div class="sec">
       <h2>가족이 챙겨 두실 것</h2>
       <div class="grid2">
-        <div class="card pad"><ul class="list"><li>고인 신분증과 상주 신분증</li><li>사망진단서 (넉넉히 여러 부)</li><li>영정으로 쓸 사진 (휴대폰 사진도 괜찮습니다)</li><li>고인이 입던 옷 한 벌 (원하시면 수의 대신)</li><li>미리 준비해 두신 수의가 있으면 그 수의 (수의 금액을 공제해 드립니다)</li></ul></div>
+        <div class="card pad"><ul class="list"><li>고인 신분증과 상주 신분증</li><li>사망진단서 (넉넉히)</li><li>영정으로 쓸 사진 (휴대폰 사진도 괜찮습니다)</li><li>고인이 입던 옷 한 벌 (원하시면 수의 대신)</li><li>미리 준비해 두신 수의가 있으면 그 수의 (수의 금액을 공제해 드립니다)</li></ul></div>
         <div class="card pad"><ul class="list"><li>상주를 누가 맡을지</li><li>빈소를 차릴지, 무빈소로 할지</li><li>종교와 장례 방식 (화장 · 매장)</li><li>화장하시면 모실 곳과 유골함 (<a href="#urn">고르는 법</a>)</li><li>부고를 보낼 분들 연락처</li></ul></div>
       </div>
     </div>
@@ -1647,7 +1659,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
       <p class="sec-lead">장례 비용은 크게 네 가지로 나뉩니다. 위 견적은 그중 첫 번째, 저희에게 내시는 비용입니다. 나머지 셋은 쓰신 곳에 별도로 내시면 됩니다.</p>
       <div class="grid2">
         <div class="card case"><h3>장례 진행 비용</h3><ul class="list"><li>장례지도사 · 입관, 관 · 수의, 장의 차량, 접객 도우미, 상복</li><li>위 견적 금액 그대로, 장례를 마친 뒤 저희에게 정산하시면 됩니다. 유골함은 상품 금액 외 별도라, 고르신 함 금액만 더해집니다.</li></ul></div>
-        <div class="card case"><h3>장례식장 비용</h3><ul class="list"><li>빈소(분향실) 사용료, 안치실, 음식 · 접객 비용</li><li>장례식장마다 다릅니다. 쓰신 만큼 장례식장에 내시고, 무빈소 장례는 빈소와 접객 비용이 들지 않습니다.</li></ul></div>
+        <div class="card case"><h3>장례식장 비용</h3><div class="cost-g"><div>안치료</div><div>입관실</div><div>빈소<small>가족장만 냅니다</small></div><div>식대<small>가족장만 냅니다</small></div></div><ul class="list"><li>장례식장마다 금액이 다릅니다. 쓰신 만큼 장례식장에 냅니다.</li></ul></div>
         <div class="card case"><h3>화장 비용</h3><ul class="list"><li>화장장 사용료입니다. 화장장마다 요금이 다르고, 고인의 주소지에 따라 관내 · 관외 요금이 나뉩니다.</li><li>화장 예약을 대신해 드리면서 그 화장장 요금도 미리 알려 드립니다.</li></ul></div>
         <div class="card case"><h3>장지 비용</h3><ul class="list"><li>봉안당, 수목장 같은 자연장지, 묘지의 사용료와 관리비입니다.</li><li>지역에서 운영하는 공설인지, 민간이 운영하는 사설인지에 따라 많이 다릅니다. 장지 상담은 무료입니다.</li></ul></div>
       </div>

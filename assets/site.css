@@ -305,6 +305,17 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .flow em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--ink2);white-space:nowrap;border:1px solid var(--edge);border-radius:999px;padding:1px 10px}
 .flow span{flex-basis:100%;color:var(--ink2);line-height:1.65}
 .flow-call{margin-top:20px;align-self:flex-start}
+/* 장례가 발생하면 · 검은 판 아래 숫자 세 칸 (2026-12-20 시안 2) */
+.urg-st{margin:-4px 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.urg-st>div{padding:18px 24px;border-left:1px solid var(--line)}
+.urg-st>div:first-child{border-left:0}
+.urg-st b{display:block;font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.2;color:var(--ink)}
+.urg-st span{display:block;margin-top:4px;font-size:16px;font-weight:500;color:var(--ink2);word-break:keep-all}
+@media (max-width:700px){.urg-st{grid-template-columns:minmax(0,1fr)}.urg-st>div{display:flex;align-items:baseline;gap:14px;padding:14px 18px;border-left:0;border-top:1px solid var(--line)}.urg-st>div:first-child{border-top:0}.urg-st b{flex:none;min-width:84px;font-size:25px}.urg-st span{margin:0}}
+/* 비용 계산 · 장례식장 비용 네 칸 (2026-12-20 시안 3) */
+.cost-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.cost-g div{padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink)}
+.cost-g small{display:block;margin-top:2px;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink2)}
 #urgent-flow{scroll-margin-top:96px}
 .flow-call .ic-ph{width:22px;height:22px}
 
