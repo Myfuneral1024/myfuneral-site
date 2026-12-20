@@ -386,6 +386,11 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .callout h2{font-size:clamp(22px,3vw,30px)}
 .case{padding:20px 18px;display:flex;flex-direction:column;gap:10px}
 .case h3{font-size:20px}
+.home-steps{list-style:none;margin:0;padding:0;counter-reset:h;display:flex;flex-direction:column;gap:14px}
+.home-steps li{counter-increment:h;position:relative;padding-left:42px;display:flex;flex-direction:column}
+.home-steps li::before{content:counter(h);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--pine);color:var(--pine-ink);font-weight:800;font-size:14px}
+.home-steps b{font-size:17px;line-height:30px;color:var(--ink)}
+.home-steps span{color:var(--ink2);line-height:1.6}
 .dowe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
 .dowe>div{padding:16px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .dowe b{font-size:16px}

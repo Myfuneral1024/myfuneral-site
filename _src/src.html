@@ -412,6 +412,11 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .callout h2{font-size:clamp(22px,3vw,30px)}
 .case{padding:20px 18px;display:flex;flex-direction:column;gap:10px}
 .case h3{font-size:20px}
+.home-steps{list-style:none;margin:0;padding:0;counter-reset:h;display:flex;flex-direction:column;gap:14px}
+.home-steps li{counter-increment:h;position:relative;padding-left:42px;display:flex;flex-direction:column}
+.home-steps li::before{content:counter(h);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--pine);color:var(--pine-ink);font-weight:800;font-size:14px}
+.home-steps b{font-size:17px;line-height:30px;color:var(--ink)}
+.home-steps span{color:var(--ink2);line-height:1.6}
 .dowe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
 .dowe>div{padding:16px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .dowe b{font-size:16px}
@@ -1492,7 +1497,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
       <div class="grid2">
         <div class="card case"><h3>병원에서</h3><ul class="list"><li>담당 의사에게 <b>사망진단서</b>를 넉넉히 받아 두십시오. 몇 부가 필요한지는 전화로 알려 드립니다.</li><li>장례식장은 가족분들이 원하시는 곳으로 정하시면 됩니다. 저희와 <b>협약된 장례식장</b>이면 <b>빈소 할인</b>도 받으실 수 있습니다. 1661-4214로 편하게 전화 주세요.</li></ul></div>
         <div class="card case"><h3>요양병원 · 요양원에서</h3><ul class="list"><li>시설에 사망 확인과 사망진단서를 부탁해 주세요.</li><li>의사가 없는 시설이면 어떻게 확인받는지 전화로 바로 알려 드립니다.</li><li><b>원하시는 장례식장</b>으로 모셔 드립니다. 관내 이송 차량은 무료입니다.</li></ul></div>
-        <div class="card case"><h3>자택에서 임종하실 경우</h3><ul class="list"><li>고인을 옮기지 마시고 <b>119</b>에 먼저 알려 주세요. 병원에서 사망 확인을 받아야 장례를 치를 수 있습니다.</li><li>지병으로 다니시던 병원이 있으면 그것도 함께 말씀해 주세요.</li><li>119 신고 뒤 바로 1661-4214로 전화 주세요.</li></ul></div>
+        <div class="card case"><h3>자택에서 임종하실 경우</h3><ol class="home-steps"><li><b>112에 신고</b><span>고인을 옮기지 마시고 먼저 신고해 주세요.</span></li><li><b>시체검안서 발급</b><span>경찰 확인 뒤 의사가 발급합니다. 장례에 꼭 필요합니다.</span></li><li><b>1661-4214로 전화</b><span>신고 뒤 바로 전화 주시면 모실 준비를 합니다.</span></li></ol></div>
         <div class="card case"><h3>사고 · 갑작스러운 임종</h3><ul class="list"><li><b>112 · 119</b>에 먼저 신고해 주세요. 경찰 확인이 끝나야 고인을 모실 수 있습니다.</li><li>미리 전화 주시면 확인이 끝나는 대로 바로 모실 수 있게 기다리고 있겠습니다.</li></ul></div>
       </div>
     </div>
