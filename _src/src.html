@@ -341,6 +341,25 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 /* 비용 계산 · 장례식장 비용 네 칸 (2026-12-20 시안 3) */
 .cost-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
 .cost-g div{padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink)}
+/* 무빈소 부고 두 칸 · 장지 비교 표 · 서류 기한 계산 상자 (2026-12-21 사용자 선택) */
+.nob-bu{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.nob-bu>*{display:block;padding:18px 22px;border-left:1px solid var(--line);text-decoration:none;color:inherit}
+.nob-bu>:first-child{border-left:0}
+.nob-bu b{display:block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink)}
+.nob-bu span{display:block;margin-top:4px;line-height:1.55;color:var(--ink2)}
+.nob-bu a span{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.nob-bu{grid-template-columns:minmax(0,1fr)}.nob-bu>*{border-left:0;border-top:1px solid var(--line)}.nob-bu>:first-child{border-top:0}}
+.jg-tbl{width:100%;margin:2px 0 10px;border-collapse:collapse;font-size:16px}
+.jg-tbl th,.jg-tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;word-break:keep-all}
+.jg-tbl thead th{font-size:14.5px;font-weight:700;color:var(--muted);border-bottom:1.5px solid var(--ink)}
+.jg-tbl th:first-child,.jg-tbl td:first-child{text-align:left;font-weight:700;color:var(--ink)}
+.jg-tbl td{color:var(--ink2)}
+.jg-tbl td.k{color:var(--ink);font-weight:700}
+.af-calc{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:18px 22px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.af-calc b{display:block;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
+.af-calc span{display:block;margin-top:4px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.af-calc .btn{flex:none}
+.af-calc+.actions{margin-top:10px}
 .cost-g small{display:block;margin-top:2px;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink2)}
 #urgent-flow{scroll-margin-top:96px}
 .flow-call .ic-ph{width:22px;height:22px}
@@ -1044,6 +1063,8 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-burial small{flex-basis:100%;color:var(--muted);font-size:14px;line-height:1.55}
 .dx-shroud{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
 .dx-shroud b{font-weight:700;white-space:nowrap}
+.dx-jg{flex:1 1 100%}   /* 장지 상담 · 공설 장지 두 줄 (2026-12-21) : 수의 줄과 같은 모양 */
+.dx-jg .dx-shroud{margin-top:0}
 .dx-sep-m{display:none;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
 /* 정산 안내 상자 (2026-12-19 사용자 지시: 12-18 리포트 시안 2 · 「안내 메일처럼」 말투 2번) */
 .dx-pay{margin-top:18px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
@@ -1518,7 +1539,8 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
         <li><b>장제급여 (수급자)</b><span>고인이 기초생활수급자셨다면 주민센터에 장제급여를 신청하실 수 있습니다. 청구 서류는 저희가 챙겨 드립니다.</span></li>
         <li><b>상속 · 세금 기한</b><span>상속 포기 · 한정승인은 3개월 안에, 상속세 · 부동산 취득세 · 자동차 이전은 돌아가신 달의 말일부터 6개월 안에 하셔야 합니다.</span></li>
       </ol>
-      <div class="actions"><a class="btn btn-line" href="#date" data-goto="after">서류 기한 날짜로 보기</a><a class="btn btn-line" href="#date">삼우제 · 49재 · 첫 기일 날짜 계산하기</a></div>
+      <div class="af-calc"><div><b>서류 기한 계산</b><span>돌아가신 날만 넣으시면 사망신고 · 안심상속 · 상속 기한을 날짜로 알려 드립니다.</span></div><a class="btn btn-primary" href="#date" data-goto="after">날짜로 보기</a></div>
+      <div class="actions"><a class="btn btn-line" href="#date">삼우제 · 49재 · 첫 기일 날짜 계산하기</a></div>
     </div>
   </div>
 </section>
@@ -1564,7 +1586,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
       <h2>조문을 받지 않을 때 부고 쓰는 법</h2>
       <p class="sec-lead">무빈소로 모실 때는 부고에 조문을 받지 않는다고 미리 적어 두시면 좋습니다. 소식을 들은 분들이 헛걸음하지 않고 마음만 전하실 수 있습니다.</p>
       <div class="card pad"><b>부고 문구 예시</b><p style="margin-top:8px;line-height:1.8">고인의 뜻에 따라 가족끼리 조용히 장례를 모십니다. 조문과 부의는 정중히 사양하오니 너른 양해 부탁드립니다.</p></div>
-      <p class="note">부고 문자는 <a href="#print" data-goto-tab="tx">지방·서식 출력 「부고·감사 문자」</a>에서 바로 만드실 수 있습니다.</p>
+      <div class="nob-bu"><div><b>모바일 부고 · 무료</b><span>부고 문구를 정하시면 저희가 만들어 드립니다.</span></div><a href="#print" data-goto-tab="tx"><b>부고 문자 직접 만들기</b><span>지방·서식 출력 「부고·감사 문자」</span></a></div>
     </div>
     <div class="sec">
       <h2>무빈소 장례, 많이 물어보시는 것</h2>
@@ -1602,6 +1624,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
               <div class="dx-seg" role="group" aria-labelledby="dx-bur-l"><button type="button" data-bur="cre" aria-pressed="true">화장</button><button type="button" data-bur="bur" aria-pressed="false">매장</button></div>
               <small id="dx-bur-n">두 상품 모두 화장 기준입니다. 아직 정하지 못하셨으면 화장으로 두셔도 됩니다.</small>
               <p class="dx-shroud"><b>미리 준비한 수의</b><b>15만 원 공제</b></p>
+              <div class="dx-jg"><p class="dx-shroud"><b>장지 상담</b><b>무료</b></p><p class="dx-shroud"><b>공설 장지 주소지 조건</b><b>함께 확인</b></p></div>
             </div>
             <p class="dx-sep-m">장례식장 · 화장장 · 장지 비용과 유골함은 합계에 들지 않습니다.</p>
             <div class="dx-pay" aria-labelledby="h-pay"><h3 id="h-pay">정산 안내드립니다</h3><dl><div><dt>정산 시점</dt><dd>장지까지 모신 뒤 일괄 정산합니다</dd></div><div><dt>결제 방법</dt><dd>계좌이체, 현금, 카드 모두 가능합니다</dd></div><div><dt>증빙 서류</dt><dd>항목별 정산서와 영수증을 발행해 드립니다</dd></div></dl></div>
@@ -1666,7 +1689,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
         <div class="card case"><h3>장례 진행 비용</h3><ul class="list"><li>장례지도사 · 입관, 관 · 수의, 장의 차량, 접객 도우미, 상복</li><li>위 견적 금액 그대로, 장례를 마친 뒤 저희에게 정산하시면 됩니다. 유골함은 상품 금액 외 별도라, 고르신 함 금액만 더해집니다.</li></ul></div>
         <div class="card case"><h3>장례식장 비용</h3><div class="cost-g"><div>안치료</div><div>입관실</div><div>빈소<small>가족장만 냅니다</small></div><div>식대<small>가족장만 냅니다</small></div></div><ul class="list"><li>장례식장마다 금액이 다릅니다. 쓰신 만큼 장례식장에 냅니다.</li></ul></div>
         <div class="card case"><h3>화장 비용</h3><ul class="list"><li>화장장 사용료입니다. 화장장마다 요금이 다르고, 고인의 주소지에 따라 관내 · 관외 요금이 나뉩니다.</li><li>화장 예약을 대신해 드리면서 그 화장장 요금도 미리 알려 드립니다.</li></ul></div>
-        <div class="card case"><h3>장지 비용</h3><ul class="list"><li>봉안당, 수목장 같은 자연장지, 묘지의 사용료와 관리비입니다.</li><li>지역에서 운영하는 공설인지, 민간이 운영하는 사설인지에 따라 많이 다릅니다. 장지 상담은 무료입니다.</li></ul></div>
+        <div class="card case"><h3>장지 비용</h3><table class="jg-tbl"><thead><tr><th>구분</th><th>봉안당</th><th>수목장 · 자연장</th></tr></thead><tbody><tr><td>모시는 곳</td><td>실내 안치단</td><td>나무 · 잔디 아래</td></tr><tr><td>유골함</td><td>진공함 권장</td><td>생분해 용기</td></tr><tr><td>옮기기</td><td>가능</td><td class="k">어렵습니다</td></tr></tbody></table><ul class="list"><li>봉안당, 수목장 같은 자연장지, 묘지의 사용료와 관리비입니다.</li><li>지역에서 운영하는 공설인지, 민간이 운영하는 사설인지에 따라 많이 다릅니다. 장지 상담은 무료입니다.</li></ul></div>
       </div>
     </div>
 

@@ -315,6 +315,25 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 /* 비용 계산 · 장례식장 비용 네 칸 (2026-12-20 시안 3) */
 .cost-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
 .cost-g div{padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink)}
+/* 무빈소 부고 두 칸 · 장지 비교 표 · 서류 기한 계산 상자 (2026-12-21 사용자 선택) */
+.nob-bu{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.nob-bu>*{display:block;padding:18px 22px;border-left:1px solid var(--line);text-decoration:none;color:inherit}
+.nob-bu>:first-child{border-left:0}
+.nob-bu b{display:block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink)}
+.nob-bu span{display:block;margin-top:4px;line-height:1.55;color:var(--ink2)}
+.nob-bu a span{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.nob-bu{grid-template-columns:minmax(0,1fr)}.nob-bu>*{border-left:0;border-top:1px solid var(--line)}.nob-bu>:first-child{border-top:0}}
+.jg-tbl{width:100%;margin:2px 0 10px;border-collapse:collapse;font-size:16px}
+.jg-tbl th,.jg-tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;word-break:keep-all}
+.jg-tbl thead th{font-size:14.5px;font-weight:700;color:var(--muted);border-bottom:1.5px solid var(--ink)}
+.jg-tbl th:first-child,.jg-tbl td:first-child{text-align:left;font-weight:700;color:var(--ink)}
+.jg-tbl td{color:var(--ink2)}
+.jg-tbl td.k{color:var(--ink);font-weight:700}
+.af-calc{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:18px 22px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.af-calc b{display:block;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
+.af-calc span{display:block;margin-top:4px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.af-calc .btn{flex:none}
+.af-calc+.actions{margin-top:10px}
 .cost-g small{display:block;margin-top:2px;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink2)}
 #urgent-flow{scroll-margin-top:96px}
 .flow-call .ic-ph{width:22px;height:22px}
@@ -1018,6 +1037,8 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-burial small{flex-basis:100%;color:var(--muted);font-size:14px;line-height:1.55}
 .dx-shroud{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
 .dx-shroud b{font-weight:700;white-space:nowrap}
+.dx-jg{flex:1 1 100%}   /* 장지 상담 · 공설 장지 두 줄 (2026-12-21) : 수의 줄과 같은 모양 */
+.dx-jg .dx-shroud{margin-top:0}
 .dx-sep-m{display:none;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
 /* 정산 안내 상자 (2026-12-19 사용자 지시: 12-18 리포트 시안 2 · 「안내 메일처럼」 말투 2번) */
 .dx-pay{margin-top:18px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
