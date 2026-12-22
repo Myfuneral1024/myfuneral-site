@@ -95,6 +95,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:4px}
 .page{padding-block:44px 96px}
 .page-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:720px}
+.sj-call{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:22px 26px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.page-head .sj-call p{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+@media (max-width:640px){.sj-call{padding:20px}.page-head .sj-call p{font-size:19px}.sj-call .btn{width:100%}}
 .ph{margin:0;border-radius:4px;overflow:hidden;background:var(--sunk);aspect-ratio:3/2}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ph img{filter:brightness(.86)}}
@@ -202,6 +205,22 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .urn-fig .drop{fill:var(--ink2)}
 .urn-fig .t{fill:var(--ink);font-size:13px;font-weight:700}
 .urn-fig .s{fill:var(--muted);font-size:11.5px}
+/* 유골함 종류별 금액 표 (2026-12-15 사용자 결정 · 카탈로그 금액 그대로) */
+.urn-pt{margin-top:24px;width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+.urn-pt th{padding:12px 16px;text-align:left;font-size:14px;font-weight:700;color:var(--ink2);border-bottom:2px solid var(--ink);white-space:nowrap}
+.urn-pt td.ph{background:none;width:76px}
+.urn-pt td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:16px}
+.urn-pt tr:last-child td{border-bottom:0}
+.urn-pt img{display:block;width:76px;height:76px;max-width:none;object-fit:cover;border-radius:4px;background:var(--sunk)}
+.urn-pt .nm b{display:block;font-size:18px}.urn-pt .nm small{display:block;margin-top:2px;color:var(--muted);font-size:14px}
+.urn-pt .pr{text-align:right;white-space:nowrap;font-family:var(--serif);font-weight:900;font-size:22px}.urn-pt .pr small{font-size:15px;font-weight:700;margin-left:3px}
+.urn-pt .n{white-space:nowrap;text-align:right}
+.urn-pt .sz{white-space:nowrap}
+@media (max-width:760px){.urn-pt thead{display:none}.urn-pt,.urn-pt tbody{display:block}.urn-pt tr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;padding:16px;border-bottom:1px solid var(--line)}
+ .urn-pt tr:last-child{border-bottom:0}
+ .urn-pt td{display:block;overflow:visible;padding:0;border:0;font-size:14px;color:var(--ink2)}.urn-pt td.ph{grid-column:1;grid-row:1 / span 4;align-self:start;height:72px}.urn-pt td.ph img{width:72px;height:72px;max-width:none;max-height:none}
+ .urn-pt td.nm,.urn-pt td.pr,.urn-pt td.st,.urn-pt td.sz{grid-column:2}.urn-pt td.pr{text-align:left;font-size:22px;margin:2px 0}.urn-pt td.n{display:none}
+ .urn-pt td.sz::before{content:'크기 '}.urn-pt .nm b{font-size:17px}}
 .urn-dl{margin:0;display:flex;flex-direction:column}
 .urn-dl>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .urn-dl dt{font-weight:700;white-space:nowrap}
@@ -286,6 +305,36 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .flow em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--ink2);white-space:nowrap;border:1px solid var(--edge);border-radius:999px;padding:1px 10px}
 .flow span{flex-basis:100%;color:var(--ink2);line-height:1.65}
 .flow-call{margin-top:20px;align-self:flex-start}
+/* 장례가 발생하면 · 검은 판 아래 숫자 세 칸 (2026-12-20 시안 2) */
+.urg-st{margin:-4px 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.urg-st>div{padding:18px 24px;border-left:1px solid var(--line)}
+.urg-st>div:first-child{border-left:0}
+.urg-st b{display:block;font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.2;color:var(--ink)}
+.urg-st span{display:block;margin-top:4px;font-size:16px;font-weight:500;color:var(--ink2);word-break:keep-all}
+@media (max-width:700px){.urg-st{grid-template-columns:minmax(0,1fr)}.urg-st>div{display:flex;align-items:baseline;gap:14px;padding:14px 18px;border-left:0;border-top:1px solid var(--line)}.urg-st>div:first-child{border-top:0}.urg-st b{flex:none;min-width:84px;font-size:25px}.urg-st span{margin:0}}
+/* 비용 계산 · 장례식장 비용 네 칸 (2026-12-20 시안 3) */
+.cost-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.cost-g div{padding:12px 14px;border:1px solid var(--line);border-radius:4px;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink)}
+/* 무빈소 부고 두 칸 · 장지 비교 표 · 서류 기한 계산 상자 (2026-12-21 사용자 선택) */
+.nob-bu{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.nob-bu>*{display:block;padding:18px 22px;border-left:1px solid var(--line);text-decoration:none;color:inherit}
+.nob-bu>:first-child{border-left:0}
+.nob-bu b{display:block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink)}
+.nob-bu span{display:block;margin-top:4px;line-height:1.55;color:var(--ink2)}
+.nob-bu a span{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){.nob-bu{grid-template-columns:minmax(0,1fr)}.nob-bu>*{border-left:0;border-top:1px solid var(--line)}.nob-bu>:first-child{border-top:0}}
+.jg-tbl{width:100%;margin:2px 0 10px;border-collapse:collapse;font-size:16px}
+.jg-tbl th,.jg-tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;word-break:keep-all}
+.jg-tbl thead th{font-size:14.5px;font-weight:700;color:var(--muted);border-bottom:1.5px solid var(--ink)}
+.jg-tbl th:first-child,.jg-tbl td:first-child{text-align:left;font-weight:700;color:var(--ink)}
+.jg-tbl td{color:var(--ink2)}
+.jg-tbl td.k{color:var(--ink);font-weight:700}
+.af-calc{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:18px 22px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.af-calc b{display:block;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
+.af-calc span{display:block;margin-top:4px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.af-calc .btn{flex:none}
+.af-calc+.actions{margin-top:10px}
+.cost-g small{display:block;margin-top:2px;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--ink2)}
 #urgent-flow{scroll-margin-top:96px}
 .flow-call .ic-ph{width:22px;height:22px}
 
@@ -356,6 +405,11 @@ details.faq .faq-a{padding:0 2px 18px;color:var(--ink2)}
 .callout h2{font-size:clamp(22px,3vw,30px)}
 .case{padding:20px 18px;display:flex;flex-direction:column;gap:10px}
 .case h3{font-size:20px}
+.home-steps{list-style:none;margin:0;padding:0;counter-reset:h;display:flex;flex-direction:column;gap:14px}
+.home-steps li{counter-increment:h;position:relative;padding-left:42px;display:flex;flex-direction:column}
+.home-steps li::before{content:counter(h);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--pine);color:var(--pine-ink);font-weight:800;font-size:14px}
+.home-steps b{font-size:17px;line-height:30px;color:var(--ink)}
+.home-steps span{color:var(--ink2);line-height:1.6}
 .dowe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
 .dowe>div{padding:16px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .dowe b{font-size:16px}
@@ -682,7 +736,6 @@ footer.foot{border-top:1px solid var(--ink);background:var(--surface);padding-bl
 @media (max-width:700px){.guides{grid-template-columns:minmax(0,1fr)}}
 .foot-guides{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .foot-guides a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-underline-offset:3px}
-.foot-guides .ft-admin{margin-left:auto;color:var(--muted);font-size:13px}   /* 관리자 메뉴 (2026-12-06 · 비밀번호로 잠김) */
 
 /* 안내 화면 */
 .sec>h2 .sec-n{margin-right:.45em;font-weight:900;color:var(--pine)}
@@ -788,6 +841,9 @@ footer.foot{border-top:1px solid var(--ink);background:var(--surface);padding-bl
 .hm-prod-f .hm-b{min-height:52px;font-size:16px;padding:0 22px}
 .hm-prod-f p{flex:1 1 320px;font-size:15px;color:var(--muted)}
 .hm-prod-f p a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.hm-sj{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:22px 26px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
+.hm-sj p{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.45;letter-spacing:-0.01em;color:var(--ink)}
+@media (max-width:640px){.hm-sj{padding:20px}.hm-sj p{font-size:19px}.hm-sj .btn{width:100%}}
 .hm-pr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .hm-pr li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,2.6vw,32px)}
 .hm-pr-k{display:inline-block;font-weight:700;font-size:14px;color:var(--pine);border:1px solid var(--edge);border-radius:999px;padding:2px 12px}
@@ -978,6 +1034,20 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-seg button+button{border-left:1px solid var(--ink)}
 .dx-seg button[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink)}
 .dx-burial small{flex-basis:100%;color:var(--muted);font-size:14px;line-height:1.55}
+.dx-shroud{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
+.dx-shroud b{font-weight:700;white-space:nowrap}
+.dx-jg{flex:1 1 100%}   /* 장지 상담 · 공설 장지 두 줄 (2026-12-21) : 수의 줄과 같은 모양 */
+.dx-jg .dx-shroud{margin-top:0}
+.dx-sep-m{display:none;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
+/* 정산 안내 상자 (2026-12-19 사용자 지시: 12-18 리포트 시안 2 · 「안내 메일처럼」 말투 2번) */
+.dx-pay{margin-top:18px;border:2px solid var(--ink);border-radius:4px;background:var(--surface)}
+.dx-pay h3{margin:0;padding:16px 22px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4}
+.dx-pay dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dx-pay dl>div{padding:16px 22px 18px;border-left:1px solid var(--line)}
+.dx-pay dl>div:first-child{border-left:0}
+.dx-pay dt{font-size:15px;font-weight:700;color:var(--muted)}
+.dx-pay dd{margin:6px 0 0;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all}
+@media (max-width:700px){.dx-pay h3{padding:14px 18px;font-size:19px}.dx-pay dl{grid-template-columns:minmax(0,1fr)}.dx-pay dl>div{padding:13px 18px;border-left:0;border-top:1px solid var(--line)}.dx-pay dl>div:first-child{border-top:0}.dx-pay dd{margin-top:4px;font-size:17px}}
 
 /* 2. 상품 카드 */
 .dx-prod{background:var(--surface);border:2px solid #252525;border-radius:6px;padding:0 20px 16px;overflow:hidden}
@@ -1001,6 +1071,7 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .pl-row:last-child{border-bottom:0}
 .pl-t{grid-column:1;grid-row:1;min-width:0;font-size:16px;font-weight:500;line-height:1.45;color:var(--ink);transition:color .35s}
 .pl-tt{position:relative}
+.pl-tt .nw{display:inline-block;white-space:normal}   /* 괄호 안(「(화장장 또는 1차 장지)」)은 통째로 다음 줄로 · 그래도 넘치면 그 안에서만 줄바꿈 */
 .pl-s{grid-column:1;grid-row:2;align-self:start;margin-top:1px;font-size:13.5px;line-height:1.45;color:var(--muted)}
 .pl-amt{grid-column:2;grid-row:1;justify-self:end;font-family:var(--serif);font-weight:700;font-size:17px;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
 .pl-amt.free{font-family:var(--sans);font-size:15px;color:var(--ink2)}
@@ -1169,11 +1240,20 @@ details.faq[open] .faq-a{animation:swapIn 220ms var(--ease-out)}
 .dx-sum .btn{width:100%}
 .dx-sum .note{color:var(--muted);font-size:14px;line-height:1.55}
 .dx-sum.idle .dx-calc,.dx-sum.idle .dx-saved,.dx-sum.idle .dx-min{display:none}
+.dx-sum-tp{margin:0;display:flex;flex-direction:column}
+.dx-sum-tp>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dx-sum-tp>div:last-child{border-bottom:0}
+.dx-sum-tp dt{font-weight:700}
+.dx-sum-tp dd{margin:0;font-family:var(--serif);font-weight:900;font-size:26px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dx-sum-tp dd small{margin-left:4px;font-size:16px;font-weight:700}
+.dx-sum-x{font-size:15px;font-weight:700;color:var(--ink);line-height:1.55}
+.dx-sum.idle .dx-sum-v,.dx-sum:not(.idle) .dx-sum-tp{display:none}
 
 /* 휴대폰 : 아래 전화 줄 바로 위에 합계 줄 */
 .dx-bar{display:none}
 @media (max-width:960px){
   .dx-sum{display:none}
+  .dx-sep-m{display:block}
   .dx-bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:var(--cb,75px);z-index:24;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-top:2px solid var(--ink);box-shadow:0 -6px 16px rgba(0,0,0,.06);transform:translate3d(0,0,0);transition:transform .42s cubic-bezier(0.19,1,0.22,1),opacity .3s}
   .dx-bar.hide{transform:translate3d(0,110%,0);opacity:0;pointer-events:none}
   .dx-bar .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
